@@ -712,3 +712,35 @@ This catalog is limited to tools and processes linked from Gravity’s public pa
 #### ASK-04 — Protect private information
 **Do this:** Use only a public, non-sensitive question. Review the privacy notice and do not enter employee, guest, payroll, payment, or confidential restaurant details.
 **Expected:** The guide’s stated data handling is understandable and no private test information is required.
+
+## GRV-FM11 Preventive Maintenance House — Pilot checks
+
+### FM-PM-01 — Open the mini-program
+**Action:** Open the mini-program
+**Procedure:** From the Pilot Room tool-test catalog, open GRV-FM11 Preventive Maintenance House.
+**Expected:** The house identifies GRV-FM11 and guides the manager through overview, setup, calendar, work evidence, and follow-up.
+
+### FM-PM-02 — Follow the guided workflow
+**Action:** Follow the guided workflow
+**Procedure:** Use the Overview workflow and click the next step. Start one fictional task.
+**Expected:** The system makes the manager's next action clear and moves to the matching workspace section.
+
+### FM-PM-03 — Check source-first scheduling
+**Action:** Check source-first scheduling
+**Procedure:** Save one task as a draft without an approved source, owner, interval, or due date; then review the guided prompts.
+**Expected:** The task remains a draft and the program explains what is needed before scheduling. It does not invent an interval or maintenance procedure.
+
+### FM-PM-04 — Record work and evidence
+**Action:** Record work and evidence
+**Procedure:** Complete a scheduled fictional task and enter a completion date, work note, evidence reference, verifier, next due date, and optional finding.
+**Expected:** The completion appears in history, the next due date is carried forward, and any finding appears in follow-up.
+
+### FM-PM-05 — Edit, export, and restore
+**Action:** Edit, export, and restore
+**Procedure:** Edit a task and save. Export a backup and restore it in a disposable browser profile.
+**Expected:** An active item is preserved until the edit is saved. The backup can restore tasks and work history.
+
+### FM-PM-06 — Review connection boundary
+**Action:** Review connection boundary
+**Procedure:** Inspect shared asset/work-order fields and the connection-status notice.
+**Expected:** The house explains that other systems may later use shared references while truthfully stating that no cross-house data exchange is active in this sample.
