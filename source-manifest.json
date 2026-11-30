@@ -1438,7 +1438,7 @@
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
-      "sha256": "c7ac89f835fb18de3efb5dacf260416d6ed7c9f5f77de41b5ccf468f927725b0"
+      "sha256": "2b03e6223d76aa8c90cd24daa8f198374c0d2ec4cdab4d1c1209cdd11356a079"
     },
     {
       "path": "site/assets/js/gravity-aware-study.js",
@@ -2038,7 +2038,7 @@
     },
     {
       "path": "site/facilities-house-pilot.html",
-      "sha256": "94591726476b7e6aab44787d721a33c3266a52d35df0eece36e97f1636282164"
+      "sha256": "4388e4e0667b287137d679253b89458fa2f045ebd6108cd616afaf85d2d8e8b0"
     },
     {
       "path": "site/free-resources.html",

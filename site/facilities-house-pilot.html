@@ -56,14 +56,17 @@
       </div>
       <form id="intake-form">
         <div class="field-grid">
+          <label>Restaurant or location
+            <input name="location" autocomplete="organization" required maxlength="100">
+          </label>
           <label>Asset ID or area
             <input name="asset" autocomplete="off" required maxlength="120" placeholder="For example: walk-in cooler or dining room ceiling">
           </label>
           <label>Reported by
             <input name="reportedBy" autocomplete="name" required maxlength="80">
           </label>
-          <label>Date observed
-            <input name="reportedDate" type="date" required>
+          <label>Date and time observed
+            <input name="reportedAt" type="datetime-local" required>
           </label>
           <label>Service impact
             <select name="serviceImpact" required>
@@ -78,9 +81,17 @@
         <label>What did you observe?
           <textarea name="symptom" required maxlength="1200" rows="3" placeholder="Describe observable facts. Do not guess at the cause."></textarea>
         </label>
-        <label>Immediate control already taken
-          <textarea name="immediateControl" maxlength="800" rows="2" placeholder="If none, enter “None yet” and assign the next action."></textarea>
-        </label>
+        <div class="field-grid">
+          <label>Immediate control already taken
+            <textarea name="immediateControl" maxlength="800" rows="2" placeholder="If none, enter “None yet” and assign the next action."></textarea>
+          </label>
+          <label>Requested next action
+            <textarea name="requestedAction" required maxlength="800" rows="2" placeholder="What needs to happen next?"></textarea>
+          </label>
+          <label>Photo or evidence reference
+            <input name="evidenceRef" maxlength="240" placeholder="Optional link or record reference">
+          </label>
+        </div>
         <fieldset>
           <legend>Does this involve a safety or food-loss concern?</legend>
           <label class="check"><input type="checkbox" name="safetyImpact"> Safety concern needs qualified review</label>
@@ -112,11 +123,8 @@
             <label>Due date
               <input name="dueDate" type="date" required>
             </label>
-            <label>Priority from your approved matrix
-              <select name="priority" required>
-                <option value="">Select per local approval matrix</option>
-                <option>Critical</option><option>High</option><option>Routine</option>
-              </select>
+            <label>Priority from the approved local matrix
+              <input name="priority" required maxlength="50" placeholder="Use the restaurant’s approved label">
             </label>
             <label>Estimated cost, if known
               <input name="estimatedCost" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Optional">
@@ -124,12 +132,24 @@
             <label>Approved vendor, if known
               <input name="vendor" maxlength="100" placeholder="Leave blank if not assigned">
             </label>
-            <label>Approval status
-              <select name="approvalStatus" required>
-                <option value="">Choose</option><option>Approval not yet needed</option><option>Waiting for approval</option><option>Approved</option>
+            <label>Approval decision
+              <select name="approvalDecision" required>
+                <option value="">Choose</option><option>Not required</option><option>Waiting for approval</option><option>Approved</option><option>Declined</option>
               </select>
             </label>
+            <label>Approved by
+              <input name="approvedBy" maxlength="80" placeholder="Required when approval is granted">
+            </label>
+            <label>Warranty or contract option
+              <input name="warrantyOption" maxlength="180" placeholder="For example: check warranty before paid repair">
+            </label>
+            <label>Required completion date
+              <input name="requiredCompletion" type="date">
+            </label>
           </div>
+          <label>Downtime or continuity impact
+            <textarea name="downtimeImpact" maxlength="800" rows="2" placeholder="Describe expected interruption or continuity effect; enter None if not affected."></textarea>
+          </label>
           <label>Authorized work or next action
             <textarea name="authorizedWork" required maxlength="1000" rows="3" placeholder="State what may be done next and any approval boundary."></textarea>
           </label>
@@ -163,7 +183,7 @@
               <input name="visitDate" type="date">
             </label>
             <label>Outside work status
-              <select name="outsideStatus" required><option value="">Choose</option><option>Not assigned</option><option>Scheduled</option><option>In progress</option><option>Work reported complete</option><option>Blocked / delayed</option></select>
+              <select name="outsideStatus" required><option value="">Choose</option><option>Not required — internal fix</option><option>Not assigned</option><option>Scheduled</option><option>In progress</option><option>Work reported complete</option><option>Blocked / delayed</option></select>
             </label>
             <label>Quote / invoice matches authorization?
               <select name="quoteMatch"><option>Not reviewed</option><option>Matches</option><option>Does not match</option><option>Not applicable</option></select>
@@ -175,13 +195,36 @@
               <input name="downtimeEnd" type="datetime-local">
             </label>
           </div>
+          <label>Workaround used during the interruption
+            <textarea name="workaround" maxlength="800" rows="2"></textarea>
+          </label>
+          <label>Lost product, time, or sales evidence
+            <textarea name="lossEvidence" maxlength="800" rows="2"></textarea>
+          </label>
+          <label>Recovery condition
+            <textarea name="recoveryCondition" maxlength="800" rows="2" placeholder="What condition must be restored before the issue is considered recovered?"></textarea>
+          </label>
           <label>Work authorized
             <textarea name="authorizedWork" maxlength="1000" rows="2"></textarea>
           </label>
           <label>Work reported complete / evidence received
             <textarea name="completedWork" maxlength="1000" rows="3" placeholder="Record what the vendor or outside party says was completed and the evidence received."></textarea>
           </label>
-          <label>Remaining issue or next action
+          <div class="field-grid">
+            <label>Parts used
+              <textarea name="partsUsed" maxlength="600" rows="2"></textarea>
+            </label>
+            <label>Warranty note
+              <textarea name="warrantyNote" maxlength="600" rows="2"></textarea>
+            </label>
+            <label>Next action
+              <input name="nextAction" maxlength="300">
+            </label>
+            <label>Next action due
+              <input name="nextDue" type="date">
+            </label>
+          </div>
+          <label>Remaining issue
             <textarea name="remainingIssue" maxlength="1000" rows="2"></textarea>
           </label>
           <div class="form-actions"><button class="primary" type="submit">Save outside-work update</button></div>
@@ -201,17 +244,51 @@
             <label>Does the asset or area meet the required condition now?
               <select name="meetsStandard" required><option value="">Choose</option><option value="yes">Yes — I checked it</option><option value="no">No — further action is needed</option></select>
             </label>
-            <label>Corrective action status
-              <select name="correctiveStatus" required><option value="">Choose</option><option>Not needed</option><option>Open — owner assigned</option><option>Completed — needs review</option><option>Verified complete</option></select>
+            <label>Recovery verified by
+              <input name="recoveryVerifiedBy" maxlength="80" placeholder="Manager confirming recovery">
             </label>
           </div>
           <label>What did you personally verify?
             <textarea name="verificationEvidence" required maxlength="1200" rows="3" placeholder="Describe the observed result or record checked."></textarea>
           </label>
-          <label>Remaining issue / follow-up
+          <label>Remaining issue / next action
             <textarea name="remainingIssue" maxlength="1000" rows="2"></textarea>
           </label>
-          <p class="hint">A case closes only when a manager confirms the result meets the required condition and no unresolved issue remains.</p>
+          <fieldset>
+            <legend>Is a formal corrective action needed?</legend>
+            <label class="check"><input type="checkbox" name="correctiveRequired" id="corrective-required"> This was a material failure or a repeat issue that needs formal follow-up</label>
+            <p class="hint">FM28 says not to formalize a trivial one-time fix that was resolved immediately and is unlikely to recur.</p>
+          </fieldset>
+          <div id="corrective-details" class="handoffs" hidden>
+            <h3>FM28 · Corrective action</h3>
+            <div class="field-grid">
+              <label>Failure or repeat issue
+                <textarea name="repeatIssue" maxlength="800" rows="2"></textarea>
+              </label>
+              <label>Cause review
+                <select name="causeReview"><option value="">Choose</option><option>Under review</option><option>Confirmed</option></select>
+              </label>
+              <label>Cause or review note
+                <textarea name="causeNote" maxlength="800" rows="2" placeholder="Record confirmed evidence or state what remains under review."></textarea>
+              </label>
+              <label>Required correction
+                <textarea name="requiredCorrection" maxlength="800" rows="2"></textarea>
+              </label>
+              <label>Corrective-action owner
+                <input name="correctiveOwner" maxlength="80">
+              </label>
+              <label>Corrective-action due date
+                <input name="correctiveDue" type="date">
+              </label>
+              <label>Corrective-action status
+                <select name="correctiveStatus"><option value="">Choose</option><option>Open</option><option>Assigned</option><option>In Progress</option><option>Corrected</option><option>Verified Closed</option></select>
+              </label>
+              <label>Residual risk / next review
+                <textarea name="residualRisk" maxlength="800" rows="2"></textarea>
+              </label>
+            </div>
+          </div>
+          <p class="hint">A case closes only when a manager confirms the result meets the required condition and no unresolved repair issue remains. Any formal corrective action must also meet its own verification standard.</p>
           <div class="form-actions"><button class="primary" type="submit">Save verification</button></div>
         </form>
       </details>
