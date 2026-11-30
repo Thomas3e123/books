@@ -274,7 +274,7 @@
     },
     {
       "path": "site/apps/sop-foundry/staff-sops.js",
-      "sha256": "b18d0fc64134294372cc23205e673c5c5a189cbf583e3c3f37be07c3c1a948cf"
+      "sha256": "b90f9b7b68da734111518b69ea60b02334882fd613dea0d883943509f5be898a"
     },
     {
       "path": "site/apps/sop-foundry/station-groups.js",
@@ -306,7 +306,7 @@
     },
     {
       "path": "site/apps/sop-foundry/workroom.html",
-      "sha256": "6c7295f601116690702ce259feb8f8d0adfaf8ae3a224faabd52bb82b9c7ca15"
+      "sha256": "5726f53adfec7acd656a2f6dba7e5ec467c833d8a168e0a7ad9fd8481d085300"
     },
     {
       "path": "site/assets/audio/gravity-ack/cedar-01.mp3",
