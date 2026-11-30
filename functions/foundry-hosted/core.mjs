@@ -24,7 +24,14 @@ const body=async req=>{
 };
 const cleanEvent=(d={})=>Object.fromEntries(Object.entries(d).map(([k,v])=>[k,typeof v==='string'?clip(v,4000):v]));
 const EMPLOYEE_PUBLIC_FIELDS={sop:['id','sourceId','title','station','category','frequency','role','purpose','steps','checks','correction','records','safety','revision','revisionUpdatedAt','effectiveDate','approvedBy','publishedAt','trainingRequirement','changeSummary','nextReviewDate','status','restaurantName'],recipe:['id','title','type','category','yield','ingredients','steps','allergens','notes','glassware','ice','garnish','serviceware','buildType','revision','approvedBy','publishedAt','status','changeSummary','effectiveDate'],poster:['id','title','station','category','lines','note','revision','sopId','relatedSopIds','status','updatedAt','orientation','templateKey']};
-function employeePublic(item,kind){if(!item||typeof item!=='object'||Array.isArray(item))return null;const data={};for(const key of EMPLOYEE_PUBLIC_FIELDS[kind]||[]){if(Object.prototype.hasOwnProperty.call(item,key))data[key]=structuredClone(item[key]);}return data;}
+function employeeLesson(item){
+  const lesson=item?.shortLesson,revision=String(item?.revision??'');
+  if(!lesson||lesson.status!=='Approved'||String(lesson.sourceRevision??'')!==revision)return null;
+  const objective=clip(lesson.objective,1000),steps=Array.isArray(lesson.steps)?lesson.steps.slice(0,20).map(x=>clip(x,800)).filter(Boolean):[];
+  if(!objective||!steps.length)return null;
+  return {sourceRevision:revision,objective,steps,checks:clip(lesson.checks,1600),correctiveAction:clip(lesson.correctiveAction,1600),safety:clip(lesson.safety,1600),approvedBy:clip(lesson.approvedBy,120),approvedAt:clip(lesson.approvedAt,60)};
+}
+function employeePublic(item,kind){if(!item||typeof item!=='object'||Array.isArray(item))return null;const data={};for(const key of EMPLOYEE_PUBLIC_FIELDS[kind]||[]){if(Object.prototype.hasOwnProperty.call(item,key))data[key]=structuredClone(item[key]);}if(kind==='sop'){const lesson=employeeLesson(item);if(lesson)data.shortLesson=lesson;}return data;}
 const cleanSnapshot=(raw={})=>({
   restaurantName:clip(raw.restaurantName||raw.restaurant||'Your Restaurant',160),
   branding:{name:clip(raw.branding?.name||raw.restaurantName||'Your Restaurant',160),logo:typeof raw.branding?.logo==='string'?raw.branding.logo.slice(0,2_500_000):''},
