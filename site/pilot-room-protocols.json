@@ -1,5 +1,5 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "title": "Gravity Tool and Process Test Protocols",
   "instructions": "This catalog is limited to tools and processes linked from Gravity’s public pages at the time it was prepared. If a listed link no longer opens, record the failing URL and mark that case Blocked. Use fictional restaurant data. For every case, record Pass, Fail, Blocked, Not tested, or Not applicable. If the expected result is unclear, mark Blocked or Not tested and describe what needs clarification. Do not enter private employee, guest, payroll, payment, or exact financial records. Analytics and conversion checks require a manager with access to the live analytics account and production diagnostics.",
   "suites": [
@@ -1055,6 +1055,51 @@
           "Protect private information",
           "Use only a public, non-sensitive question. Review the privacy notice and do not enter employee, guest, payroll, payment, or confidential restaurant details.",
           "The guide’s stated data handling is understandable and no private test information is required."
+        ]
+      ]
+    },
+    {
+      "id": "grv-fm-pm-house",
+      "title": "GRV-FM11 Preventive Maintenance House",
+      "url": "/grv-fm-pm-house/",
+      "purpose": "Try the guided preventive-maintenance mini-program using fictional assets and approved-source examples. Check that it organizes work without inventing maintenance instructions or intervals.",
+      "setup": "Use fictional location and equipment only. Do not copy a real restaurant's asset list, vendor contract, or service history into a public test. The sample may use a clearly labeled fictional demo. Record whether the house keeps source, owner, interval, due date, work evidence, and follow-up together. Connection references are visible, but cross-house data exchange is not active yet.",
+      "cases": [
+        [
+          "FM-PM-01",
+          "Open the mini-program",
+          "From the Pilot Room tool-test catalog, open GRV-FM11 Preventive Maintenance House.",
+          "The house opens, identifies GRV-FM11, explains its purpose, and provides a clear route through overview, calendar, setup, and history."
+        ],
+        [
+          "FM-PM-02",
+          "Check source-first setup",
+          "Start a task from a fictional asset. Try saving a draft without a verified source, owner, interval, or due date.",
+          "The task can remain a draft and is not presented as scheduled. The app does not invent a procedure or maintenance interval."
+        ],
+        [
+          "FM-PM-03",
+          "Schedule a verified task",
+          "Use a fictional task with an approved source, owner, interval, and due date; verify the resulting calendar status.",
+          "The calendar uses entered/approved details and clearly labels overdue, due-soon, scheduled, or setup-needed status."
+        ],
+        [
+          "FM-PM-04",
+          "Record work and evidence",
+          "Open Record work and enter a completion date, action, evidence reference, verifier, next due date, and an optional finding.",
+          "The work appears in history; the next due date updates only from the entered/approved schedule; a finding appears in follow-up."
+        ],
+        [
+          "FM-PM-05",
+          "Edit and recover a record",
+          "Edit a task without saving, then save an update. Export a backup and restore it in a disposable browser profile.",
+          "An unsaved edit does not silently remove the active task. The backup contains tasks and work history and can be restored."
+        ],
+        [
+          "FM-PM-06",
+          "Inspect future system connections",
+          "Review the asset ID and work-order references and the connection-status notice.",
+          "Shared references are visible; the page accurately says that cross-house exchange is not active, and it does not claim that records already flow to another system."
         ]
       ]
     }
