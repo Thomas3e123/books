@@ -1,12 +1,22 @@
 # SOP Foundry Short Lesson Workflow
 
-Status: isolated product design draft
+Status: implemented on an isolated branch; not deployed to production
 Branch: feature/sop-short-lessons-experiment
 Production impact: none
 
 ## Purpose
 
 Give a manager a fast way to turn a current, approved SOP into a short employee lesson inside Gravity SOP Foundry. The lesson reinforces the controlled procedure; it does not replace the SOP, manager judgment, or hands-on verification.
+
+## Implemented in the isolated branch
+
+- Approved SOPs can generate an editable lesson draft using only the SOP’s current purpose, steps, checks, corrective action, and safety text. Missing source fields are flagged; the draft does not fill them in.
+- A manager can save the draft and separately approve it with a named approver.
+- Employee publishing filters out drafts and any lesson whose source revision does not match the SOP revision.
+- The Employee App uses the approved matching lesson before the existing knowledge check. Without a current approved lesson, employees keep the existing SOP-based training flow.
+- Lesson drafts replaced by a regenerated draft are retained in the manager’s lesson history. Existing training records remain separate.
+
+This first implementation is a controlled source-to-lesson workflow, not an AI writer, video generator, or new training-record system.
 
 ## Proposed manager workflow
 
