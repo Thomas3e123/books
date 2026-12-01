@@ -127,8 +127,7 @@ function standaloneHtml(systemId) {
   let html=fs.readFileSync(file,'utf8');
   if (!isFm && systemId!=='GRV-F') {
     const engine=fs.readFileSync(path.join(site,'system-workspaces/workspace-engine.js'),'utf8');
-    const safeEngine=engine.replace(/<\/script/gi,'<\\/script');
-    const engineJson=JSON.stringify(engine).replace(/<\\/script/gi,'<\\\\/script');
+    const engineJson=JSON.stringify(engine).replace(/<\/script/gi,'<\\/script');
     const embedded='<script id="offline-engine" type="application/json">'+engineJson+'</script><script>new Function(JSON.parse(document.getElementById("offline-engine").textContent))()</script>';
     const before=html;
     html=html.replace(/<script src="[^"]*workspace-engine\.js" data-workspace-engine><\/script>/,embedded);
