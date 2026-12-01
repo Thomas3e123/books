@@ -109,16 +109,16 @@
       "sha256": "617668847cc2145b67c97d42237f617369d5c7a63cb8e160bbdee5b0276b9437"
     },
     {
+      "path": "handbook/README.md",
+      "sha256": "d91783fb94fa64c682a36b050b41691b942d01134e0a6ca2d52f52e33c483e03"
+    },
+    {
       "path": "handbook/access.mjs",
       "sha256": "67db96a232ec881ef023c1cd5850b1a99aea8577f083e689e1293764dc90fdb5"
     },
     {
       "path": "handbook/payments.mjs",
       "sha256": "e8696a118846456f2b03dfc5ab7c7b1be4d56c4beebbee69a3f3cbbfd5d7a471"
-    },
-    {
-      "path": "handbook/README.md",
-      "sha256": "d91783fb94fa64c682a36b050b41691b942d01134e0a6ca2d52f52e33c483e03"
     },
     {
       "path": "handbook/source/app.mjs",
@@ -217,16 +217,16 @@
       "sha256": "0e1beb6e9a0aa45c8bb7c3e92dfc1684b7692f2d6ee8c35cacd78801d00f5ef9"
     },
     {
+      "path": "site/404.html",
+      "sha256": "89f9c986e563a0ae0605e1e02d4dec7e834f64c02ef1994973e4963f92c3bbde"
+    },
+    {
       "path": "site/_headers",
       "sha256": "816fba9d0d966a52337864292896d7a1372abd3514192ade5adbf117d0f886fa"
     },
     {
       "path": "site/_redirects",
       "sha256": "5e2b1dcebac651c80b7ecbe148976b639b631245c1562b9006ea23340a66e776"
-    },
-    {
-      "path": "site/404.html",
-      "sha256": "89f9c986e563a0ae0605e1e02d4dec7e834f64c02ef1994973e4963f92c3bbde"
     },
     {
       "path": "site/about.html",
@@ -673,6 +673,50 @@
       "sha256": "5c4306cac03ef77e10bbce66411ec6ec7c4acdf4895d0b5858bdcc00c3259f53"
     },
     {
+      "path": "site/assets/downloads/GRAVITY_ELITE_DAILY_CONTROL_FORMS_v1.0.docx",
+      "sha256": "bf4929779f13f7ed46942de8c57184dfffb30dabc4ac51dc07ab6422aff278a0"
+    },
+    {
+      "path": "site/assets/downloads/GRAVITY_ELITE_DAILY_CONTROL_FORMS_v1.0.pdf",
+      "sha256": "d0175289f2e48190d1720d2365bc993a5a8d663a9054b90aa0a4188bc07c2c8a"
+    },
+    {
+      "path": "site/assets/downloads/GRAVITY_ELITE_OPERATIONAL_LOGS_v1.0.xlsx",
+      "sha256": "fcd55e5f4e6e587b1d334188b8a19733ef7f5c0f0dfd3ae688de43424c1f7881"
+    },
+    {
+      "path": "site/assets/downloads/GRAVITY_FEEDBACK_AND_REVIEWS_INSERT_v1.2_2026-09-05.pdf",
+      "sha256": "fd6069febba0c360b61e69a7d8238c0a3ad96dd7a94171e258a324e81c8c4f58"
+    },
+    {
+      "path": "site/assets/downloads/GRAVITY_FEEDBACK_AND_REVIEWS_INSERT_v1.3_2026-09-18.pdf",
+      "sha256": "079fb6e6d86d428fdbfa5a71d7a8f1f48101dce6aa3277a273d2f44738fbe3f6"
+    },
+    {
+      "path": "site/assets/downloads/GRAVITY_RECIPE_WORKS_OFFLINE_2026-09-19.html",
+      "sha256": "752d1cb9666599e10a49e2ecf941e098d64dd195147ecc9ad3842e52e53d9c73"
+    },
+    {
+      "path": "site/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Inventory_Ordering_v1.0.pdf",
+      "sha256": "6b8f500c70fbac26a0104afff17e7b60535c9a8d6d985062c35610183a2f0005"
+    },
+    {
+      "path": "site/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Pour_Cost_Control_v1.0.pdf",
+      "sha256": "83c0c2b3e4da09cd9a4ed3d9a0925e4d94321748be81ee91f71180b5144cd0a2"
+    },
+    {
+      "path": "site/assets/downloads/Gravity_Training_Assignment_Verification_Record_Fast_v1.docx",
+      "sha256": "11e1b1db502a19c9c7da79b1525813ac4a57d42e034f365ec5113a54d7fd0e6a"
+    },
+    {
+      "path": "site/assets/downloads/Gravity_Training_Assignment_Verification_Record_Full_v1.docx",
+      "sha256": "17b5867db6a4ff200757054888a2e033f69eba9d9ee56553a148062b27f943fb"
+    },
+    {
+      "path": "site/assets/downloads/MANAGER_READINESS_LEADERSHIP_DEVELOPMENT_REVIEW_EDITION.zip",
+      "sha256": "548ee4673aa1410c8fd5399222986889898dce215f42a775eebaf11588422803"
+    },
+    {
       "path": "site/assets/downloads/book-companion-tools/BAR_BEVERAGE_INVENTORY_ORDERING_FORMS_COMPANION_PACK_v1.0.pdf",
       "sha256": "c88fba6fd3f74f3f496784960f2594db384182896fae61a2d5989272a419739d"
     },
@@ -749,46 +793,6 @@
       "sha256": "db757b2d0b9d613b9beaee33371124f9e76b558ecce6e38e0a059b043dd1af08"
     },
     {
-      "path": "site/assets/downloads/GRAVITY_ELITE_DAILY_CONTROL_FORMS_v1.0.docx",
-      "sha256": "bf4929779f13f7ed46942de8c57184dfffb30dabc4ac51dc07ab6422aff278a0"
-    },
-    {
-      "path": "site/assets/downloads/GRAVITY_ELITE_DAILY_CONTROL_FORMS_v1.0.pdf",
-      "sha256": "d0175289f2e48190d1720d2365bc993a5a8d663a9054b90aa0a4188bc07c2c8a"
-    },
-    {
-      "path": "site/assets/downloads/GRAVITY_ELITE_OPERATIONAL_LOGS_v1.0.xlsx",
-      "sha256": "fcd55e5f4e6e587b1d334188b8a19733ef7f5c0f0dfd3ae688de43424c1f7881"
-    },
-    {
-      "path": "site/assets/downloads/GRAVITY_FEEDBACK_AND_REVIEWS_INSERT_v1.2_2026-09-05.pdf",
-      "sha256": "fd6069febba0c360b61e69a7d8238c0a3ad96dd7a94171e258a324e81c8c4f58"
-    },
-    {
-      "path": "site/assets/downloads/GRAVITY_FEEDBACK_AND_REVIEWS_INSERT_v1.3_2026-09-18.pdf",
-      "sha256": "079fb6e6d86d428fdbfa5a71d7a8f1f48101dce6aa3277a273d2f44738fbe3f6"
-    },
-    {
-      "path": "site/assets/downloads/GRAVITY_RECIPE_WORKS_OFFLINE_2026-09-19.html",
-      "sha256": "752d1cb9666599e10a49e2ecf941e098d64dd195147ecc9ad3842e52e53d9c73"
-    },
-    {
-      "path": "site/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Inventory_Ordering_v1.0.pdf",
-      "sha256": "6b8f500c70fbac26a0104afff17e7b60535c9a8d6d985062c35610183a2f0005"
-    },
-    {
-      "path": "site/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Pour_Cost_Control_v1.0.pdf",
-      "sha256": "83c0c2b3e4da09cd9a4ed3d9a0925e4d94321748be81ee91f71180b5144cd0a2"
-    },
-    {
-      "path": "site/assets/downloads/Gravity_Training_Assignment_Verification_Record_Fast_v1.docx",
-      "sha256": "11e1b1db502a19c9c7da79b1525813ac4a57d42e034f365ec5113a54d7fd0e6a"
-    },
-    {
-      "path": "site/assets/downloads/Gravity_Training_Assignment_Verification_Record_Full_v1.docx",
-      "sha256": "17b5867db6a4ff200757054888a2e033f69eba9d9ee56553a148062b27f943fb"
-    },
-    {
       "path": "site/assets/downloads/gravity-elite-editable-restaurant-employee-handbook-v2.0.docx",
       "sha256": "a2ba72627fe9bf58a8fc337da3154197544236c42ff1a4e01b966112fb0f1973"
     },
@@ -859,10 +863,6 @@
     {
       "path": "site/assets/downloads/labor-tracking-weekly-review-pack-elite-v1.0.pdf",
       "sha256": "a40a6a818e82a27fba84416281de6505fa54c608928331fb85d35205f9037fb7"
-    },
-    {
-      "path": "site/assets/downloads/MANAGER_READINESS_LEADERSHIP_DEVELOPMENT_REVIEW_EDITION.zip",
-      "sha256": "548ee4673aa1410c8fd5399222986889898dce215f42a775eebaf11588422803"
     },
     {
       "path": "site/assets/downloads/manager-labor-control-improvement-pack-elite-v1.0.pdf",
@@ -937,54 +937,6 @@
       "sha256": "8be3ad86ad98965bfb0376f1620a28a308c06128298c15f76548527a9ee1b4a2"
     },
     {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_Inventory_Center_Windows_User_Manual.docx",
-      "sha256": "4f25c58a922069ddf00e279ab53a52f6a64488a71458ac67d3c11079c7f69efb"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_Inventory_Center_Windows_User_Manual.html",
-      "sha256": "40093bc46639e3f345849b5305cb201cd559b310e356f7f53753c333445c988f"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_Inventory_Center_Windows_User_Manual.pdf",
-      "sha256": "a1db036c9190801fecba533ccee0e3f44cfbca65fe6454f2117ff40097fad46e"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_Shift_Lab_Windows_User_Manual.docx",
-      "sha256": "87e2cdc11b09bb42e5f0b53585244282971c859a96fb17ba9be526767924c87b"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_Shift_Lab_Windows_User_Manual.html",
-      "sha256": "f8585f2ce5b0c26f413a6ae056aed8953944ebb4c51db594f6c55205a9b2d62a"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_Shift_Lab_Windows_User_Manual.pdf",
-      "sha256": "cbf7cce3bca5f5142d1f9dd63faaac38116ff459429a5c25ca2714ed8eeccd36"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_SOP_Foundry_Windows_User_Manual.docx",
-      "sha256": "704faf0511a0afa1d372654042e4a6ab657ab2cbe784cc5fabbb12c91b2c7e93"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_SOP_Foundry_Windows_User_Manual.html",
-      "sha256": "9a3c7f1eaab115756884bcd1995162fa928d3a33eb823b172777e6f47a73cb5d"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_SOP_Foundry_Windows_User_Manual.pdf",
-      "sha256": "8bae882198d7a706fa85cfc4642593402b8cb0e83d01adb32ded01952acd0700"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_Work_Study_Lab_Windows_User_Manual.docx",
-      "sha256": "8c4619b58b7cd1ceab5d8335ca85a4426b7bb19f98b1afd0bc565a9f1f7336c1"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_Work_Study_Lab_Windows_User_Manual.html",
-      "sha256": "9845466fd2eca92cec34abfbc969a5be82b67a12a883605332e7c00dfca81951"
-    },
-    {
-      "path": "site/assets/downloads/windows/manuals/current/Gravity_Work_Study_Lab_Windows_User_Manual.pdf",
-      "sha256": "99763bdd7674a5d1cd6068f3947c8c68639fc74bf5d26dd409b1ca15ee7fbe5c"
-    },
-    {
       "path": "site/assets/downloads/windows/manuals/Gravity_Inventory_Center_Windows_Beta_Full_User_Manual_BLACK_AND_WHITE.docx",
       "sha256": "5aaa0e3bb204c735eed9cb51dea3f3642ed67dfc077925d4ea86f7f75d407836"
     },
@@ -999,6 +951,22 @@
     {
       "path": "site/assets/downloads/windows/manuals/Gravity_Inventory_Center_Windows_Beta_Full_User_Manual_COLOR.pdf",
       "sha256": "8e075f2b68c29d5ecb2c4033003380c950840c5e5e5a5b871cb645578b8fcbe4"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/Gravity_SOP_Foundry_Windows_Beta_Full_User_Manual_BLACK_AND_WHITE.docx",
+      "sha256": "833a58bfb19ae03dc9969145676c06650a68a2a78f78294ec6dd5b9f909c8165"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/Gravity_SOP_Foundry_Windows_Beta_Full_User_Manual_BLACK_AND_WHITE.pdf",
+      "sha256": "3ac58c1d84942e988fedc1c1a4608c4f657c39659046fb7ac7748fcdf221cb10"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/Gravity_SOP_Foundry_Windows_Beta_Full_User_Manual_COLOR.docx",
+      "sha256": "de31c01790523a4c42b757b4515746ecb047ee10b5ec25f75008e50af6b0144a"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/Gravity_SOP_Foundry_Windows_Beta_Full_User_Manual_COLOR.pdf",
+      "sha256": "86f1b0cb3ef8f3e18a5b3d3d351f9376de3bc14bb82b7b9b3889145fdbeae4ce"
     },
     {
       "path": "site/assets/downloads/windows/manuals/Gravity_Shift_Lab_Windows_Beta_Full_User_Manual_BLACK_AND_WHITE.docx",
@@ -1017,20 +985,52 @@
       "sha256": "10e9052b10c1d92768ed766a8a67822d46725356906116d8ca2b0d3f2aaccc67"
     },
     {
-      "path": "site/assets/downloads/windows/manuals/Gravity_SOP_Foundry_Windows_Beta_Full_User_Manual_BLACK_AND_WHITE.docx",
-      "sha256": "833a58bfb19ae03dc9969145676c06650a68a2a78f78294ec6dd5b9f909c8165"
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_Inventory_Center_Windows_User_Manual.docx",
+      "sha256": "4f25c58a922069ddf00e279ab53a52f6a64488a71458ac67d3c11079c7f69efb"
     },
     {
-      "path": "site/assets/downloads/windows/manuals/Gravity_SOP_Foundry_Windows_Beta_Full_User_Manual_BLACK_AND_WHITE.pdf",
-      "sha256": "3ac58c1d84942e988fedc1c1a4608c4f657c39659046fb7ac7748fcdf221cb10"
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_Inventory_Center_Windows_User_Manual.html",
+      "sha256": "40093bc46639e3f345849b5305cb201cd559b310e356f7f53753c333445c988f"
     },
     {
-      "path": "site/assets/downloads/windows/manuals/Gravity_SOP_Foundry_Windows_Beta_Full_User_Manual_COLOR.docx",
-      "sha256": "de31c01790523a4c42b757b4515746ecb047ee10b5ec25f75008e50af6b0144a"
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_Inventory_Center_Windows_User_Manual.pdf",
+      "sha256": "a1db036c9190801fecba533ccee0e3f44cfbca65fe6454f2117ff40097fad46e"
     },
     {
-      "path": "site/assets/downloads/windows/manuals/Gravity_SOP_Foundry_Windows_Beta_Full_User_Manual_COLOR.pdf",
-      "sha256": "86f1b0cb3ef8f3e18a5b3d3d351f9376de3bc14bb82b7b9b3889145fdbeae4ce"
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_SOP_Foundry_Windows_User_Manual.docx",
+      "sha256": "704faf0511a0afa1d372654042e4a6ab657ab2cbe784cc5fabbb12c91b2c7e93"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_SOP_Foundry_Windows_User_Manual.html",
+      "sha256": "9a3c7f1eaab115756884bcd1995162fa928d3a33eb823b172777e6f47a73cb5d"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_SOP_Foundry_Windows_User_Manual.pdf",
+      "sha256": "8bae882198d7a706fa85cfc4642593402b8cb0e83d01adb32ded01952acd0700"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_Shift_Lab_Windows_User_Manual.docx",
+      "sha256": "87e2cdc11b09bb42e5f0b53585244282971c859a96fb17ba9be526767924c87b"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_Shift_Lab_Windows_User_Manual.html",
+      "sha256": "f8585f2ce5b0c26f413a6ae056aed8953944ebb4c51db594f6c55205a9b2d62a"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_Shift_Lab_Windows_User_Manual.pdf",
+      "sha256": "cbf7cce3bca5f5142d1f9dd63faaac38116ff459429a5c25ca2714ed8eeccd36"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_Work_Study_Lab_Windows_User_Manual.docx",
+      "sha256": "8c4619b58b7cd1ceab5d8335ca85a4426b7bb19f98b1afd0bc565a9f1f7336c1"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_Work_Study_Lab_Windows_User_Manual.html",
+      "sha256": "9845466fd2eca92cec34abfbc969a5be82b67a12a883605332e7c00dfca81951"
+    },
+    {
+      "path": "site/assets/downloads/windows/manuals/current/Gravity_Work_Study_Lab_Windows_User_Manual.pdf",
+      "sha256": "99763bdd7674a5d1cd6068f3947c8c68639fc74bf5d26dd409b1ca15ee7fbe5c"
     },
     {
       "path": "site/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_215_PROMPTS_2026-09-16.docx",
@@ -1089,16 +1089,16 @@
       "sha256": "3297edf6d95446bc19013de6b85e3f5864fcc09dc27ded4648192598de95d80d"
     },
     {
-      "path": "site/assets/free-resources/packages/current/GRV-F_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "2012b2a5e4d680b800fb033575628e28c5dd158b575bd5021739660953ac3481"
-    },
-    {
       "path": "site/assets/free-resources/packages/current/GRV-FM_SYSTEM_RELEASE_1.1_2026-08-22.zip",
       "sha256": "48ffd87510f5c333ad3bad68d013e5e2e166616103681a364ba8241f7eeeab88"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-FS_SYSTEM_RELEASE_1.1_2026-08-22.zip",
       "sha256": "7f466e8958caff9118d1b43c1d7bb1e0ebe10ed34e9ef2b5797e176141b59b2d"
+    },
+    {
+      "path": "site/assets/free-resources/packages/current/GRV-F_SYSTEM_RELEASE_1.1_2026-08-22.zip",
+      "sha256": "2012b2a5e4d680b800fb033575628e28c5dd158b575bd5021739660953ac3481"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-G_SYSTEM_RELEASE_1.1_2026-08-22.zip",
@@ -1109,12 +1109,12 @@
       "sha256": "7f7dc668b395fcd6df2e82badfee0c64ffa39ce21d8033470640c4cf2eb46b9a"
     },
     {
-      "path": "site/assets/free-resources/packages/current/GRV-I_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "0af5e70cd6a1ff83ff10e412d26c22e4d985fdad35c001e4af83127a3d3c5482"
-    },
-    {
       "path": "site/assets/free-resources/packages/current/GRV-IV_SYSTEM_RELEASE_1.2_2026-08-22.zip",
       "sha256": "e55654b9adf6c48ac9bf7d0b236b553b087c379734d4159ea787da932dee5f04"
+    },
+    {
+      "path": "site/assets/free-resources/packages/current/GRV-I_SYSTEM_RELEASE_1.1_2026-08-22.zip",
+      "sha256": "0af5e70cd6a1ff83ff10e412d26c22e4d985fdad35c001e4af83127a3d3c5482"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-LP_SYSTEM_RELEASE_1.1_2026-08-22.zip",
@@ -1129,12 +1129,12 @@
       "sha256": "dbbe233a1db29917f48973f0dbe9af0f511020925d5a5798a17c0c472f1c7f93"
     },
     {
-      "path": "site/assets/free-resources/packages/current/GRV-R_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "17d6f7f0b4218413e3ced88638cf5c1e5c5499f516ce2ae50d391e62136a52a1"
-    },
-    {
       "path": "site/assets/free-resources/packages/current/GRV-RC_SYSTEM_RELEASE_1.1_2026-08-22.zip",
       "sha256": "ad7e8008c3f7916a1512041abb0bdd9b1f4ad2c506cd604243fa4f1f9ab76b85"
+    },
+    {
+      "path": "site/assets/free-resources/packages/current/GRV-R_SYSTEM_RELEASE_1.1_2026-08-22.zip",
+      "sha256": "17d6f7f0b4218413e3ced88638cf5c1e5c5499f516ce2ae50d391e62136a52a1"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-SF_SYSTEM_RELEASE_1.3_2026-08-22.zip",
@@ -1171,6 +1171,70 @@
     {
       "path": "site/assets/free-resources/sales-intelligence-forecasting/The_Gravity_Sales_Intelligence_and_Forecasting_System_Operating_Manual.pdf",
       "sha256": "20915f63cb63848627e870fa0300aa3507dfd970ab074690a524f8b2a5e6d992"
+    },
+    {
+      "path": "site/assets/images/EMPLOYEE_TRAINING_SOP_TRACKER_LEATHER_FULL_WRAP_2026-08-31.webp",
+      "sha256": "ed28dfa9d99b5dc5cce9fbf70bbcb598600bf817faa2ec2f1fdef7123bfa895b"
+    },
+    {
+      "path": "site/assets/images/FOOD_COST_WASTE_INVENTORY_CONTROL_SITE_COVER_ELITE.webp",
+      "sha256": "3ffb9706b932556c6daa95e8c2453bb295d287fc5c7a532a17230358f940b299"
+    },
+    {
+      "path": "site/assets/images/GRAVITY_15_SYSTEM_LEATHER_COLLECTION_2026-08-28.webp",
+      "sha256": "c9cc754a68636b6d29166ac666b02564ea4c2d12e0c7e59324d18cdf9703d429"
+    },
+    {
+      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_1_SITE_COVER_BLUE_LEATHER_2026-09-17.webp",
+      "sha256": "029b68dd7cb87b8c9b0068485a109fb5420b9d460fa93d1609a9579094437603"
+    },
+    {
+      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_1_SITE_COVER_LEATHER_2026-08-31.webp",
+      "sha256": "42b4f425ecc05551c1841e7eaeafc1fd86bb9777adbfb1648007f28636831ac7"
+    },
+    {
+      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_2_SITE_COVER_BLUE_LEATHER_2026-09-17.webp",
+      "sha256": "1579899b665f0b014c9dcb075b453a38d6b2330735f192768457af0e891dd949"
+    },
+    {
+      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_2_SITE_COVER_LEATHER_2026-08-31.webp",
+      "sha256": "12755a5fe9c3ac7d9cfa3a91c9dfcc615c18a02f05b09a27904cd8a44945bd3f"
+    },
+    {
+      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_3_SITE_COVER_BLUE_LEATHER_2026-09-17.webp",
+      "sha256": "fd1dc38513f911c0833ea605e85e228443f942681dd46edb364c7e795a273434"
+    },
+    {
+      "path": "site/assets/images/LABOR_CONTROL_SCHEDULING_PLANNER_SITE_COVER_LEATHER_2026-08-31.webp",
+      "sha256": "0194135adbc6e927e0e9e3ac2dd5f7552d28c77bd8901c29765db9b997a4dfe5"
+    },
+    {
+      "path": "site/assets/images/MANAGER_READINESS_LEADERSHIP_DEVELOPMENT_WORKBOOK_SITE_COVER_2026-09-05.webp",
+      "sha256": "8244f44dcef92ef13512b1ca8b100ab4204d42792f76c9555748e48591f3ba98"
+    },
+    {
+      "path": "site/assets/images/QUIET_GRAVITY_SITE_COVER_ELITE_2026-08-23.webp",
+      "sha256": "82ff19c4a7b93215eaeed160bf79651a3b40da927c4647105aa25c3922f3dae8"
+    },
+    {
+      "path": "site/assets/images/RESTAURANT_BAR_BEVERAGE_INVENTORY_ORDERING_SITE_COVER_ELITE_2026-08-31.webp",
+      "sha256": "b6205bdb2cafec8eebb2385a706ea8bc3ea91ae54cdd7da7461766c9022f3ce1"
+    },
+    {
+      "path": "site/assets/images/RESTAURANT_BAR_BEVERAGE_POUR_COST_CONTROL_SITE_COVER_ELITE_2026-08-31.webp",
+      "sha256": "bfdf0f786a7ea87581ef260e0ac260d23ec9c67a9e4f40dabe14985dc11d1f6b"
+    },
+    {
+      "path": "site/assets/images/RESTAURANT_SOP_STATION_OPERATIONS_BUILDER_SITE_COVER_LEATHER_2026-08-31.webp",
+      "sha256": "5f65a86d745930db47057d8a2bc5298de7d44d4daf13ddd33bec8cc84eebde47"
+    },
+    {
+      "path": "site/assets/images/SYSTEMS_OF_SERVICE_FLAGSHIP_SITE_COVER_GRAVITY_ELITE_2026-09-04.webp",
+      "sha256": "93564e1d1187c0864bcb274b085bdd096b5b9a3cc8b2c7af5267f8e115c37bb6"
+    },
+    {
+      "path": "site/assets/images/THE_GRAVITY_SYSTEM_CUSTOMER_OVERVIEW_BOOKLET_SITE_GRAPHIC_2026-09-05.webp",
+      "sha256": "1d7e5cd630b68a5aca384c7da37f58df303f6ad07c7af9432be5b0f9c89a4c24"
     },
     {
       "path": "site/assets/images/book-previews/gravity-sop-library-volume-1/page-003.webp",
@@ -1381,10 +1445,6 @@
       "sha256": "9f92fc017718d5a0479562185401943e2cd1a9865ba7859b1f3adca6438999cb"
     },
     {
-      "path": "site/assets/images/EMPLOYEE_TRAINING_SOP_TRACKER_LEATHER_FULL_WRAP_2026-08-31.webp",
-      "sha256": "ed28dfa9d99b5dc5cce9fbf70bbcb598600bf817faa2ec2f1fdef7123bfa895b"
-    },
-    {
       "path": "site/assets/images/field-guide-previews/page-001.webp",
       "sha256": "890247aac31e1bd863e4e004df9f1f21feb2f58c086ac61792a9cbf71098eaef"
     },
@@ -1399,34 +1459,6 @@
     {
       "path": "site/assets/images/field-guide-previews/page-025.webp",
       "sha256": "fe052a4c863124f6a67e12a5152ce278c44a295c3d37019b4e20ef3ce67e69d9"
-    },
-    {
-      "path": "site/assets/images/FOOD_COST_WASTE_INVENTORY_CONTROL_SITE_COVER_ELITE.webp",
-      "sha256": "3ffb9706b932556c6daa95e8c2453bb295d287fc5c7a532a17230358f940b299"
-    },
-    {
-      "path": "site/assets/images/GRAVITY_15_SYSTEM_LEATHER_COLLECTION_2026-08-28.webp",
-      "sha256": "c9cc754a68636b6d29166ac666b02564ea4c2d12e0c7e59324d18cdf9703d429"
-    },
-    {
-      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_1_SITE_COVER_BLUE_LEATHER_2026-09-17.webp",
-      "sha256": "029b68dd7cb87b8c9b0068485a109fb5420b9d460fa93d1609a9579094437603"
-    },
-    {
-      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_1_SITE_COVER_LEATHER_2026-08-31.webp",
-      "sha256": "42b4f425ecc05551c1841e7eaeafc1fd86bb9777adbfb1648007f28636831ac7"
-    },
-    {
-      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_2_SITE_COVER_BLUE_LEATHER_2026-09-17.webp",
-      "sha256": "1579899b665f0b014c9dcb075b453a38d6b2330735f192768457af0e891dd949"
-    },
-    {
-      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_2_SITE_COVER_LEATHER_2026-08-31.webp",
-      "sha256": "12755a5fe9c3ac7d9cfa3a91c9dfcc615c18a02f05b09a27904cd8a44945bd3f"
-    },
-    {
-      "path": "site/assets/images/GRAVITY_SOP_LIBRARY_VOLUME_3_SITE_COVER_BLUE_LEATHER_2026-09-17.webp",
-      "sha256": "fd1dc38513f911c0833ea605e85e228443f942681dd46edb364c7e795a273434"
     },
     {
       "path": "site/assets/images/gravity-document-studio-machine-icon.webp",
@@ -1473,14 +1505,6 @@
       "sha256": "3952968f6ab4d6e65168ec1ec4d732dcc444a676038b58d20be7b2e59b751655"
     },
     {
-      "path": "site/assets/images/LABOR_CONTROL_SCHEDULING_PLANNER_SITE_COVER_LEATHER_2026-08-31.webp",
-      "sha256": "0194135adbc6e927e0e9e3ac2dd5f7552d28c77bd8901c29765db9b997a4dfe5"
-    },
-    {
-      "path": "site/assets/images/MANAGER_READINESS_LEADERSHIP_DEVELOPMENT_WORKBOOK_SITE_COVER_2026-09-05.webp",
-      "sha256": "8244f44dcef92ef13512b1ca8b100ab4204d42792f76c9555748e48591f3ba98"
-    },
-    {
       "path": "site/assets/images/manager-readiness-follow-up-reassessment-cover.png",
       "sha256": "7edd5374c8cd83f7a1175c79b0b363364b242c2eceb7e4b544f38d6add286070"
     },
@@ -1513,10 +1537,6 @@
       "sha256": "cf130851bf2ab1c499cd4c007d95aaad06ed4d2bb1ea8e39a53fa506994af028"
     },
     {
-      "path": "site/assets/images/QUIET_GRAVITY_SITE_COVER_ELITE_2026-08-23.webp",
-      "sha256": "82ff19c4a7b93215eaeed160bf79651a3b40da927c4647105aa25c3922f3dae8"
-    },
-    {
       "path": "site/assets/images/report-approved-masthead.webp",
       "sha256": "9448d065186ccdd1e6f656e73c07e00c1be5441addbb517ca5acce343d330ede"
     },
@@ -1543,18 +1563,6 @@
     {
       "path": "site/assets/images/report-social-preview.jpg",
       "sha256": "fe1ff6dcd7907942fc0c0f1916b08b7c4a19115f88456b208744039df9f65b39"
-    },
-    {
-      "path": "site/assets/images/RESTAURANT_BAR_BEVERAGE_INVENTORY_ORDERING_SITE_COVER_ELITE_2026-08-31.webp",
-      "sha256": "b6205bdb2cafec8eebb2385a706ea8bc3ea91ae54cdd7da7461766c9022f3ce1"
-    },
-    {
-      "path": "site/assets/images/RESTAURANT_BAR_BEVERAGE_POUR_COST_CONTROL_SITE_COVER_ELITE_2026-08-31.webp",
-      "sha256": "bfdf0f786a7ea87581ef260e0ac260d23ec9c67a9e4f40dabe14985dc11d1f6b"
-    },
-    {
-      "path": "site/assets/images/RESTAURANT_SOP_STATION_OPERATIONS_BUILDER_SITE_COVER_LEATHER_2026-08-31.webp",
-      "sha256": "5f65a86d745930db47057d8a2bc5298de7d44d4daf13ddd33bec8cc84eebde47"
     },
     {
       "path": "site/assets/images/shift-lab-icon-192.png",
@@ -1629,16 +1637,12 @@
       "sha256": "549b7ef246994a853646d6b0eab55da097dd71cbda85984f8f766db505fb593c"
     },
     {
-      "path": "site/assets/images/SYSTEMS_OF_SERVICE_FLAGSHIP_SITE_COVER_GRAVITY_ELITE_2026-09-04.webp",
-      "sha256": "93564e1d1187c0864bcb274b085bdd096b5b9a3cc8b2c7af5267f8e115c37bb6"
-    },
-    {
-      "path": "site/assets/images/THE_GRAVITY_SYSTEM_CUSTOMER_OVERVIEW_BOOKLET_SITE_GRAPHIC_2026-09-05.webp",
-      "sha256": "1d7e5cd630b68a5aca384c7da37f58df303f6ad07c7af9432be5b0f9c89a4c24"
-    },
-    {
       "path": "site/assets/images/thomas-butler-author-portrait-quiet-gravity.webp",
       "sha256": "406fe94ad2e56d6d45d77dbb5b8dcf622f58228f5fe53ea2d43cd33bf098c91f"
+    },
+    {
+      "path": "site/assets/js/QR_ENCODER_LICENSE.txt",
+      "sha256": "c62e242d0701d393efbcd32f35cbd2077bb4856768f0f94f5df62f251e7660bc"
     },
     {
       "path": "site/assets/js/ai-prompt-search.js",
@@ -1989,10 +1993,6 @@
       "sha256": "04c341351921a13b6ae347343d068a4941691916c66181e20c5bc8b856d52367"
     },
     {
-      "path": "site/assets/js/QR_ENCODER_LICENSE.txt",
-      "sha256": "c62e242d0701d393efbcd32f35cbd2077bb4856768f0f94f5df62f251e7660bc"
-    },
-    {
       "path": "site/assets/js/registration-identity.js",
       "sha256": "fe7424065b3580add5fb4afb13025ce342f7d0d089dd5a420a133940ac30fa69"
     },
@@ -2111,6 +2111,10 @@
     {
       "path": "site/assets/system-previews/growth-sales-manual.pdf",
       "sha256": "aa2dc39afba498bdadd3b6f26f8784fa6e4f49303954c4877e925fdc02dc0d03"
+    },
+    {
+      "path": "site/assets/system-previews/grv-fm-offline-workspace.html",
+      "sha256": "622ec8d0b823d2c6bbafabd7d9540f81ea6a6e7992489385b65c405dcbb22de0"
     },
     {
       "path": "site/assets/system-previews/guest-relationship-retention-forms.pdf",
@@ -2398,7 +2402,7 @@
     },
     {
       "path": "site/grv-fm-pm-house/index.html",
-      "sha256": "a968be532585e51053b20361bef609e5f8c54794ba03bfe263df2d15dbc2a2ce"
+      "sha256": "e2ffd60a141fcbf6dbdf927c2eb0f23565fff038987bd1707fa3880dfc548300"
     },
     {
       "path": "site/guest-relationship-retention-manual.html",
@@ -2793,6 +2797,70 @@
       "sha256": "a9556055689a2da6a9ecef588854280d5d4fbb7e94c6f0c6bc4adba37d057a70"
     },
     {
+      "path": "site/system-workspaces/grv-c/index.html",
+      "sha256": "542d0b438efcd8ad62fc7826dba16400b6a5bdf51add7538784e2c45fc13dffd"
+    },
+    {
+      "path": "site/system-workspaces/grv-f/index.html",
+      "sha256": "37558ae962f108c92b378906a35dbce384f6f40fabf734ea14c192c05e25e350"
+    },
+    {
+      "path": "site/system-workspaces/grv-fs/index.html",
+      "sha256": "a7f4b5e30fa17b8e7d77d07cdde59a6a61e588876457c7a7e841ee6762a33369"
+    },
+    {
+      "path": "site/system-workspaces/grv-g/index.html",
+      "sha256": "058621ce26be1ca45c743a57ae5f7a70867174cb7308fa5bd3eefdd142ef833a"
+    },
+    {
+      "path": "site/system-workspaces/grv-hr/index.html",
+      "sha256": "6ba7728eced4a19d972a00c6fd922f08a1c166d21fccbb7375b33dba5dd9da10"
+    },
+    {
+      "path": "site/system-workspaces/grv-i/index.html",
+      "sha256": "076ac9cc7ae538408f57c22196db7c7c5cb2c0b33bf37c2d12c3ced7cf47c208"
+    },
+    {
+      "path": "site/system-workspaces/grv-iv/index.html",
+      "sha256": "aa3213becdfa747ce91b72cd5ff1ea6081ab18aa92778a7aa8cd2dfd4e9bb907"
+    },
+    {
+      "path": "site/system-workspaces/grv-lp/index.html",
+      "sha256": "624f36e8235fc92f0cf5f5da8acc9f8433e80657b72a7321be84a1f86bdc64de"
+    },
+    {
+      "path": "site/system-workspaces/grv-m/index.html",
+      "sha256": "49b93e96545bf9d79af83ab516cc2a9c713c7d1039cb6843a2d8f322043bf2a2"
+    },
+    {
+      "path": "site/system-workspaces/grv-p/index.html",
+      "sha256": "b35ac67ccdba326919006f39d9149c997082fef7209350ccd1795eb5a67cb261"
+    },
+    {
+      "path": "site/system-workspaces/grv-r/index.html",
+      "sha256": "5b290d725b9339797c37735cbeeda0e602d42c38b41c1411d85e4e3780553b44"
+    },
+    {
+      "path": "site/system-workspaces/grv-rc/index.html",
+      "sha256": "2eb8095534cfbfad8d709582cc3c29d88bd6b9e0e84ee74c85a7597bf6693402"
+    },
+    {
+      "path": "site/system-workspaces/grv-sf/index.html",
+      "sha256": "9323bcd3dedb6b4fa3af16dcc3840e63d29ca66c4f061d88870dc676ab3e950f"
+    },
+    {
+      "path": "site/system-workspaces/grv-t/index.html",
+      "sha256": "cad5cc9f148685a984ea3120dcf576f45150022f7cb7443fa8fcc6be030e2358"
+    },
+    {
+      "path": "site/system-workspaces/index.html",
+      "sha256": "b22f01bd200d0c0e4ae7e8f1d982013bce04b3a99c151ac7809d6886ecf53c33"
+    },
+    {
+      "path": "site/system-workspaces/workspace-engine.js",
+      "sha256": "98bcbfc25d2a2cef3b63b7255e2ddd6074d4b45a2cee9a9f82b54c1aeefbfb2f"
+    },
+    {
       "path": "site/system.html",
       "sha256": "0dd8a91358652c27a968b88892c75fe4f6f344f9a5f197c26c98bb30a61833c9"
     },
@@ -2827,70 +2895,6 @@
     {
       "path": "site/work-study-prebeta-build.txt",
       "sha256": "ec6076e8c54e56d01e3d6ce8b0614cefc1a3419dc1c54aab19f93963317dd8ae"
-    },
-    {
-      "path": "site/assets/system-previews/grv-fm-offline-workspace.html",
-      "sha256": "622ec8d0b823d2c6bbafabd7d9540f81ea6a6e7992489385b65c405dcbb22de0"
-    },
-    {
-      "path": "site/system-workspaces/index.html",
-      "sha256": "561a4bd659c404c725a95b6931310b0cd7a82bc39549ec23f503dc5f8ac1e6e6"
-    },
-    {
-      "path": "site/system-workspaces/grv-r/index.html",
-      "sha256": "12d9bb8f99ec37a9929e6307370f78ff86538d0e682a49219c464f4596c5ca0f"
-    },
-    {
-      "path": "site/system-workspaces/grv-p/index.html",
-      "sha256": "ae60a1b9218a36d8f85dedd178915e58f7ee23f9cb0c47f4d3fe76c5d3efea5d"
-    },
-    {
-      "path": "site/system-workspaces/grv-i/index.html",
-      "sha256": "085c42c929f974b99118d5277f05e14f9061352662be0e45156b40ef87f02775"
-    },
-    {
-      "path": "site/system-workspaces/grv-rc/index.html",
-      "sha256": "e0096fa7d4b1aac6089572698898c1d0d93adb3a3bc2b83282d39a5c53038d6e"
-    },
-    {
-      "path": "site/system-workspaces/grv-g/index.html",
-      "sha256": "5259b5dc6ba8c1cc0cf69747e63447c9b883fb2e6741a5a31cbcb85355d85d4a"
-    },
-    {
-      "path": "site/system-workspaces/grv-m/index.html",
-      "sha256": "7ae2deafec47e6ca66b21f95f2dd4c46c70e389ba6198dfcb270c5fbfb531cf8"
-    },
-    {
-      "path": "site/system-workspaces/grv-iv/index.html",
-      "sha256": "007fa341ea3b7147f25be0e8c321832061c25082c7709b041f39d4ff78bb7ace"
-    },
-    {
-      "path": "site/system-workspaces/grv-sf/index.html",
-      "sha256": "f4212c790c567e4ea6b2f4238a607cde163786c1e1ae1a8254af5931bf9c60cf"
-    },
-    {
-      "path": "site/system-workspaces/grv-f/index.html",
-      "sha256": "3385d3b9544b825c55ee4be6fc23571c5cb53932c4ee1d4c6af8770eb5b5c6fd"
-    },
-    {
-      "path": "site/system-workspaces/grv-c/index.html",
-      "sha256": "b87e004ccdbc0660225e1b8eecbeb9e3f82d620676b1494f73a6092ed3380970"
-    },
-    {
-      "path": "site/system-workspaces/grv-fs/index.html",
-      "sha256": "318df6561d0aabf6f0b648be0a1e09ee65992f65d1a5fbc9398ddb399a644ec0"
-    },
-    {
-      "path": "site/system-workspaces/grv-t/index.html",
-      "sha256": "131f1ffc2b0e5a672ffe184367f65d6444b78a8f80c667c4e607af8ba7423143"
-    },
-    {
-      "path": "site/system-workspaces/grv-lp/index.html",
-      "sha256": "93bc3d9e6b4ffb8083e86db06ee4157e5a740230dfd934eeb1ff01145d490f2f"
-    },
-    {
-      "path": "site/system-workspaces/grv-hr/index.html",
-      "sha256": "8f2b5875d1ce2a496abd99c419ff97c2f1036587b5c5fc58ba127d3147fb0438"
     }
   ]
 }
