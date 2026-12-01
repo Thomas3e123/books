@@ -214,7 +214,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "0e1beb6e9a0aa45c8bb7c3e92dfc1684b7692f2d6ee8c35cacd78801d00f5ef9"
+      "sha256": "e89f733ea3be1e3f1dba66d465e57a962866a163a8b72364fa5fd0035442cbb0"
     },
     {
       "path": "scripts/build-workspace-packages.cjs",
