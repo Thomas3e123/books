@@ -2827,6 +2827,10 @@
     {
       "path": "site/work-study-prebeta-build.txt",
       "sha256": "ec6076e8c54e56d01e3d6ce8b0614cefc1a3419dc1c54aab19f93963317dd8ae"
+    },
+    {
+      "path": "site/assets/system-previews/grv-fm-offline-workspace.html",
+      "sha256": "ff0678ac7ad94365c753a72cc7effcd5ac8e9a3b8f7c19dde697775ac181a329"
     }
   ]
 }
