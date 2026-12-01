@@ -126,8 +126,7 @@ function standaloneHtml(systemId) {
   const file=path.join(site,sourcePath);
   let html=fs.readFileSync(file,'utf8');
   const handoff=fs.readFileSync(path.join(site,'system-workspaces/handoff-center.js'),'utf8');
-  const handoffJson=JSON.stringify(handoff).replace(/<\/script/gi,'<\\/script');
-  const handoffBlock='<script id="handoff-center-source" type="application/json">'+handoffJson+'</script><script>new Function(JSON.parse(document.getElementById("handoff-center-source").textContent))()</script>';
+  const handoffBlock='<script data-handoff-center>'+handoff+'</script>';
   if (!isFm && systemId!=='GRV-F') {
     const engine=fs.readFileSync(path.join(site,'system-workspaces/workspace-engine.js'),'utf8');
     const engineJson=JSON.stringify(engine).replace(/<\/script/gi,'<\\/script');
