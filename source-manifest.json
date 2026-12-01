@@ -218,7 +218,7 @@
     },
     {
       "path": "scripts/build-workspace-packages.cjs",
-      "sha256": "11606bb3aad92bb673911eae58dc33d1f2d142e63260ae5f0536c473623f7a03"
+      "sha256": "fce2d23215f64fcc42ad2c31771168f05682425450561f1b626dd3cfc80be43f"
     },
     {
       "path": "site/_headers",
