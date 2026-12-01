@@ -12,7 +12,7 @@
     "jspdf": "4.2.1"
   },
   "scripts": {
-    "build": "node scripts/verify-source.cjs && node scripts/build-handbook.mjs",
+    "build": "node scripts/verify-source.cjs && node scripts/build-handbook.mjs && node scripts/build-workspace-packages.cjs",
     "manifest": "node scripts/update-manifest.cjs"
   },
   "devDependencies": {
