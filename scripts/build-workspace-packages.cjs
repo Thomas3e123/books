@@ -122,9 +122,12 @@ function appendFiles(zip,files) {
 function standaloneHtml(systemId) {
   const isFm=systemId==='GRV-FM';
   const pagePath=isFm?'grv-fm-pm-house/index.html':`system-workspaces/${systemId.toLowerCase()}/index.html`;
-  const sourcePath=isFm?'assets/system-previews/grv-fm-offline-workspace.html':pagePath;
+  const sourcePath=pagePath;
   const file=path.join(site,sourcePath);
   let html=fs.readFileSync(file,'utf8');
+  const handoff=fs.readFileSync(path.join(site,'system-workspaces/handoff-center.js'),'utf8');
+  const handoffJson=JSON.stringify(handoff).replace(/<\\/script/gi,'<\\\\/script');
+  const handoffBlock='<script id="handoff-center-source" type="application/json">'+handoffJson+'</script><script>new Function(JSON.parse(document.getElementById("handoff-center-source").textContent))()</script>';
   if (!isFm && systemId!=='GRV-F') {
     const engine=fs.readFileSync(path.join(site,'system-workspaces/workspace-engine.js'),'utf8');
     const engineJson=JSON.stringify(engine).replace(/<\/script/gi,'<\\/script');
@@ -132,6 +135,10 @@ function standaloneHtml(systemId) {
     const before=html;
     html=html.replace(/<script src="[^"]*workspace-engine\.js" data-workspace-engine><\/script>/,embedded);
     if (html===before) throw new Error('Could not embed offline engine for '+systemId);
+  } else {
+    const before=html;
+    html=html.replace(/<script[^>]*data-handoff-center[^>]*><\\/script>/,handoffBlock);
+    if (html===before) throw new Error('Could not embed handoff tool for '+systemId);
   }
   return html;
 }
@@ -144,7 +151,7 @@ OPEN THE OFFLINE WORKSPACE
 Open "Offline Workspace.html" in a current desktop browser. The manual, forms library, and complete system pack remain available from the online workspace when connected.
 
 SAVE AND MOVE WORK
-Records are saved by this workspace in the browser on this device. They are not uploaded or synced automatically. Export a JSON backup before switching devices or clearing browser data. Restore only into the matching system workspace; the app checks the system identity and displays a confirmation before replacing local records. Keep a separate backup copy.
+Records are saved by this workspace in the browser on this device. They are not uploaded or synced automatically. Export a JSON backup before switching devices or clearing browser data. Restore only into the matching system workspace; the app checks the system identity and displays a confirmation before replacing local records. Keep a separate backup copy.\n\nCONNECT WORKSPACES WHEN NEEDED\nUse the handoff center to send a short, separate work item to another workspace. Online workspaces in the same browser and on the same site can see the target inbox through browser storage. For offline use or another device, export the handoff JSON and import it in the receiving workspace; the receiver can export a status response for the sender to import. Handoffs do not merge into operational records. Share only a safe summary and permitted reference; do not include guest contact details, protected employee information, credentials, security codes, or bank details.
 
 ONLINE WORKSPACE
 ${onlineUrl}
@@ -188,4 +195,5 @@ function addPackage(systemId) {
     console.log('Added '+result.added+' workspace companion files to '+zipName);
   } else console.log('Workspace companions already present in '+zipName);
 }
+fs.writeFileSync(path.join(site,'assets/system-previews/grv-fm-offline-workspace.html'),standaloneHtml('GRV-FM'));
 for (const id of systems) addPackage(id);
