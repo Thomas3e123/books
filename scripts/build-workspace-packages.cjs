@@ -128,7 +128,8 @@ function standaloneHtml(systemId) {
   if (!isFm && systemId!=='GRV-F') {
     const engine=fs.readFileSync(path.join(site,'system-workspaces/workspace-engine.js'),'utf8');
     const safeEngine=engine.replace(/<\/script/gi,'<\\/script');
-    const embedded='<script id="offline-engine" type="text/plain">'+safeEngine+'</script><script>new Function(document.getElementById("offline-engine").textContent)()</script>';
+    const engineJson=JSON.stringify(engine).replace(/<\\/script/gi,'<\\\\/script');
+    const embedded='<script id="offline-engine" type="application/json">'+engineJson+'</script><script>new Function(JSON.parse(document.getElementById("offline-engine").textContent))()</script>';
     const before=html;
     html=html.replace(/<script src="[^"]*workspace-engine\.js" data-workspace-engine><\/script>/,embedded);
     if (html===before) throw new Error('Could not embed offline engine for '+systemId);
@@ -174,7 +175,7 @@ function addPackage(systemId) {
   const zipName=fs.readdirSync(packageDir).find(n=>n.startsWith(systemId+'_SYSTEM_RELEASE_')&&n.endsWith('.zip'));
   if (!zipName) throw new Error('Missing official ZIP for '+systemId);
   const zipPath=path.join(packageDir,zipName);
-  const onlineUrl=systemId==='GRV-FM'?'https://gravityleadershipsystem.com/grv-fm-pm-house/':`https://gravityleadershipsystem.com/system-workspaces/${systemId.toLowerCase()}/`;
+  const onlineUrl=systemId==='GRV-FM'?'https://gravityleadershipsystem.com/system-workspaces/':`https://gravityleadershipsystem.com/system-workspaces/${systemId.toLowerCase()}/`;
   const files=[
     {name:'Online Workspace/Offline Workspace.html',content:standaloneHtml(systemId)},
     {name:'Online Workspace/Workspace Quick Start.txt',content:quickStart(systemId,onlineUrl)},
