@@ -14,7 +14,7 @@ function assetVersion(rel){
   assetVersions.set(rel,version);
   return version;
 }
-const privatePage=/^(apps\/|handbook-creator\/|404\.html$|(?:testing-room|pilot-room)(?:-manager)?\.html$|gravity-report-confirmed\.html$|register\.html$|registration-thanks\.html$|gravity-report-thanks\.html$|review-thanks\.html$)/;
+const privatePage=/^(apps\/|handbook-creator\/|system-workspaces\/|grv-fm-pm-house\/|assets\/system-previews\/grv-fm-offline-workspace\.html$|facilities-house-pilot\.html$|404\.html$|(?:testing-room|pilot-room)(?:-manager)?\.html$|gravity-report-confirmed\.html$|register\.html$|registration-thanks\.html$|gravity-report-thanks\.html$|review-thanks\.html$)/;
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.cpSync(source,out,{recursive:true});
 // Correct CURRENT customer-facing claims in production without rewriting historical
 // milestone counts (e.g. September's 215-prompt release). The controlled current
