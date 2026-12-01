@@ -122,7 +122,7 @@ function appendFiles(zip,files) {
 function standaloneHtml(systemId) {
   const isFm=systemId==='GRV-FM';
   const pagePath=isFm?'grv-fm-pm-house/index.html':`system-workspaces/${systemId.toLowerCase()}/index.html`;
-  const sourcePath=pagePath;
+  const sourcePath=isFm?'assets/system-previews/grv-fm-offline-workspace.html':pagePath;
   const file=path.join(site,sourcePath);
   let html=fs.readFileSync(file,'utf8');
   const handoff=fs.readFileSync(path.join(site,'system-workspaces/handoff-center.js'),'utf8');
