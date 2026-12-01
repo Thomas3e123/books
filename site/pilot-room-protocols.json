@@ -1,5 +1,5 @@
 {
-  "version": "1.5",
+  "version": "1.7",
   "title": "Gravity Tool and Process Test Protocols",
   "instructions": "This catalog is limited to tools and processes linked from Gravity’s public pages at the time it was prepared. If a listed link no longer opens, record the failing URL and mark that case Blocked. Use fictional restaurant data. For every case, record Pass, Fail, Blocked, Not tested, or Not applicable. If the expected result is unclear, mark Blocked or Not tested and describe what needs clarification. Do not enter private employee, guest, payroll, payment, or exact financial records. Analytics and conversion checks require a manager with access to the live analytics account and production diagnostics.",
   "suites": [
@@ -1055,6 +1055,108 @@
           "Protect private information",
           "Use only a public, non-sensitive question. Review the privacy notice and do not enter employee, guest, payroll, payment, or confidential restaurant details.",
           "The guide’s stated data handling is understandable and no private test information is required."
+        ]
+      ]
+    },
+    {
+      "id": "grv-fm-pm-house",
+      "title": "GRV-FM Facilities & Maintenance Workspace",
+      "url": "/grv-fm-pm-house/",
+      "purpose": "Test the guided facilities and preventive-maintenance workflow with fictional assets and approved-source examples. Check that it organizes work without inventing maintenance instructions or intervals.",
+      "setup": "Use fictional location and equipment only. Do not copy a real restaurant's asset list, vendor contract, or service history into a test. The workspace saves sample data in this browser on this device. Cross-workspace handoffs require an explicit action; operating records do not merge automatically.",
+      "cases": [
+        [
+          "FM-PM-01",
+          "Open the workspace",
+          "From the Pilot Room catalog, open the GRV-FM Facilities & Maintenance Workspace.",
+          "The page identifies GRV-FM and guides the manager through overview, setup, calendar, work evidence, and follow-up."
+        ],
+        [
+          "FM-PM-02",
+          "Follow the guided workflow",
+          "Use the Overview workflow and click the next step. Start one fictional task.",
+          "The system makes the manager's next action clear and moves to the matching workspace section."
+        ],
+        [
+          "FM-PM-03",
+          "Check source-first scheduling",
+          "Save one task as a draft without an approved source, owner, interval, or due date; then review the guided prompts.",
+          "The task remains a draft and the program explains what is needed before scheduling. It does not invent an interval or maintenance procedure."
+        ],
+        [
+          "FM-PM-04",
+          "Record work and evidence",
+          "Complete a scheduled fictional task and enter a completion date, work note, evidence reference, verifier, next due date, and optional finding.",
+          "The completion appears in history, the next due date is carried forward, and any finding appears in follow-up."
+        ],
+        [
+          "FM-PM-05",
+          "Edit, export, and restore",
+          "Edit a task and save. Export a backup and restore it in a disposable browser profile.",
+          "An active item is preserved until the edit is saved. The backup can restore tasks and work history."
+        ],
+        [
+          "FM-PM-06",
+          "Check the connection boundary",
+          "Send a fictional follow-up through the handoff center to a different workspace. Review it there, then return or close it.",
+          "The handoff is an explicit, separate work item. It does not silently merge maintenance records or claim a system connection that was not used."
+        ]
+      ]
+    },
+    {
+      "id": "system-workspaces",
+      "title": "System Workspaces — customer walkthrough",
+      "url": "/system-workspaces/",
+      "purpose": "Walk through one online system workspace, try a small workflow, locate its support materials, and check the explicit handoff path without merging records.",
+      "setup": "Choose one workspace from the required selector. Use fictional restaurant data only. Test one workspace per report; save another report if you test a different system. Do not enter private employee, guest, payroll, payment, password, or exact financial information.",
+      "cases": [
+        [
+          "WS-01",
+          "Find and open a workspace",
+          "Choose one workspace from the selector and open the System Workspaces hub. Follow the matching link.",
+          "The hub identifies the selected system, and its page opens with a clear purpose and a route back to the hub."
+        ],
+        [
+          "WS-02",
+          "Follow one useful workflow",
+          "Use the workspace's first workflow or recommended starting point with a fictional example.",
+          "The next action is understandable, and the page does not require unrelated forms or data before starting."
+        ],
+        [
+          "WS-03",
+          "Save, revise, and reopen a sample",
+          "Enter a small fictional record, save it, revise it, and reload the page.",
+          "The saved record persists as described, and the revision is visible. Record any confusing or missing step."
+        ],
+        [
+          "WS-04",
+          "Locate the manuals and packet",
+          "Find the manual, forms, system ZIP, and any available offline-workspace instructions.",
+          "The support materials are findable and the download opens. If an item is not offered for this workspace, record it as Not applicable."
+        ],
+        [
+          "WS-05",
+          "Send an explicit handoff",
+          "Use the handoff center to send a fictional, non-sensitive work item to a different workspace in the same browser.",
+          "The receiving workspace can see the handoff after an explicit open/accept action. The source and destination operational records remain separate."
+        ],
+        [
+          "WS-06",
+          "Return or close the handoff",
+          "Return the sample handoff or close it, then inspect the source and receiving workspaces.",
+          "The outcome is recorded clearly, and neither workspace silently changes its operational records."
+        ],
+        [
+          "WS-07",
+          "Check the offline option",
+          "If an offline workspace or packet is provided, open it and inspect the instructions. Do not import over a real record.",
+          "The offline copy explains its save/backup limits and any packet can be reviewed before import. Mark unavailable options Not applicable."
+        ],
+        [
+          "WS-08",
+          "Report effort and gaps",
+          "Record approximate time, confusing language, a missing practical tool, repeated entry, or a step that would create manager work.",
+          "The report makes it clear what the tester completed and what would make the workflow easier, without requesting sensitive records."
         ]
       ]
     }

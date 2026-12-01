@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Facilities &amp; Maintenance Pilot | Gravity</title>
+  <meta name="description" content="A guided facilities repair workflow pilot for intake, approval, outside work, and manager verification.">
+  <link rel="icon" href="/assets/images/gravity-system-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/facilities-house-pilot.css">
+  <script defer src="/assets/js/facilities-house-pilot.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="brand" href="/gravity-assist" aria-label="Return to Gravity Assist">GRAVITY ASSIST</a>
+    <span class="pilot-tag">SYSTEM WORKSPACE PILOT</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">GRV-FM · FACILITIES &amp; MAINTENANCE</p>
+      <h1>Repair Follow-Up Workspace</h1>
+      <p class="lead">One guided path from a reported facility problem to assigned work, outside service confirmation, and a verified close.</p>
+      <div class="principle">
+        <strong>This pilot covers five controls:</strong> FM16 Repair Request Intake, FM17 Repair Priority &amp; Approval, FM18 Downtime &amp; Service Interruption, FM19 Vendor Service Work Verification, and FM28 Maintenance Corrective Action.
+      </div>
+      <p class="storage-note"><strong>Pilot data is saved in this browser on this device.</strong> It is not shared with other managers or devices yet. Use this as a workflow pilot, not as the restaurant’s official maintenance record.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Repair Follow-Up Workspace sections">
+      <button type="button" class="tab active" data-view="dashboard" aria-current="page">Open work</button>
+      <button type="button" class="tab" data-view="intake">Report a problem</button>
+    </nav>
+
+    <section id="dashboard" class="view active" aria-labelledby="dashboard-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="dashboard-title">Facilities work</h2></div>
+        <button type="button" class="primary" data-open-intake>Start a repair</button>
+      </div>
+      <div class="metrics" aria-label="Repair status summary">
+        <article class="metric"><span>Open cases</span><strong id="metric-open">0</strong></article>
+        <article class="metric"><span>Outside work pending</span><strong id="metric-outside">0</strong></article>
+        <article class="metric"><span>Needs manager verification</span><strong id="metric-verify">0</strong></article>
+      </div>
+      <div id="empty-state" class="empty-state">
+        <h3>No repair cases yet</h3>
+        <p>Start with one real facilities issue. This workspace will show the next action and keep the intake, approval, vendor work, and verification together.</p>
+        <button type="button" class="primary" data-open-intake>Report the first issue</button>
+      </div>
+      <div id="case-list" class="case-list" aria-live="polite"></div>
+    </section>
+
+    <section id="intake" class="view" aria-labelledby="intake-title" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">FM16 · REPAIR REQUEST INTAKE</p><h2 id="intake-title">What needs attention?</h2></div>
+        <button type="button" class="quiet" data-show-dashboard>Back to open work</button>
+      </div>
+      <form id="intake-form">
+        <div class="field-grid">
+          <label>Restaurant or location
+            <input name="location" autocomplete="organization" required maxlength="100">
+          </label>
+          <label>Asset ID or area
+            <input name="asset" autocomplete="off" required maxlength="120" placeholder="For example: walk-in cooler or dining room ceiling">
+          </label>
+          <label>Reported by
+            <input name="reportedBy" autocomplete="name" required maxlength="80">
+          </label>
+          <label>Date and time observed
+            <input name="reportedAt" type="datetime-local" required>
+          </label>
+          <label>Service impact
+            <select name="serviceImpact" required>
+              <option value="">Choose the current impact</option>
+              <option>No interruption</option>
+              <option>Limited service impact</option>
+              <option>Major service interruption</option>
+              <option>Critical operation affected</option>
+            </select>
+          </label>
+        </div>
+        <label>What did you observe?
+          <textarea name="symptom" required maxlength="1200" rows="3" placeholder="Describe observable facts. Do not guess at the cause."></textarea>
+        </label>
+        <div class="field-grid">
+          <label>Immediate control already taken
+            <textarea name="immediateControl" maxlength="800" rows="2" placeholder="If none, enter “None yet” and assign the next action."></textarea>
+          </label>
+          <label>Requested next action
+            <textarea name="requestedAction" required maxlength="800" rows="2" placeholder="What needs to happen next?"></textarea>
+          </label>
+          <label>Photo or evidence reference
+            <input name="evidenceRef" maxlength="240" placeholder="Optional link or record reference">
+          </label>
+        </div>
+        <fieldset>
+          <legend>Does this involve a safety or food-loss concern?</legend>
+          <label class="check"><input type="checkbox" name="safetyImpact"> Safety concern needs qualified review</label>
+          <label class="check"><input type="checkbox" name="foodLossImpact"> Food-safety or food-loss dependency may be affected</label>
+          <p class="hint">If yes, the workspace will add a handoff reminder. Follow the restaurant’s approved emergency and food-safety procedures.</p>
+        </fieldset>
+        <div class="form-actions">
+          <button class="primary" type="submit">Save intake and show next step</button>
+          <button class="quiet" type="button" data-show-dashboard>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="case-workspace" class="view" aria-labelledby="case-title" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow" id="case-ref"></p><h2 id="case-title">Repair case</h2></div>
+        <button type="button" class="quiet" data-show-dashboard>Back to open work</button>
+      </div>
+      <div id="answer-card" class="answer-card" aria-live="polite"></div>
+      <div class="step-track" id="step-track" aria-label="Repair workflow progress"></div>
+
+      <details class="workflow-step" id="assignment-step" open>
+        <summary><span>1</span><strong>Assign and approve the work</strong><small>FM17 · owner, due date, priority, and approval</small></summary>
+        <form id="assignment-form" class="step-body">
+          <div class="field-grid">
+            <label>Action owner
+              <input name="owner" required maxlength="80" autocomplete="name">
+            </label>
+            <label>Due date
+              <input name="dueDate" type="date" required>
+            </label>
+            <label>Priority from the approved local matrix
+              <input name="priority" required maxlength="50" placeholder="Use the restaurant’s approved label">
+            </label>
+            <label>Estimated cost, if known
+              <input name="estimatedCost" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Optional">
+            </label>
+            <label>Approved vendor, if known
+              <input name="vendor" maxlength="100" placeholder="Leave blank if not assigned">
+            </label>
+            <label>Approval decision
+              <select name="approvalDecision" required>
+                <option value="">Choose</option><option>Not required</option><option>Waiting for approval</option><option>Approved</option><option>Declined</option>
+              </select>
+            </label>
+            <label>Approved by
+              <input name="approvedBy" maxlength="80" placeholder="Required when approval is granted">
+            </label>
+            <label>Warranty or contract option
+              <input name="warrantyOption" maxlength="180" placeholder="For example: check warranty before paid repair">
+            </label>
+            <label>Required completion date
+              <input name="requiredCompletion" type="date">
+            </label>
+          </div>
+          <label>Downtime or continuity impact
+            <textarea name="downtimeImpact" maxlength="800" rows="2" placeholder="Describe expected interruption or continuity effect; enter None if not affected."></textarea>
+          </label>
+          <label>Authorized work or next action
+            <textarea name="authorizedWork" required maxlength="1000" rows="3" placeholder="State what may be done next and any approval boundary."></textarea>
+          </label>
+          <div class="handoffs">
+            <h3>Connected system handoffs</h3>
+            <p class="hint">The manuals assign these domains to separate systems. Record only the handoff needed for this case.</p>
+            <label class="check"><input type="checkbox" name="handoffFS"> GRV-FS Food Safety &amp; Sanitation — safety or food-handling review</label>
+            <label class="check"><input type="checkbox" name="handoffRC"> GRV-RC Risk &amp; Continuity — major interruption or workaround</label>
+            <label class="check"><input type="checkbox" name="handoffP"> GRV-P Performance &amp; Profitability — cost or downtime effect</label>
+            <div class="field-grid">
+              <label>Receiving owner / team
+                <input name="handoffOwner" maxlength="100" placeholder="Who received the handoff?">
+              </label>
+              <label>Handoff status
+                <select name="handoffStatus"><option>Not sent</option><option>Sent — awaiting confirmation</option><option>Confirmed</option><option>Not required</option></select>
+              </label>
+            </div>
+          </div>
+          <div class="form-actions"><button class="primary" type="submit">Save assignment</button></div>
+        </form>
+      </details>
+
+      <details class="workflow-step" id="outside-step">
+        <summary><span>2</span><strong>Record outside work</strong><small>FM18 / FM19 · downtime, vendor work, quote, and remaining issue</small></summary>
+        <form id="outside-form" class="step-body">
+          <div class="field-grid">
+            <label>Vendor or outside party
+              <input name="vendor" maxlength="100">
+            </label>
+            <label>Visit date
+              <input name="visitDate" type="date">
+            </label>
+            <label>Outside work status
+              <select name="outsideStatus" required><option value="">Choose</option><option>Not required — internal fix</option><option>Not assigned</option><option>Scheduled</option><option>In progress</option><option>Work reported complete</option><option>Blocked / delayed</option></select>
+            </label>
+            <label>Quote / invoice matches authorization?
+              <select name="quoteMatch"><option>Not reviewed</option><option>Matches</option><option>Does not match</option><option>Not applicable</option></select>
+            </label>
+            <label>Downtime started
+              <input name="downtimeStart" type="datetime-local">
+            </label>
+            <label>Downtime ended or recovery time
+              <input name="downtimeEnd" type="datetime-local">
+            </label>
+          </div>
+          <label>Workaround used during the interruption
+            <textarea name="workaround" maxlength="800" rows="2"></textarea>
+          </label>
+          <label>Lost product, time, or sales evidence
+            <textarea name="lossEvidence" maxlength="800" rows="2"></textarea>
+          </label>
+          <label>Recovery condition
+            <textarea name="recoveryCondition" maxlength="800" rows="2" placeholder="What condition must be restored before the issue is considered recovered?"></textarea>
+          </label>
+          <label>Work authorized
+            <textarea name="authorizedWork" maxlength="1000" rows="2"></textarea>
+          </label>
+          <label>Work reported complete / evidence received
+            <textarea name="completedWork" maxlength="1000" rows="3" placeholder="Record what the vendor or outside party says was completed and the evidence received."></textarea>
+          </label>
+          <div class="field-grid">
+            <label>Parts used
+              <textarea name="partsUsed" maxlength="600" rows="2"></textarea>
+            </label>
+            <label>Warranty note
+              <textarea name="warrantyNote" maxlength="600" rows="2"></textarea>
+            </label>
+            <label>Next action
+              <input name="nextAction" maxlength="300">
+            </label>
+            <label>Next action due
+              <input name="nextDue" type="date">
+            </label>
+          </div>
+          <label>Remaining issue
+            <textarea name="remainingIssue" maxlength="1000" rows="2"></textarea>
+          </label>
+          <div class="form-actions"><button class="primary" type="submit">Save outside-work update</button></div>
+        </form>
+      </details>
+
+      <details class="workflow-step" id="verify-step">
+        <summary><span>3</span><strong>Verify and close</strong><small>FM19 / FM28 · manager confirms the result</small></summary>
+        <form id="verify-form" class="step-body">
+          <div class="field-grid">
+            <label>Manager verifying
+              <input name="verifiedBy" required maxlength="80" autocomplete="name">
+            </label>
+            <label>Verification date
+              <input name="verifiedDate" type="date" required>
+            </label>
+            <label>Does the asset or area meet the required condition now?
+              <select name="meetsStandard" required><option value="">Choose</option><option value="yes">Yes — I checked it</option><option value="no">No — further action is needed</option></select>
+            </label>
+            <label>Recovery verified by
+              <input name="recoveryVerifiedBy" maxlength="80" placeholder="Manager confirming recovery">
+            </label>
+          </div>
+          <label>What did you personally verify?
+            <textarea name="verificationEvidence" required maxlength="1200" rows="3" placeholder="Describe the observed result or record checked."></textarea>
+          </label>
+          <label>Remaining issue / next action
+            <textarea name="remainingIssue" maxlength="1000" rows="2"></textarea>
+          </label>
+          <fieldset>
+            <legend>Is a formal corrective action needed?</legend>
+            <label class="check"><input type="checkbox" name="correctiveRequired" id="corrective-required"> This was a material failure or a repeat issue that needs formal follow-up</label>
+            <p class="hint">FM28 says not to formalize a trivial one-time fix that was resolved immediately and is unlikely to recur.</p>
+          </fieldset>
+          <div id="corrective-details" class="handoffs" hidden>
+            <h3>FM28 · Corrective action</h3>
+            <div class="field-grid">
+              <label>Failure or repeat issue
+                <textarea name="repeatIssue" maxlength="800" rows="2"></textarea>
+              </label>
+              <label>Cause review
+                <select name="causeReview"><option value="">Choose</option><option>Under review</option><option>Confirmed</option></select>
+              </label>
+              <label>Cause or review note
+                <textarea name="causeNote" maxlength="800" rows="2" placeholder="Record confirmed evidence or state what remains under review."></textarea>
+              </label>
+              <label>Required correction
+                <textarea name="requiredCorrection" maxlength="800" rows="2"></textarea>
+              </label>
+              <label>Corrective-action owner
+                <input name="correctiveOwner" maxlength="80">
+              </label>
+              <label>Corrective-action due date
+                <input name="correctiveDue" type="date">
+              </label>
+              <label>Corrective-action status
+                <select name="correctiveStatus"><option value="">Choose</option><option>Open</option><option>Assigned</option><option>In Progress</option><option>Corrected</option><option>Verified Closed</option></select>
+              </label>
+              <label>Residual risk / next review
+                <textarea name="residualRisk" maxlength="800" rows="2"></textarea>
+              </label>
+            </div>
+          </div>
+          <p class="hint">A case closes only when a manager confirms the result meets the required condition and no unresolved repair issue remains. Any formal corrective action must also meet its own verification standard.</p>
+          <div class="form-actions"><button class="primary" type="submit">Save verification</button></div>
+        </form>
+      </details>
+      <div class="form-actions case-actions"><button type="button" class="danger" id="delete-case">Delete pilot case</button></div>
+    </section>
+  </main>
+  <footer><p>Gravity Facilities &amp; Maintenance Workspace pilot · Built around the published GRV-FM Release 1.1 controls.</p><p>Manual and system kit: <a href="/assets/system-previews/facilities-maintenance-manual.pdf">Facilities &amp; Maintenance manual (PDF)</a> · <a href="/assets/free-resources/packages/current/GRV-FM_SYSTEM_RELEASE_1.1_2026-08-22.zip">GRV-FM kit download</a></p></footer>
+</body>
+</html>

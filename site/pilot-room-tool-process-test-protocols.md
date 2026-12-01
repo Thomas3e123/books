@@ -1,6 +1,6 @@
 # Gravity Tool and Process Test Protocols
 
-Version 1.5 · 25 guides · 142 individual checks
+Version 1.7 · 27 guides · 156 individual checks
 
 This catalog is limited to tools and processes linked from Gravity’s public pages at the time it was prepared. If a listed link no longer opens, record the failing URL and mark that case Blocked. Use fictional restaurant data. For every case, record Pass, Fail, Blocked, Not tested, or Not applicable. If the expected result is unclear, mark Blocked or Not tested and describe what needs clarification. Do not enter private employee, guest, payroll, payment, or exact financial records. Analytics and conversion checks require a manager with access to the live analytics account and production diagnostics.
 
@@ -712,3 +712,81 @@ This catalog is limited to tools and processes linked from Gravity’s public pa
 #### ASK-04 — Protect private information
 **Do this:** Use only a public, non-sensitive question. Review the privacy notice and do not enter employee, guest, payroll, payment, or confidential restaurant details.
 **Expected:** The guide’s stated data handling is understandable and no private test information is required.
+
+## GRV-FM Facilities & Maintenance Workspace — Pilot checks
+
+### FM-PM-01 — Open the workspace
+**Action:** Open the workspace
+**Procedure:** From the Pilot Room catalog, open the GRV-FM Facilities & Maintenance Workspace.
+**Expected:** The page identifies GRV-FM and guides the manager through overview, setup, calendar, work evidence, and follow-up.
+
+### FM-PM-02 — Follow the guided workflow
+**Action:** Follow the guided workflow
+**Procedure:** Use the Overview workflow and click the next step. Start one fictional task.
+**Expected:** The system makes the manager's next action clear and moves to the matching workspace section.
+
+### FM-PM-03 — Check source-first scheduling
+**Action:** Check source-first scheduling
+**Procedure:** Save one task as a draft without an approved source, owner, interval, or due date; then review the guided prompts.
+**Expected:** The task remains a draft and the program explains what is needed before scheduling. It does not invent an interval or maintenance procedure.
+
+### FM-PM-04 — Record work and evidence
+**Action:** Record work and evidence
+**Procedure:** Complete a scheduled fictional task and enter a completion date, work note, evidence reference, verifier, next due date, and optional finding.
+**Expected:** The completion appears in history, the next due date is carried forward, and any finding appears in follow-up.
+
+### FM-PM-05 — Edit, export, and restore
+**Action:** Edit, export, and restore
+**Procedure:** Edit a task and save. Export a backup and restore it in a disposable browser profile.
+**Expected:** An active item is preserved until the edit is saved. The backup can restore tasks and work history.
+
+### FM-PM-06 — Check the connection boundary
+**Action:** Check the connection boundary
+**Procedure:** Send a fictional follow-up through the handoff center to a different workspace. Review it there, then return or close it.
+**Expected:** The handoff is an explicit, separate work item. It does not silently merge maintenance records or claim a system connection that was not used.
+
+## System Workspaces — customer walkthrough
+
+**Purpose:** Walk through one online system workspace, try a small workflow, locate its support materials, and check the explicit handoff path without merging records.
+**Starting page:** `/system-workspaces/`
+**Sample setup:** Choose one workspace from the required selector. Use fictional restaurant data only. Test one workspace per report; save another report if you test a different system. Do not enter private employee, guest, payroll, payment, password, or exact financial information.
+
+### WS-01 — Find and open a workspace
+**Action:** Find and open a workspace
+**Procedure:** Choose one workspace from the selector and open the System Workspaces hub. Follow the matching link.
+**Expected:** The hub identifies the selected system, and its page opens with a clear purpose and a route back to the hub.
+
+### WS-02 — Follow one useful workflow
+**Action:** Follow one useful workflow
+**Procedure:** Use the workspace's first workflow or recommended starting point with a fictional example.
+**Expected:** The next action is understandable, and the page does not require unrelated forms or data before starting.
+
+### WS-03 — Save, revise, and reopen a sample
+**Action:** Save, revise, and reopen a sample
+**Procedure:** Enter a small fictional record, save it, revise it, and reload the page.
+**Expected:** The saved record persists as described, and the revision is visible. Record any confusing or missing step.
+
+### WS-04 — Locate the manuals and packet
+**Action:** Locate the manuals and packet
+**Procedure:** Find the manual, forms, system ZIP, and any available offline-workspace instructions.
+**Expected:** The support materials are findable and the download opens. If an item is not offered for this workspace, record it as Not applicable.
+
+### WS-05 — Send an explicit handoff
+**Action:** Send an explicit handoff
+**Procedure:** Use the handoff center to send a fictional, non-sensitive work item to a different workspace in the same browser.
+**Expected:** The receiving workspace can see the handoff after an explicit open/accept action. The source and destination operational records remain separate.
+
+### WS-06 — Return or close the handoff
+**Action:** Return or close the handoff
+**Procedure:** Return the sample handoff or close it, then inspect the source and receiving workspaces.
+**Expected:** The outcome is recorded clearly, and neither workspace silently changes its operational records.
+
+### WS-07 — Check the offline option
+**Action:** Check the offline option
+**Procedure:** If an offline workspace or packet is provided, open it and inspect the instructions. Do not import over a real record.
+**Expected:** The offline copy explains its save/backup limits and any packet can be reviewed before import. Mark unavailable options Not applicable.
+
+### WS-08 — Report effort and gaps
+**Action:** Report effort and gaps
+**Procedure:** Record approximate time, confusing language, a missing practical tool, repeated entry, or a step that would create manager work.
+**Expected:** The report makes it clear what the tester completed and what would make the workflow easier, without requesting sensitive records.
