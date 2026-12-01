@@ -2862,7 +2862,7 @@
     },
     {
       "path": "site/system-workspaces/index.html",
-      "sha256": "16f99c76a69115334152a2ce5c118d890b37311a4f842364e871c448b4540119"
+      "sha256": "41ae4acb8d04648631c6df73a4de0984eb9d325b4bafd04757f24270aee0d641"
     },
     {
       "path": "site/system-workspaces/workspace-engine.js",
