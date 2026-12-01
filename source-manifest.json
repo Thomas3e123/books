@@ -2262,7 +2262,7 @@
     },
     {
       "path": "site/facilities-house-pilot.html",
-      "sha256": "4388e4e0667b287137d679253b89458fa2f045ebd6108cd616afaf85d2d8e8b0"
+      "sha256": "85cc4471c6720dcb459c44b7605fde0bdad4a5ba487af50543f5427d253c9d4e"
     },
     {
       "path": "site/free-resources.html",
@@ -2458,7 +2458,7 @@
     },
     {
       "path": "site/operating-systems.html",
-      "sha256": "5c9503c7bcfd93ee222d5eeaa2f3935b6314d3411bc74f9529e3133a4d96a715"
+      "sha256": "bbd45c9eaa8a6cbf16b912da459662f7534c7e3d7ebe4f0d149ee191375999db"
     },
     {
       "path": "site/owner-gm-governance-agreement-pack.html",
@@ -2478,15 +2478,15 @@
     },
     {
       "path": "site/pilot-room-protocols.json",
-      "sha256": "b88af309961ab429e98abc5e0ad3ca3b372fe5a7e803d3dfca02d068b9e89a74"
+      "sha256": "9f24fe208828ad3cd0269a635b69ac2d8dbbbc83448a0487e8352599b9994968"
     },
     {
       "path": "site/pilot-room-tool-process-test-protocols.md",
-      "sha256": "68f423f162592091a16697a8bb8bb282243612c25c71fd93de0bce20b88f723a"
+      "sha256": "4884e7267a1ae8306ecc483777be6a27d1c2d1efc1c57e001266a9b74dee7b75"
     },
     {
       "path": "site/pilot-room.html",
-      "sha256": "9444ea9483519f2c2d059816e52bd860ac689f1f25105ad83e754e29e6c69e87"
+      "sha256": "30d0f81e10a8c4bbc3ebd8530b1c1310da00790df48b957e930fca17c3134def"
     },
     {
       "path": "site/privacy.html",
