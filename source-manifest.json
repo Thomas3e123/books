@@ -2831,6 +2831,66 @@
     {
       "path": "site/assets/system-previews/grv-fm-offline-workspace.html",
       "sha256": "ff0678ac7ad94365c753a72cc7effcd5ac8e9a3b8f7c19dde697775ac181a329"
+    },
+    {
+      "path": "site/system-workspaces/index.html",
+      "sha256": "2548a9f343f1505028a29f961eb7e204154eb66b2c7c26da8d20dad2df211bf7"
+    },
+    {
+      "path": "site/system-workspaces/grv-r/index.html",
+      "sha256": "bec64670e1a5ba8792ef11b8332282f371e414bb70d564f7483d1e0969c86a37"
+    },
+    {
+      "path": "site/system-workspaces/grv-p/index.html",
+      "sha256": "ae60a1b9218a36d8f85dedd178915e58f7ee23f9cb0c47f4d3fe76c5d3efea5d"
+    },
+    {
+      "path": "site/system-workspaces/grv-i/index.html",
+      "sha256": "085c42c929f974b99118d5277f05e14f9061352662be0e45156b40ef87f02775"
+    },
+    {
+      "path": "site/system-workspaces/grv-rc/index.html",
+      "sha256": "dfd9a89296925313764039e7880a4baf13db88cca355e13159cdef917c60a8c2"
+    },
+    {
+      "path": "site/system-workspaces/grv-g/index.html",
+      "sha256": "5259b5dc6ba8c1cc0cf69747e63447c9b883fb2e6741a5a31cbcb85355d85d4a"
+    },
+    {
+      "path": "site/system-workspaces/grv-m/index.html",
+      "sha256": "7ae2deafec47e6ca66b21f95f2dd4c46c70e389ba6198dfcb270c5fbfb531cf8"
+    },
+    {
+      "path": "site/system-workspaces/grv-iv/index.html",
+      "sha256": "007fa341ea3b7147f25be0e8c321832061c25082c7709b041f39d4ff78bb7ace"
+    },
+    {
+      "path": "site/system-workspaces/grv-sf/index.html",
+      "sha256": "f4212c790c567e4ea6b2f4238a607cde163786c1e1ae1a8254af5931bf9c60cf"
+    },
+    {
+      "path": "site/system-workspaces/grv-f/index.html",
+      "sha256": "5cd1763e78fe4d0fb49b0ed8b5b8c7aee831f6471771c61c0a0798c4cd9bfda9"
+    },
+    {
+      "path": "site/system-workspaces/grv-c/index.html",
+      "sha256": "b87e004ccdbc0660225e1b8eecbeb9e3f82d620676b1494f73a6092ed3380970"
+    },
+    {
+      "path": "site/system-workspaces/grv-fs/index.html",
+      "sha256": "5a8ae650bf2cf100bc2a4916878f1c11aec1b76b868878b4f1610b4de11dd961"
+    },
+    {
+      "path": "site/system-workspaces/grv-t/index.html",
+      "sha256": "131f1ffc2b0e5a672ffe184367f65d6444b78a8f80c667c4e607af8ba7423143"
+    },
+    {
+      "path": "site/system-workspaces/grv-lp/index.html",
+      "sha256": "93bc3d9e6b4ffb8083e86db06ee4157e5a740230dfd934eeb1ff01145d490f2f"
+    },
+    {
+      "path": "site/system-workspaces/grv-hr/index.html",
+      "sha256": "8f2b5875d1ce2a496abd99c419ff97c2f1036587b5c5fc58ba127d3147fb0438"
     }
   ]
 }
