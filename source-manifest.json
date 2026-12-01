@@ -218,7 +218,7 @@
     },
     {
       "path": "scripts/build-workspace-packages.cjs",
-      "sha256": "487b4f078e8406e28d7f0ca4018e4e4d694af3d2772e353a77b500bf528c006d"
+      "sha256": "3c05ce7d3cc01d1836ca97edb3718392d43fa17cbfb7a2cb0be4354495c9fd34"
     },
     {
       "path": "site/_headers",
@@ -2118,7 +2118,7 @@
     },
     {
       "path": "site/assets/system-previews/grv-fm-offline-workspace.html",
-      "sha256": "a1ad1490d9b6c2b365960a0a53485ebe61b6b7519d5bf5e719fb2f0f26c907ca"
+      "sha256": "7cdc85e2a8f4ca19ee565f0456c53bdbf2deb951997d02298e48826ede9dee55"
     },
     {
       "path": "site/assets/system-previews/guest-relationship-retention-forms.pdf",
@@ -2406,7 +2406,7 @@
     },
     {
       "path": "site/grv-fm-pm-house/index.html",
-      "sha256": "770e5022ab825a08b5143ca3f7c6b7f0f08af63585035e173fcca09f8c737f78"
+      "sha256": "de8c8cd90702596d18754ee7e9b322ab67c49c2adcb5f7ec742b63d8c210d4d5"
     },
     {
       "path": "site/guest-relationship-retention-manual.html",
@@ -2806,7 +2806,7 @@
     },
     {
       "path": "site/system-workspaces/grv-f/index.html",
-      "sha256": "37558ae962f108c92b378906a35dbce384f6f40fabf734ea14c192c05e25e350"
+      "sha256": "463621bb48b3319977a376140bdab6641c27b827e9520b91340cf92b69380c21"
     },
     {
       "path": "site/system-workspaces/grv-fs/index.html",
@@ -2857,12 +2857,16 @@
       "sha256": "cad5cc9f148685a984ea3120dcf576f45150022f7cb7443fa8fcc6be030e2358"
     },
     {
+      "path": "site/system-workspaces/handoff-center.js",
+      "sha256": "878cfd5694822330a4b591c8164e1218f0caae434af49a72392ef5508d2764d3"
+    },
+    {
       "path": "site/system-workspaces/index.html",
       "sha256": "afe3a752ddf6c09e7c73ddc69787d678432fd9f296c70bfe1b443818a77caa7f"
     },
     {
       "path": "site/system-workspaces/workspace-engine.js",
-      "sha256": "98bcbfc25d2a2cef3b63b7255e2ddd6074d4b45a2cee9a9f82b54c1aeefbfb2f"
+      "sha256": "03a061249f537ae1900585e5757a52961b566f0d63aea690ff641de2982e0ddb"
     },
     {
       "path": "site/system.html",
