@@ -195,5 +195,5 @@ function addPackage(systemId) {
     console.log('Added '+result.added+' workspace companion files to '+zipName);
   } else console.log('Workspace companions already present in '+zipName);
 }
-fs.writeFileSync(path.join(site,'assets/system-previews/grv-fm-offline-workspace.html'),standaloneHtml('GRV-FM'));
 for (const id of systems) addPackage(id);
+fs.writeFileSync(path.join(site,'assets/system-previews/grv-fm-offline-workspace.html'),standaloneHtml('GRV-FM'));
