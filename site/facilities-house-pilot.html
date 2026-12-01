@@ -26,14 +26,14 @@
       <p class="storage-note"><strong>Pilot data is saved in this browser on this device.</strong> It is not shared with other managers or devices yet. Use this as a workflow pilot, not as the restaurant’s official maintenance record.</p>
     </section>
 
-    <nav class="tabs" aria-label="Repair House sections">
+    <nav class="tabs" aria-label="Repair Follow-Up Workspace sections">
       <button type="button" class="tab active" data-view="dashboard" aria-current="page">Open work</button>
       <button type="button" class="tab" data-view="intake">Report a problem</button>
     </nav>
 
     <section id="dashboard" class="view active" aria-labelledby="dashboard-title">
       <div class="section-heading">
-        <div><p class="eyebrow">YOUR HOUSE</p><h2 id="dashboard-title">Facilities work</h2></div>
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="dashboard-title">Facilities work</h2></div>
         <button type="button" class="primary" data-open-intake>Start a repair</button>
       </div>
       <div class="metrics" aria-label="Repair status summary">
@@ -43,7 +43,7 @@
       </div>
       <div id="empty-state" class="empty-state">
         <h3>No repair cases yet</h3>
-        <p>Start with one real facilities issue. The house will show the next action and keep the intake, approval, vendor work, and verification together.</p>
+        <p>Start with one real facilities issue. This workspace will show the next action and keep the intake, approval, vendor work, and verification together.</p>
         <button type="button" class="primary" data-open-intake>Report the first issue</button>
       </div>
       <div id="case-list" class="case-list" aria-live="polite"></div>
@@ -96,7 +96,7 @@
           <legend>Does this involve a safety or food-loss concern?</legend>
           <label class="check"><input type="checkbox" name="safetyImpact"> Safety concern needs qualified review</label>
           <label class="check"><input type="checkbox" name="foodLossImpact"> Food-safety or food-loss dependency may be affected</label>
-          <p class="hint">If yes, the house will add a handoff reminder. Follow the restaurant’s approved emergency and food-safety procedures.</p>
+          <p class="hint">If yes, the workspace will add a handoff reminder. Follow the restaurant’s approved emergency and food-safety procedures.</p>
         </fieldset>
         <div class="form-actions">
           <button class="primary" type="submit">Save intake and show next step</button>
