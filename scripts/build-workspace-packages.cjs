@@ -133,7 +133,7 @@ function standaloneHtml(systemId) {
     const engineJson=JSON.stringify(engine).replace(/<\/script/gi,'<\\/script');
     const embedded='<script id="offline-engine" type="application/json">'+engineJson+'</script><script>new Function(JSON.parse(document.getElementById("offline-engine").textContent))()</script>';
     const before=html;
-    html=html.replace(/<script src="[^"]*workspace-engine\.js" data-workspace-engine><\/script>/,embedded);
+    html=html.replace(/<script src="[^"]*workspace-engine\.js" data-workspace-engine><\/script>/,handoffBlock+embedded);
     if (html===before) throw new Error('Could not embed offline engine for '+systemId);
   } else {
     const before=html;
