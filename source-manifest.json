@@ -2666,7 +2666,7 @@
     },
     {
       "path": "site/system-workspaces/grv-c/index.html",
-      "sha256": "686604ff122c4b781b090682faf6e934632650d7410cca450639d0d7b4c6488f"
+      "sha256": "4e1c36cabd23375df84b089abf3ee47d5a32342b74308a3cab953c6c18f12a8f"
     },
     {
       "path": "site/system-workspaces/grv-f/index.html",
@@ -2730,7 +2730,7 @@
     },
     {
       "path": "site/system-workspaces/workspace-engine.js",
-      "sha256": "e66e9562e0ab7c061cd53600acb4295e5458cade675ab344239796582fe3792d"
+      "sha256": "e3f98fb83a1626e14974eb7338a35b039ddba8373a194ac374e0da456978f32a"
     },
     {
       "path": "site/system.html",
