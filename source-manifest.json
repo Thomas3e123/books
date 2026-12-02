@@ -2666,7 +2666,7 @@
     },
     {
       "path": "site/system-workspaces/grv-c/index.html",
-      "sha256": "4e1c36cabd23375df84b089abf3ee47d5a32342b74308a3cab953c6c18f12a8f"
+      "sha256": "8e54723ad176bfadcc27048d362ee9687dbcac88a82cfc8da74cd4609c65a8a9"
     },
     {
       "path": "site/system-workspaces/grv-f/index.html",
@@ -2714,7 +2714,7 @@
     },
     {
       "path": "site/system-workspaces/grv-sf/index.html",
-      "sha256": "420a6a9a502d4a278fd46777e2bd6aba2f8994987c7805ba9e415ad4ce76ee28"
+      "sha256": "2a130b8ab4375509bb259f5fd9bddee8be8b9aed1b5d899d1e449eeeda73bd60"
     },
     {
       "path": "site/system-workspaces/grv-t/index.html",
@@ -2722,15 +2722,15 @@
     },
     {
       "path": "site/system-workspaces/handoff-center.js",
-      "sha256": "878cfd5694822330a4b591c8164e1218f0caae434af49a72392ef5508d2764d3"
+      "sha256": "8a0738e6b51614f5c89cb560aa6e75a1b1c6ff1da498ca42ce9ffec264d5eb60"
     },
     {
       "path": "site/system-workspaces/index.html",
-      "sha256": "d3758368a19c774d5213be6164d8b242ccf7edcc89d98ea562984ff548b51432"
+      "sha256": "8f8755debc820145120ea1868befb33a23071b8bdb91da0dc8afe90206de7f8e"
     },
     {
       "path": "site/system-workspaces/workspace-engine.js",
-      "sha256": "e3f98fb83a1626e14974eb7338a35b039ddba8373a194ac374e0da456978f32a"
+      "sha256": "64639165fb7fa4cc04ba5df9734234c9a600de16b9f98096b6625745fed9cc08"
     },
     {
       "path": "site/system.html",
