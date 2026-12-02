@@ -8,9 +8,9 @@
   <meta name="description" content="A guided facilities repair workflow pilot for intake, approval, outside work, and manager verification.">
   <link rel="icon" href="/assets/images/gravity-system-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/facilities-house-pilot.css">
-  <script defer src="/assets/js/facilities-house-pilot.js"></script>
+  <script defer src="/assets/js/facilities-house-pilot.js"></script><script src="/system-workspaces/handoff-center.js"></script>
 </head>
-<body>
+<body data-gravity-system="GRV-FM">
   <header class="site-head">
     <a class="brand" href="/gravity-assist" aria-label="Return to Gravity Assist">GRAVITY ASSIST</a>
     <span class="pilot-tag">SYSTEM WORKSPACE PILOT</span>
@@ -155,7 +155,7 @@
           </label>
           <div class="handoffs">
             <h3>Connected system handoffs</h3>
-            <p class="hint">The manuals assign these domains to separate systems. Record only the handoff needed for this case.</p>
+            <p class="hint">Select only the review this case needs. Mark Sent to place a separate review item in the selected workspace; operating records stay separate.</p>
             <label class="check"><input type="checkbox" name="handoffFS"> GRV-FS Food Safety &amp; Sanitation — safety or food-handling review</label>
             <label class="check"><input type="checkbox" name="handoffRC"> GRV-RC Risk &amp; Continuity — major interruption or workaround</label>
             <label class="check"><input type="checkbox" name="handoffP"> GRV-P Performance &amp; Profitability — cost or downtime effect</label>
