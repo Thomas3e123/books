@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 
 test('GRV-SF weekly forecast handoff reaches GRV-C and prefills without saving a labor record',async({page})=>{
-  await page.goto('/system-workspaces/grv-sf/');
+  await page.goto('/system-workspaces/grv-sf/index.html');
   await expect(page.locator('#gravity-handoff-center')).toBeVisible();
   const form=page.locator('form[data-module="handoff"]');
   await form.locator('[name="date"]').fill('2026-12-02');
@@ -22,7 +22,7 @@ test('GRV-SF weekly forecast handoff reaches GRV-C and prefills without saving a
   expect(queue[0].status).toBe('pending');
   expect(queue[0].forecast.sales).toBe(25000);
 
-  await page.goto('/system-workspaces/grv-c/');
+  await page.goto('/system-workspaces/grv-c/index.html');
   await expect(page.locator('#gravity-handoff-center')).toBeVisible();
   const card=page.locator('#gravity-handoff-center .gh-card').filter({hasText:'Browser verification forecast'});
   await expect(card.getByRole('button',{name:'Use in labor budget'})).toBeVisible();
