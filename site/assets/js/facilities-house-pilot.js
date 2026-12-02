@@ -22,14 +22,55 @@ function status(c){
  if(c.assignment)return'Assigned';
  return'Intake recorded';
 }
+const HANDOFF_KEY='gravity_workspace_handoff_queue_v1',HANDOFF_SCHEMA='gravity.workspace-handoff.v1';
+const HANDOFF_TARGETS={
+ 'GRV-FS':{kind:'Food safety or sanitation',action:'Review any food-safety or food-handling dependency under the current approved local procedure and record the review in GRV-FS.'},
+ 'GRV-RC':{kind:'Risk or continuity',action:'Review the continuity impact and any approved workaround, then record the review in GRV-RC.'},
+ 'GRV-P':{kind:'Other operating follow-up',action:'Review the documented cost or downtime effect and record any needed performance follow-up in GRV-P.'}
+};
+function handoffStatus(c){
+ const h=c.handoff||{},selected=Array.isArray(h.selected)?h.selected:[];
+ if(!selected.length)return h.status||'Not required';
+ let queue=[];try{queue=JSON.parse(localStorage.getItem(HANDOFF_KEY)||'[]')}catch{return h.status||'Not sent'}
+ if(!Array.isArray(queue))return h.status||'Not sent';
+ const items=selected.map(target=>queue.find(x=>x&&x.handoffId==='grv-fm-'+c.id+'-'+target&&x.sourceSystem==='GRV-FM'&&x.targetSystem===target));
+ if(items.length&&items.every(x=>x&&['accepted','closed'].includes(x.status)))return'Confirmed';
+ if(items.some(x=>x&&x.status==='pending'))return'Sent — awaiting confirmation';
+ if(items.some(x=>x&&x.status==='returned'))return'Not sent';
+ if(!items.some(Boolean)&&h.status==='Confirmed')return'Confirmed';
+ return'Not sent';
+}
+function syncCaseHandoff(c){
+ const current=handoffStatus(c);
+ if(c.handoff&&c.handoff.selected?.length&&c.handoff.status!==current){c.handoff.status=current;c.updated=new Date().toISOString();if(c.assignment)c.assignment={...c.assignment,handoffStatus:current};save()}
+ return current;
+}
+function publishCaseHandoffs(c){
+ let queue;try{queue=JSON.parse(localStorage.getItem(HANDOFF_KEY)||'[]')}catch{return false}
+ if(!Array.isArray(queue))return false;
+ const selected=Array.isArray(c.handoff?.selected)?c.handoff.selected:[];
+ if(!selected.length)return true;
+ const now=new Date().toISOString();
+ for(const target of selected){
+  const route=HANDOFF_TARGETS[target];if(!route)return false;
+  const handoffId='grv-fm-'+c.id+'-'+target,old=queue.find(x=>x&&x.handoffId===handoffId);
+  if(old&&['accepted','closed'].includes(old.status))continue;
+  const action=String(c.assignment?.authorizedWork||c.requestedAction||'Review the cited maintenance record and document the decision.').slice(0,200);
+  const extra=String(c.assignment?.downtimeImpact||'').trim().slice(0,60);
+  const item={schema:HANDOFF_SCHEMA,handoffId,sourceSystem:'GRV-FM',targetSystem:target,kind:route.kind,reference:String(c.evidenceRef||c.id).slice(0,120),owner:String(c.handoff.owner||c.assignment?.owner||''),summary:'Facilities case '+String(c.id)+': '+String(c.asset).slice(0,100)+' at '+String(c.location).slice(0,80)+'. Service impact: '+String(c.serviceImpact).slice(0,60)+'. Observed issue: '+String(c.symptom).slice(0,650)+'. Immediate control: '+String(c.immediateControl||'Not recorded').slice(0,200)+'.',requestedAction:route.action+' Maintenance action or boundary: '+action+(extra?' Continuity note: '+extra:''),dueDate:String(c.assignment?.dueDate||c.assignment?.requiredCompletion||''),createdAt:old?.createdAt||now,updatedAt:now,status:'pending',replyNote:old?.status==='returned'?'':String(old?.replyNote||''),forecast:null};
+  queue=[item,...queue.filter(x=>!x||x.handoffId!==handoffId)];
+ }
+ try{localStorage.setItem(HANDOFF_KEY,JSON.stringify(queue));window.dispatchEvent(new StorageEvent('storage',{key:HANDOFF_KEY,newValue:JSON.stringify(queue)}));return true}catch{return false}
+}
 function nextAction(c){
+  if(c.handoff?.deliveryError)return'Could not send the handoff because browser storage did not save it. Resolve the storage issue and resend.';
  const s=status(c);
- if((c.safetyImpact||c.foodLossImpact)&&c.handoff?.status!=='Confirmed'&&c.handoff?.status!=='Not required')return'Follow the approved safety or food-safety procedure and contact the qualified owner now; record who received the handoff.';
+ if((c.safetyImpact||c.foodLossImpact)&&handoffStatus(c)!=='Confirmed'&&handoffStatus(c)!=='Not required')return'Follow the approved safety or food-safety procedure and contact the qualified owner now; record who received the handoff.';
  if(!c.assignment)return'Assign an owner, due date, and priority using the restaurant’s approved matrix.';
  if(c.assignment.approvalDecision==='Waiting for approval')return'Obtain the required approval before authorizing work.';
  if(c.assignment.approvalDecision==='Declined')return'Stop the declined work. Revise the request or escalate it under the restaurant’s approval process.';
  if(c.assignment.approvalDecision==='Approved'&&!String(c.assignment.approvedBy||'').trim())return'Record who approved the work before it proceeds.';
- if(c.handoff?.selected?.length&&c.handoff.status!=='Confirmed'&&c.handoff.status!=='Not required')return'Send or confirm the handoff with '+c.handoff.selected.join(', ')+' and record who received it.';
+ if(c.handoff?.selected?.length&&handoffStatus(c)!=='Confirmed'&&handoffStatus(c)!=='Not required')return'Send or confirm the handoff with '+c.handoff.selected.join(', ')+' and record who received it.';
  if(s==='Corrective action open')return'Keep the repair record open. Complete and verify the FM28 corrective action; close it only after its own standard is met.';
  if(s==='Approval declined')return'Stop the declined work. Revise the request or escalate it under the restaurant’s approval process.';
  if(s==='Assigned')return'Confirm whether outside work is needed. Record its status, or select “Not required — internal fix” after the internal repair.';
@@ -47,17 +88,17 @@ function render(){
  cases.slice().sort((a,b)=>b.created.localeCompare(a.created)).forEach(c=>{const card=document.createElement('article');card.className='case-card';const copy=document.createElement('div');const h=document.createElement('h3');h.textContent=c.asset;const p=document.createElement('p');p.textContent=c.id+' · '+String(c.reportedAt||'').replace('T',' ')+' · '+(c.assignment?.owner||'Owner not assigned');const q=document.createElement('p');q.textContent='Next: '+nextAction(c);copy.append(h,p,q);const side=document.createElement('div');const st=document.createElement('span');st.className='status'+((c.safetyImpact||c.foodLossImpact)?' alert':'');st.textContent=status(c);const open=document.createElement('button');open.type='button';open.className='quiet';open.textContent='Open case';open.addEventListener('click',()=>openCase(c.id));side.append(st,document.createElement('br'),open);card.append(copy,side);list.append(card)})
 }
 function openCase(caseId){
- const c=cases.find(x=>x.id===caseId);if(!c)return;activeId=caseId;$('#case-ref').textContent=c.id+' · '+String(c.reportedAt||'').replace('T',' ')+' · '+c.asset;$('#case-title').textContent=c.symptom;
+ const c=cases.find(x=>x.id===caseId);if(!c)return;activeId=caseId;const currentHandoffStatus=syncCaseHandoff(c);$('#case-ref').textContent=c.id+' · '+String(c.reportedAt||'').replace('T',' ')+' · '+c.asset;$('#case-title').textContent=c.symptom;
  const urgent=c.safetyImpact||c.foodLossImpact||c.serviceImpact==='Critical operation affected';const answer=$('#answer-card');answer.className='answer-card'+(urgent?' alert':'');
- answer.innerHTML='<strong>Next answer:</strong> '+esc(nextAction(c))+'<br><strong>Current status:</strong> '+esc(status(c))+(urgent?'<br><strong>Required attention:</strong> Review the applicable qualified safety, food-safety, or continuity route now; the pilot does not decide whether an asset is safe to operate.':'')+(c.handoff?.selected?.length?'<br><strong>Connected systems:</strong> '+esc(c.handoff.selected.join(', '))+' · '+esc(c.handoff.status||'Not sent'):'');
- setForm('#assignment-form',c.assignment||{});setForm('#outside-form',c.outside||{});setForm('#verify-form',c.verified||{});syncCorrectiveFields();
+ answer.innerHTML='<strong>Next answer:</strong> '+esc(nextAction(c))+'<br><strong>Current status:</strong> '+esc(status(c))+(urgent?'<br><strong>Required attention:</strong> Review the applicable qualified safety, food-safety, or continuity route now; the pilot does not decide whether an asset is safe to operate.':'')+(c.handoff?.selected?.length?'<br><strong>Connected systems:</strong> '+esc(c.handoff.selected.join(', '))+' · '+esc(currentHandoffStatus):'');
+ setForm('#assignment-form',{...(c.assignment||{}),...(c.handoff?.selected?.length?{handoffStatus:currentHandoffStatus}:{})});setForm('#outside-form',c.outside||{});setForm('#verify-form',c.verified||{});syncCorrectiveFields();
  $('#assignment-step').open=!c.assignment;$('#outside-step').open=!!c.assignment&&!c.outside;$('#verify-step').open=!!c.outside?.outsideStatus&&outsideComplete(c)&&!c.verified;
  const stepNames=[['Intake recorded',true],['Assignment / approval',!!c.assignment],['Outside work',!!c.outside],['Manager verification',!!c.verified]];$('#step-track').replaceChildren(...stepNames.map(([name,done])=>{const x=document.createElement('span');x.className='step-pill'+(done?' done':'');x.textContent=(done?'✓ ':'○ ')+name;return x}));setView('case-workspace')
 }
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function setForm(sel,obj){const f=$(sel);for(const el of f.elements){if(!el.name)continue;if(el.type==='checkbox')el.checked=!!obj[el.name];else if(obj[el.name]!==undefined)el.value=obj[el.name]}}
 function formObject(form){const o={};for(const el of form.elements){if(!el.name)continue;o[el.name]=el.type==='checkbox'?el.checked:el.value}return o}
-function updateCase(patch){const i=cases.findIndex(c=>c.id===activeId);if(i<0)return;cases[i]={...cases[i],...patch,updated:new Date().toISOString()};save();render();openCase(activeId)}
+function updateCase(patch){const i=cases.findIndex(c=>c.id===activeId);if(i<0)return;cases[i]={...cases[i],...patch,updated:new Date().toISOString()};const c=cases[i];if(c.handoff?.selected?.length&&c.handoff.status==='Sent — awaiting confirmation'){const sent=publishCaseHandoffs(c);c.handoff.deliveryError=!sent;c.handoff.status=sent?handoffStatus(c):'Not sent';if(c.assignment)c.assignment={...c.assignment,handoffStatus:c.handoff.status}}save();render();openCase(activeId)}
 function syncCorrectiveFields(){const box=$('#corrective-required'),panel=$('#corrective-details');if(!box||!panel)return;panel.hidden=!box.checked;panel.querySelectorAll('input,textarea,select').forEach(el=>{el.required=box.checked&&['repeatIssue','requiredCorrection','correctiveOwner','correctiveDue','correctiveStatus'].includes(el.name)})}
 $$('.tab').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 $$('[data-show-dashboard]').forEach(b=>b.addEventListener('click',()=>{render();setView('dashboard')}));
