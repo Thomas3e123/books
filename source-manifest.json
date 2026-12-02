@@ -389,6 +389,10 @@
       "sha256": "731375e710950b10439cf0915a6290f0e8f07bf2c75de674bf82e016deed8b63"
     },
     {
+      "path": "site/assets/css/system-tours.css",
+      "sha256": "3b3f6b7377f3e27edc81e5cd79a045789ec3f3c16d383404b2cded2391dd9414"
+    },
+    {
       "path": "site/assets/css/testing-room-home.css",
       "sha256": "cbf3e5db93742681a6071196873865b15139b19d0650d5922bb05176b4e13d22"
     },
@@ -2021,6 +2025,82 @@
       "sha256": "c03aa2f1573e07037eded5a883d13c4683f07ee84d4d92e14880fbd3aec75a64"
     },
     {
+      "path": "site/assets/video/system-tours/ai-prompt-search.mp4",
+      "sha256": "707aeaa0bf66c32402e38ae0d2fd0610e526718b0b08090fbc6ce8358aeb5493"
+    },
+    {
+      "path": "site/assets/video/system-tours/cash-controls-loss-prevention.mp4",
+      "sha256": "6f4abf1e520e1e13e900089c19a65f83a8558fbd4efb2598bda8738f057b485d"
+    },
+    {
+      "path": "site/assets/video/system-tours/employee-training-certification.mp4",
+      "sha256": "ee2f45cbcbe53808fb21bda17e036bf598452d064d16d341ecc81f5b73b5d910"
+    },
+    {
+      "path": "site/assets/video/system-tours/facilities-maintenance.mp4",
+      "sha256": "d34683c6564b12f1b5982303d81c3fb3dae8ba75df8f0212ef9ce39f5a12efa9"
+    },
+    {
+      "path": "site/assets/video/system-tours/food-cost-inventory-purchasing.mp4",
+      "sha256": "c2c706e4c3d17ea845e39d0a21e5d9a3274561d8278d0e5fe27f44e913e304d0"
+    },
+    {
+      "path": "site/assets/video/system-tours/food-safety-sanitation.mp4",
+      "sha256": "cf9dd5d5978bb39aee20e7b7c54c791000efc552e6db94ad761d6e3154ae6b82"
+    },
+    {
+      "path": "site/assets/video/system-tours/gravity-vs-7shifts-restaurateur.mp4",
+      "sha256": "8baeab01443c1f1c29845f5ae057f3a3c9ad012d9ca36cdd02581535e684b100"
+    },
+    {
+      "path": "site/assets/video/system-tours/growth-sales-building.mp4",
+      "sha256": "93bd55c0d9e49edb50a96c8e1f69a02cdf1548110636a9578a574a426f855377"
+    },
+    {
+      "path": "site/assets/video/system-tours/guest-relationship-retention.mp4",
+      "sha256": "66fd5e24e62abba776a786effaeaac5e8f3d7d2393f797a6dd47d2ed5e1a612b"
+    },
+    {
+      "path": "site/assets/video/system-tours/hiring-retention-employee-relations.mp4",
+      "sha256": "ee4e0c50fece4ddb651c8a1f4e2e8343b0df09a101c7310ba9c909d89197c66f"
+    },
+    {
+      "path": "site/assets/video/system-tours/implementation-verification.mp4",
+      "sha256": "131b09cf8e29d63ddac5c5bea3a7db7af7e1958313b9cac932c3cbfc7eaef3cf"
+    },
+    {
+      "path": "site/assets/video/system-tours/labor-workforce-control.mp4",
+      "sha256": "a5e218986c1254a04f2779968fc315935613987d9820773872ce8dadaa1ab763"
+    },
+    {
+      "path": "site/assets/video/system-tours/manager-development.mp4",
+      "sha256": "29c79400bcf71e7ed7cceb39d2a20ae324b9a5563a88b0181da1ca57f007dacc"
+    },
+    {
+      "path": "site/assets/video/system-tours/restaurant-performance-profitability.mp4",
+      "sha256": "3e053a2bde90ee926619fd0e3522381e0abdc2f065c834335defe830d6f63285"
+    },
+    {
+      "path": "site/assets/video/system-tours/risk-continuity.mp4",
+      "sha256": "6c60221c8dce5a01336a0a720f6e855a02090b416ee9c83f27465228e0508c60"
+    },
+    {
+      "path": "site/assets/video/system-tours/sales-intelligence-forecasting.mp4",
+      "sha256": "d2a0d8fcd070c55fc9601e400425ad84355f9a1f999793a6c7cb469f686a370f"
+    },
+    {
+      "path": "site/assets/video/system-tours/sop-library.mp4",
+      "sha256": "75e4ed30ed62d5404435b953015ed8d5dc0cc0ef732430c0f9a877123ee2585e"
+    },
+    {
+      "path": "site/assets/video/system-tours/standards-intelligence-center.mp4",
+      "sha256": "a4f00b99697acdf29821df567f35b06d11e465b8cd282406f52469e6289e0a64"
+    },
+    {
+      "path": "site/assets/video/system-tours/start-here.mp4",
+      "sha256": "b3d6bc3a4beca38dacac6185592e457b197374166efee7abd20e509ed2fb2b31"
+    },
+    {
       "path": "site/book-reader.html",
       "sha256": "2d40e6a67c0248b3446171efbc20048d1c7c752ed874585933c56da9305e1a4c"
     },
@@ -2178,7 +2258,7 @@
     },
     {
       "path": "site/gravity-vs-7shifts-and-restaurantowner.html",
-      "sha256": "836ef926d0c1c6a9cf08cb77429c3de76dc11a94070be0484d175c3c388a270b"
+      "sha256": "5736be6164d7e66153d7a983d645cd3b4cd355bf1c9d6291c9c71c3bdbb4c6c8"
     },
     {
       "path": "site/gravity-work-study-lab.html",
@@ -2186,7 +2266,7 @@
     },
     {
       "path": "site/grv-fm-pm-house/index.html",
-      "sha256": "9077bd5bccc32b8480e9ab1dbdd8a5e731fa598e19603c6632e3f2d378982dd1"
+      "sha256": "ebe2a88c9951728492ce4d66a24ec9ef1d5862d3f3235ab144f3085223ff738f"
     },
     {
       "path": "site/guest-relationship-retention-manual.html",
@@ -2238,7 +2318,7 @@
     },
     {
       "path": "site/operating-systems.html",
-      "sha256": "944e214d0f4ff7342e4cceeb25b24477ef20e678a2ab11e02e9b8b36706d198e"
+      "sha256": "490e43a5051a450ed889eef29927895af3f0340c1151184bf935c91d02164555"
     },
     {
       "path": "site/owner-gm-governance-agreement-pack.html",
@@ -2302,7 +2382,7 @@
     },
     {
       "path": "site/restaurant-ai-prompt-search.html",
-      "sha256": "f714e5f8ae87a71591b68381a4d76b4e531bf5600e0c39367a750facfff9d1c9"
+      "sha256": "17ced65062dee813d28a96307a8f412150220e85cdcac30712e4e70e047a9280"
     },
     {
       "path": "site/restaurant-bar-beverage-inventory-ordering.html",
@@ -2566,7 +2646,7 @@
     },
     {
       "path": "site/standards-library.html",
-      "sha256": "f16963a49c1723b99cddb774cdc2bd34e2b89687eb177be9831d321d0dc878d5"
+      "sha256": "ace24c6c05b204bcc02fb994e4b1eda136c0311eba93bbfe7f79fb83aeac808f"
     },
     {
       "path": "site/standards.html",
@@ -2574,67 +2654,71 @@
     },
     {
       "path": "site/start-here.html",
-      "sha256": "5cb82e2853f45a17177a10dcfdbbe68b5c92cd24a6f2f30e4ce9af4d0d27f1ab"
+      "sha256": "127e6d58ad0ddea4bf213a8a8751e1a06433d2125ea5e16f09ec4c2ea6e451ea"
     },
     {
       "path": "site/support.html",
       "sha256": "a9556055689a2da6a9ecef588854280d5d4fbb7e94c6f0c6bc4adba37d057a70"
     },
     {
+      "path": "site/system-tours.html",
+      "sha256": "621339d33bae41b70f9f725f1a159dfc6f1143206926ab62a7a2aefabe037b48"
+    },
+    {
       "path": "site/system-workspaces/grv-c/index.html",
-      "sha256": "f3e2161a42f0a46d16f20af39dbbe926c983a6fe7d602948d1909f5b1891a605"
+      "sha256": "b2d247aa033c4d24c7ca97bd3f5184784ee90c4e5906c356af96afbf06e0ee97"
     },
     {
       "path": "site/system-workspaces/grv-f/index.html",
-      "sha256": "99a0b64e5c050929c8a33b55a061653f51b8b2e32d4b14279275a63397de9879"
+      "sha256": "fc51e061707643221a4e5bae35c7d10373da5bddcd2b12d6ead91d14a96b4fb1"
     },
     {
       "path": "site/system-workspaces/grv-fs/index.html",
-      "sha256": "f74d8ffa637127ede3ee2fb8a955217e6843ac29ebc31c3fe24ec64d263f3947"
+      "sha256": "67752ec5c2b2ad382067d9eaca39e1e119365ad3a97be967ee69c635e4578a77"
     },
     {
       "path": "site/system-workspaces/grv-g/index.html",
-      "sha256": "12fa323ad8374308d5767ffa924e9233bae6b404deaf25ba82676f9fa0141680"
+      "sha256": "837777c4c276a960b9a1202201e5d46837fcf6a1327af6fa8b6db038bef63069"
     },
     {
       "path": "site/system-workspaces/grv-hr/index.html",
-      "sha256": "a885c4fa7ad04d6fcb3151b0d128392795d06688d81c9e24a501a02eaba29bc2"
+      "sha256": "bfa2140bb336100dfea68eb9a60187c8bf132f36ecc805d1f052764225c61b7f"
     },
     {
       "path": "site/system-workspaces/grv-i/index.html",
-      "sha256": "fc503677ad1bc57dac66c9e8e3494f00a0186a2dabdc42880925f1ee956a6b9d"
+      "sha256": "4a8808fb76944e848f673239d4b2881331e60c7072321c564cdb09096078d8b8"
     },
     {
       "path": "site/system-workspaces/grv-iv/index.html",
-      "sha256": "eeb0226c7baee19cf12ca0cb2824c876b10c0701150e1085f1fcbe913132c235"
+      "sha256": "1dc7d384d7ec598c0cc35828e4af5f41a2d168249622425c2120f96495ac440b"
     },
     {
       "path": "site/system-workspaces/grv-lp/index.html",
-      "sha256": "4a322ca07b10c97f5e2b74bfb9a5632ddc37f3d7e08bcc8c8b53e08a9d281dc1"
+      "sha256": "2938be81e308149b1e9cdff219a0c79707af22c8658dda18a3bed10315d4ffa3"
     },
     {
       "path": "site/system-workspaces/grv-m/index.html",
-      "sha256": "bc62e1d8559af91b2dcc0358bf869d7067262ad2be5754e6c86306e700092c02"
+      "sha256": "cebdd28dcacc7c20169136ec28a1fd4362f5f943a621879c60c6a42b335c792d"
     },
     {
       "path": "site/system-workspaces/grv-p/index.html",
-      "sha256": "b11fed26f3a0be6cbe17a94d1f77055b5b5aa39e9cca327558cd54f9981d2dc9"
+      "sha256": "0328a149b96b50a5fed91c4fc78775921259b35efa216213fd02cce1347b45ab"
     },
     {
       "path": "site/system-workspaces/grv-r/index.html",
-      "sha256": "1bfa4e81ed704b079ed44375eccb1a05b1bec93be4ed9d65a7ba542fe5ecf925"
+      "sha256": "40c89b54d62404353735c93bcc650dc7260270b114c7c383335bc532ad6c63bd"
     },
     {
       "path": "site/system-workspaces/grv-rc/index.html",
-      "sha256": "e3df48e26a91d44393e19e4ed0e0a38abedd2c24f32a8f1a83e7cfe953f97f34"
+      "sha256": "d8b6e83668b76f96016f557418e9c11ea63a18d33a4c28f9f54ad7233dddafbe"
     },
     {
       "path": "site/system-workspaces/grv-sf/index.html",
-      "sha256": "7acd8adc21e6801c1875b82f38063db0f8bef76a0c6eb0dc01ca369a0df53f38"
+      "sha256": "420a6a9a502d4a278fd46777e2bd6aba2f8994987c7805ba9e415ad4ce76ee28"
     },
     {
       "path": "site/system-workspaces/grv-t/index.html",
-      "sha256": "dab8444d620d6d1df5e6ade8d263bfbcb4d8d36df05dc22a3cc1412a04d64971"
+      "sha256": "1fe4eb0dc02d88164753f6ef2de74932792b20e334a52009c7069442da66716d"
     },
     {
       "path": "site/system-workspaces/handoff-center.js",
@@ -2642,7 +2726,7 @@
     },
     {
       "path": "site/system-workspaces/index.html",
-      "sha256": "41ae4acb8d04648631c6df73a4de0984eb9d325b4bafd04757f24270aee0d641"
+      "sha256": "d3758368a19c774d5213be6164d8b242ccf7edcc89d98ea562984ff548b51432"
     },
     {
       "path": "site/system-workspaces/workspace-engine.js",
