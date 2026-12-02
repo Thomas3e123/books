@@ -55,9 +55,9 @@ function publishCaseHandoffs(c){
   const route=HANDOFF_TARGETS[target];if(!route)return false;
   const handoffId='grv-fm-'+c.id+'-'+target,old=queue.find(x=>x&&x.handoffId===handoffId);
   if(old&&['accepted','closed'].includes(old.status))continue;
-  const action=String(c.assignment?.authorizedWork||c.requestedAction||'Review the cited maintenance record and document the decision.');
-  const extra=String(c.assignment?.downtimeImpact||'').trim();
-  const item={schema:HANDOFF_SCHEMA,handoffId,sourceSystem:'GRV-FM',targetSystem:target,kind:route.kind,reference:String(c.evidenceRef||c.id),owner:String(c.handoff.owner||c.assignment?.owner||''),summary:'Facilities case '+String(c.id)+': '+String(c.asset)+' at '+String(c.location)+'. Service impact: '+String(c.serviceImpact)+'. Observed issue: '+String(c.symptom)+'. Immediate control: '+String(c.immediateControl||'Not recorded')+'.',requestedAction:route.action+' Maintenance action or boundary: '+action+(extra?' Continuity note: '+extra:''),dueDate:String(c.assignment?.dueDate||c.assignment?.requiredCompletion||''),createdAt:old?.createdAt||now,updatedAt:now,status:'pending',replyNote:old?.status==='returned'?'':String(old?.replyNote||''),forecast:null};
+  const action=String(c.assignment?.authorizedWork||c.requestedAction||'Review the cited maintenance record and document the decision.').slice(0,200);
+  const extra=String(c.assignment?.downtimeImpact||'').trim().slice(0,60);
+  const item={schema:HANDOFF_SCHEMA,handoffId,sourceSystem:'GRV-FM',targetSystem:target,kind:route.kind,reference:String(c.evidenceRef||c.id).slice(0,120),owner:String(c.handoff.owner||c.assignment?.owner||''),summary:'Facilities case '+String(c.id)+': '+String(c.asset).slice(0,100)+' at '+String(c.location).slice(0,80)+'. Service impact: '+String(c.serviceImpact).slice(0,60)+'. Observed issue: '+String(c.symptom).slice(0,650)+'. Immediate control: '+String(c.immediateControl||'Not recorded').slice(0,200)+'.',requestedAction:route.action+' Maintenance action or boundary: '+action+(extra?' Continuity note: '+extra:''),dueDate:String(c.assignment?.dueDate||c.assignment?.requiredCompletion||''),createdAt:old?.createdAt||now,updatedAt:now,status:'pending',replyNote:old?.status==='returned'?'':String(old?.replyNote||''),forecast:null};
   queue=[item,...queue.filter(x=>!x||x.handoffId!==handoffId)];
  }
  try{localStorage.setItem(HANDOFF_KEY,JSON.stringify(queue));window.dispatchEvent(new StorageEvent('storage',{key:HANDOFF_KEY,newValue:JSON.stringify(queue)}));return true}catch{return false}
