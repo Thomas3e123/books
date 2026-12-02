@@ -14,14 +14,12 @@
   // manager screens, and their own internal controls are intentionally excluded.
   var primaryMenu = [
     ['/', 'Home'],
-    ['/start-here', 'Start Here'],
-    ['/gravity-assist', 'Find Tools (Gravity Assist)'],
-    ['/operating-systems', 'Restaurant Systems'],
-    ['/books', 'Books & Reader'],
+    ['/#problem-path', 'Choose a Problem'],
+    ['/operating-systems', 'Operating Systems'],
+    ['/gravity-assist', 'Gravity Assist'],
     ['/gravity-report', 'The Gravity Report'],
-    ['/free-resources', 'Free Resources'],
     ['/help-center', 'Help'],
-    ['/windows-programs', 'Windows Programs']
+    ['/#browse-catalog', 'Browse Catalog']
   ];
   var publicSiteHeader = nav && nav.id === 'site-nav' ? nav.closest('header.site-header') : null;
   function makePublicLink(item) {
@@ -958,7 +956,7 @@
 (function(){
 'use strict';
 function p(){return(location.pathname||'/').replace(/\.html$/i,'')||'/'}
-function nav(){document.querySelectorAll('#site-nav,nav[data-menu]').forEach(function(n){if(n.querySelector('a[href="/windows-programs"]'))return;var a=document.createElement('a');a.href='/windows-programs';a.textContent='Windows Programs';var s=n.querySelector('a[href="/start-here"]');n.insertBefore(a,s||null)})}
+function nav(){document.querySelectorAll('#site-nav,nav[data-menu]').forEach(function(n){if(n.id==='site-nav'||n.querySelector('a[href="/windows-programs"]'))return;var a=document.createElement('a');a.href='/windows-programs';a.textContent='Windows Programs';var s=n.querySelector('a[href="/start-here"]');n.insertBefore(a,s||null)})}
 function sec(id,cls,html){var s=document.createElement('section');s.id=id;s.className=cls;s.innerHTML='<div class="container">'+html+'</div>';return s}
 function invites(){var x=p();
 if(x==='/gravity-assist'&&!document.getElementById('gravity-assist-windows-invite')){var a=document.querySelector('.ga-hero');if(a)a.insertAdjacentElement('afterend',sec('gravity-assist-windows-invite','gravity-beta-compact','<div class="gravity-beta-compact-card"><div><strong>Want the desktop versions?</strong><p>SOP Foundry, Shift Lab, Inventory Center, and Work Study Lab also have Windows x64 Betas. I am actively looking for restaurant operators to test them.</p></div><a class="btn btn-primary" href="/windows-programs">Windows Programs</a></div>'))}
