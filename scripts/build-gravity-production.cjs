@@ -49,14 +49,12 @@ function normalizeCurrentCopy(html){
 // Publish the compact public menu in the initial HTML, including on nested URLs.
 const publicMenu = [
     ['/', 'Home'],
-    ['/start-here', 'Start Here'],
-    ['/gravity-assist', 'Find Tools (Gravity Assist)'],
-    ['/operating-systems', 'Restaurant Systems'],
-    ['/books', 'Books & Reader'],
+    ['/#problem-path', 'Choose a Problem'],
+    ['/operating-systems', 'Operating Systems'],
+    ['/gravity-assist', 'Gravity Assist'],
     ['/gravity-report', 'The Gravity Report'],
-    ['/free-resources', 'Free Resources'],
     ['/help-center', 'Help'],
-    ['/windows-programs', 'Windows Programs']
+    ['/#browse-catalog', 'Browse Catalog']
   ];
 function labelPublicNavigation(html, rel) {
  const route = '/' + rel.replace(/(?:^|\/)index\.html$/, '').replace(/\.html$/, '');

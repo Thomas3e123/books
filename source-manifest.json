@@ -354,7 +354,7 @@
     },
     {
       "path": "site/assets/css/gravity-refinement.css",
-      "sha256": "569dd12fa9f0cd3c55dea34eb5f379dce48fd77455950fe39b65cc0241a2f0f2"
+      "sha256": "9661b9dcd773c790a61bab172cdc5c0adde59f3ce1fb3d95038153502e4fb147"
     },
     {
       "path": "site/assets/css/gravity-report-reading.css",
@@ -2218,7 +2218,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "0f31e04dd04cbd80599f2426bdb7097f593143e91fc68e42b7f76099db0590fb"
+      "sha256": "f619cbe65630b1790c78253119340fa9cffa6ccdec9669299daece29bdad232b"
     },
     {
       "path": "site/installation-improvement.html",
