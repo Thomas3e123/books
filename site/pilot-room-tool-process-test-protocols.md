@@ -773,13 +773,13 @@ This catalog is limited to tools and processes linked from Gravity’s public pa
 
 ### WS-05 — Send an explicit handoff
 **Action:** Send an explicit handoff
-**Procedure:** Use the handoff center to send a fictional, non-sensitive work item to a different workspace in the same browser.
-**Expected:** The receiving workspace can see the handoff after an explicit open/accept action. The source and destination operational records remain separate.
+**Procedure:** For GRV-F, create a saved fictional weekly food-cost result (example: $25,000 food sales, $8,000 cost, 32% vs. a 30% target). Select “Send to GRV-P,” open GRV-P, and choose “Prefill performance snapshot.” Check the incoming item and prefilled fields. If testing another system, try its supported specific route; otherwise use the handoff center and mark an unavailable route Not applicable.
+**Expected:** GRV-P receives the selected values as a separate review item and pre-fills the snapshot fields without saving a GRV-P record. The period and sales-basis check is clear, and the source record remains unchanged. For other routes, the receiving workspace shows only the selected handoff.
 
 ### WS-06 — Return or close the handoff
 **Action:** Return or close the handoff
-**Procedure:** Return the sample handoff or close it, then inspect the source and receiving workspaces.
-**Expected:** The outcome is recorded clearly, and neither workspace silently changes its operational records.
+**Procedure:** For GRV-F to GRV-P, confirm the period, sales definition, and target; save a separate fictional GRV-P snapshot; then close the handoff. For a generic handoff, accept, return, or close it. Inspect both workspaces afterward.
+**Expected:** The receiving workspace keeps its own saved record, the handoff status is clear, and the original GRV-F result is still present and unchanged. No operational records are silently merged.
 
 ### WS-07 — Check the offline option
 **Action:** Check the offline option

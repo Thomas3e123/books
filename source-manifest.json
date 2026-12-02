@@ -2338,11 +2338,11 @@
     },
     {
       "path": "site/pilot-room-protocols.json",
-      "sha256": "9f24fe208828ad3cd0269a635b69ac2d8dbbbc83448a0487e8352599b9994968"
+      "sha256": "3f52510b73451675ebcc6f69957695e499178230697c0036aea4e756ac7d798b"
     },
     {
       "path": "site/pilot-room-tool-process-test-protocols.md",
-      "sha256": "4884e7267a1ae8306ecc483777be6a27d1c2d1efc1c57e001266a9b74dee7b75"
+      "sha256": "9fbfdf75c150286eb470439c4a2016a7e40adf92d7e2c1b605a00a506657288b"
     },
     {
       "path": "site/pilot-room.html",
