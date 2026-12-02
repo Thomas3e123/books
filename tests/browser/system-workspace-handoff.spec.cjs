@@ -33,3 +33,49 @@ test('GRV-SF weekly forecast handoff reaches GRV-C and prefills without saving a
   await expect(page.locator('form[data-module="laborBudget"] [name="forecastSource"]')).toHaveValue(/GRV-SF/);
   await expect(page.getByText('0 budget reviews',{exact:true})).toBeVisible();
 });
+
+test('GRV-FM repair assignment sends selected case details and syncs receiver status',async({page})=>{
+  await page.goto('/facilities-house-pilot.html');
+  await page.getByRole('button',{name:'Report a problem'}).click();
+  const intake=page.locator('#intake-form');
+  await intake.locator('[name="location"]').fill('Fictional QA kitchen');
+  await intake.locator('[name="asset"]').fill('Fictional QA walk-in unit 77');
+  await intake.locator('[name="reportedBy"]').fill('Fictional QA reporter');
+  await intake.locator('[name="reportedAt"]').fill('2026-12-02T10:00');
+  await intake.locator('[name="serviceImpact"]').selectOption({label:'Limited service impact'});
+  await intake.locator('[name="symptom"]').fill('Fictional test only; no real defect.');
+  await intake.locator('[name="immediateControl"]').fill('None; test only.');
+  await intake.locator('[name="requestedAction"]').fill('Verify the system handoff flow only.');
+  await intake.getByRole('button',{name:'Save intake and show next step'}).click();
+
+  const assignment=page.locator('#assignment-form');
+  await assignment.locator('[name="owner"]').fill('Fictional QA owner');
+  await assignment.locator('[name="dueDate"]').fill('2026-12-04');
+  await assignment.locator('[name="priority"]').fill('Test only');
+  await assignment.locator('[name="approvalDecision"]').selectOption({label:'Not required'});
+  await assignment.locator('[name="authorizedWork"]').fill('No work authorized; verify handoff flow only.');
+  await assignment.locator('[name="handoffFS"]').check();
+  await assignment.locator('[name="handoffOwner"]').fill('Fictional QA receiving owner');
+  await assignment.locator('[name="handoffStatus"]').selectOption({label:'Sent — awaiting confirmation'});
+  await assignment.getByRole('button',{name:'Save assignment'}).click();
+
+  const queue=await page.evaluate(()=>JSON.parse(localStorage.getItem('gravity_workspace_handoff_queue_v1')||'[]'));
+  expect(queue).toHaveLength(1);
+  expect(queue[0].sourceSystem).toBe('GRV-FM');
+  expect(queue[0].targetSystem).toBe('GRV-FS');
+  expect(queue[0].status).toBe('pending');
+  expect(queue[0].summary).toContain('Fictional QA walk-in unit 77');
+  expect(queue[0].dueDate).toBe('2026-12-04');
+
+  await page.goto('/system-workspaces/grv-fs/index.html');
+  const incoming=page.locator('#gravity-handoff-center .gh-card').filter({hasText:'Fictional QA walk-in unit 77'});
+  await expect(incoming).toBeVisible();
+  page.once('dialog',dialog=>dialog.accept());
+  await incoming.getByRole('button',{name:'Accept for follow-up'}).click();
+
+  await page.goto('/facilities-house-pilot.html');
+  const caseCard=page.locator('#case-list .case-card').filter({hasText:'Fictional QA walk-in unit 77'});
+  await caseCard.getByRole('button',{name:'Open case'}).click();
+  await expect(page.locator('#assignment-form [name="handoffStatus"]')).toHaveValue('Confirmed');
+  await expect(page.locator('#answer-card')).toContainText('Confirmed');
+});
