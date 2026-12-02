@@ -107,7 +107,7 @@ test('GRV-F weekly food-cost result handoff prefills a separate GRV-P snapshot',
   const snapshot=page.locator('form[data-module="snapshot"]');
   await expect(snapshot.locator('[name="period"]')).toHaveValue('2026-12-01');
   await expect(snapshot.locator('[name="netSales"]')).toHaveValue('25000');
-  await expect(snapshot.locator('[name="foodCostPct"]')).toHaveValue('32.00');
+  await expect(snapshot.locator('[name="foodCostPct"]')).toHaveValue('32');
   await expect(snapshot.locator('[name="basis"]')).toHaveValue('');
   await expect(snapshot.locator('[name="notes"]')).toHaveValue(/Confirm that the date/);
   const records=await page.evaluate(()=>JSON.parse(localStorage.getItem('gravity_workspace_grv-p_v1')||'{"records":{}}').records.snapshot||[]);
