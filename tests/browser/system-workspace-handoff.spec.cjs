@@ -79,3 +79,39 @@ test('GRV-FM repair assignment sends selected case details and syncs receiver st
   await expect(page.locator('#assignment-form [name="handoffStatus"]')).toHaveValue('Confirmed');
   await expect(page.locator('#answer-card')).toContainText('Confirmed');
 });
+
+test('GRV-F weekly food-cost result handoff prefills a separate GRV-P snapshot',async({page})=>{
+  await page.goto('/system-workspaces/grv-f/index.html');
+  await page.locator('#costForm [name="period"]').fill('2026-12-01');
+  await page.locator('#costForm [name="beginning"]').fill('2000');
+  await page.locator('#costForm [name="purchases"]').fill('8000');
+  await page.locator('#costForm [name="ending"]').fill('2000');
+  await page.locator('#costForm [name="adjustments"]').fill('0');
+  await page.locator('#costForm [name="sales"]').fill('25000');
+  await page.locator('#costForm [name="target"]').fill('30');
+  await page.locator('#costForm [name="source"]').fill('Fictional POS and invoice review');
+  await page.getByRole('button',{name:'Calculate and save week'}).click();
+  await page.getByRole('button',{name:'Send week ending 2026-12-01 food-cost result to GRV-P'}).click();
+
+  const queue=await page.evaluate(()=>JSON.parse(localStorage.getItem('gravity_workspace_handoff_queue_v1')||'[]'));
+  expect(queue).toHaveLength(1);
+  expect(queue[0].sourceSystem).toBe('GRV-F');
+  expect(queue[0].targetSystem).toBe('GRV-P');
+  expect(queue[0].status).toBe('pending');
+  expect(queue[0].foodCost.foodCostPct).toBe(32);
+
+  await page.goto('/system-workspaces/grv-p/index.html');
+  const card=page.locator('#gravity-handoff-center .gh-card').filter({hasText:'Food cost for week ending 2026-12-01'});
+  await expect(card.getByRole('button',{name:'Prefill performance snapshot'})).toBeVisible();
+  await card.getByRole('button',{name:'Prefill performance snapshot'}).click();
+  const snapshot=page.locator('form[data-module="snapshot"]');
+  await expect(snapshot.locator('[name="period"]')).toHaveValue('2026-12-01');
+  await expect(snapshot.locator('[name="netSales"]')).toHaveValue('25000');
+  await expect(snapshot.locator('[name="foodCostPct"]')).toHaveValue('32');
+  await expect(snapshot.locator('[name="basis"]')).toHaveValue('');
+  await expect(snapshot.locator('[name="notes"]')).toHaveValue(/Confirm that the date/);
+  const records=await page.evaluate(()=>JSON.parse(localStorage.getItem('gravity_workspace_grv-p_v1')||'{"records":{}}').records.snapshot||[]);
+  expect(records).toHaveLength(0);
+  const updated=await page.evaluate(()=>JSON.parse(localStorage.getItem('gravity_workspace_handoff_queue_v1')||'[]'));
+  expect(updated[0].status).toBe('accepted');
+});
