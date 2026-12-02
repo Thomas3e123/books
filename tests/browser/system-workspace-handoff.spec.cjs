@@ -31,5 +31,5 @@ test('GRV-SF weekly forecast handoff reaches GRV-C and prefills without saving a
   await expect(page.locator('form[data-module="laborBudget"] [name="weekStarting"]')).toHaveValue('2026-12-07');
   await expect(page.locator('form[data-module="laborBudget"] [name="forecastSales"]')).toHaveValue('25000');
   await expect(page.locator('form[data-module="laborBudget"] [name="forecastSource"]')).toHaveValue(/GRV-SF/);
-  await expect(page.locator('#module-laborBudget')).toContainText('0 budget reviews');
+  await expect(page.getByText('0 budget reviews',{exact:true})).toBeVisible();
 });
