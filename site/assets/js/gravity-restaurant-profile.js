@@ -30,7 +30,15 @@
    setIf('pf-restaurantName',profile.name,force); setIf('pf-storeNumber',profile.store,force); setIf('pf-location',loc,force);
    if(force && $('ga-profile-status')){$('ga-profile-status').textContent=(profile.name||profile.store||loc)?('Applied to this workspace · '+[profile.name,storeLoc,loc].filter(Boolean).join(' · ')):'Profile is blank.';statusTimer=setTimeout(status,1800)}
  }
- $('ga-profile-edit')?.addEventListener('click',()=>{$('ga-profile-fields').classList.toggle('ga-hidden')});
+ const edit=$('ga-profile-edit'),fields=$('ga-profile-fields');
+ if(edit&&fields){
+   edit.setAttribute('aria-controls','ga-profile-fields');
+   fields.setAttribute('role','region');
+   fields.setAttribute('aria-label','Restaurant profile fields');
+   const syncDisclosure=()=>{const expanded=!fields.classList.contains('ga-hidden');edit.setAttribute('aria-expanded',String(expanded));edit.textContent=expanded?'Hide profile fields':'Edit profile'};
+   syncDisclosure();
+   edit.addEventListener('click',()=>{fields.classList.toggle('ga-hidden');syncDisclosure()});
+ }
  $('ga-profile-save')?.addEventListener('click',save); $('ga-profile-apply')?.addEventListener('click',()=>apply(true));
  $('ga-profile-clear')?.addEventListener('click',()=>{
    clearTimeout(statusTimer);
