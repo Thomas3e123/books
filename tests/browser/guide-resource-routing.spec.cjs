@@ -13,7 +13,7 @@ test('Guide registry routes all published Gravity resources to valid same-site d
   const standaloneResponse=await page.request.get('/gravity-guide-registry-v2.json');
   expect(standaloneResponse.ok()).toBe(true);
   const standalone=await standaloneResponse.json();
-  expect(standalone.resources).toHaveLength(216);
+  expect(standalone.resources).toHaveLength(218);
   for(const item of standalone.resources){
     expect(item.url,'Standalone registry must use same-origin Gravity paths: '+item.id).toMatch(/^\/(?!\/)/);
     expect(item.url).not.toContain('thomasmonroebooks.com');
