@@ -9,6 +9,8 @@
 
 **SRC-65 — passed in automated mobile viewport; physical handset still unverified.** The live homepage leads with recurring restaurant problems, uses “Choose the problem to work on” as its primary action, presents four problem paths, and places the site-transition announcement below the hero and problem chooser. The existing Playwright suite passed its 390 × 844 touch check with the cookie-choice banner present; the hero and primary action remained in view, and the food-cost path opened from the chooser. This confirms the emulated mobile path only. Keep the physical handset check open under QA-07.
 
+**SRC-66 — source items accounted for.** Start Here retains one hero action and two setup downloads; the browser suite covers those links and the Start Here flow. The comparison page has a prominent “Find a Gravity tool for your restaurant problem” link, Document Studio’s title is 58 characters, and the homepage Organization record names the official Gravity mark as its logo. The shared restaurant-profile control now exposes `aria-expanded` and `aria-controls`, and labels the revealed fields as a region. The registration form still separates its required acknowledgment from optional email consent. These source and release checks passed; no physical screen-reader test was performed.
+
 ## November 23 Gravity Report Field Sheets
 
 **SRC-68 — fixed in source.** All 36 numbered stories and the site-move announcement have separate one-page PDF companions. The five original downloads keep their addresses. The other 32 include story-specific shift actions, a result check, writing space, and links back to Gravity. The article and PDF use the same publication gate. The Report regression checks every catalog entry for a unique download and rejects early requests.
