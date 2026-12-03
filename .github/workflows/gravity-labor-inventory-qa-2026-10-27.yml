@@ -27,14 +27,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify complete source manifest
+      - name: Verify complete source manifest before build
         run: |
           npm ci
-          npm run build
-      - name: Ensure manifest generated from the tree is identical
-        run: |
           npm run manifest
           git diff --exit-code -- source-manifest.json
+          npm run build
       - name: Check JavaScript syntax
         run: |
           node --check site/assets/js/gravity-labor-cost-engine.js
