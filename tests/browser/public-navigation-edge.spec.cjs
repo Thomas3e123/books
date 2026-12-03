@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+// The main menu stays compact; full product links live in the secondary catalog.
 
 test.describe('Public Gravity menu at Edge-like high zoom',()=>{
  test.use({viewport:{width:480,height:340}});
@@ -7,7 +8,7 @@ test.describe('Public Gravity menu at Edge-like high zoom',()=>{
   await page.goto('/start-here');
   const nav=page.locator('header.site-header #site-nav');
   const toggle=page.locator('header.site-header [data-menu-toggle]');
-  await expect(nav.locator('a[href]')).toHaveCount(9);
+  await expect(nav.locator('a[href]')).toHaveCount(7);
   await expect(nav.locator('a.btn-red')).toHaveCount(0);
   await toggle.click();
   await expect(nav).toBeVisible();
@@ -16,8 +17,8 @@ test.describe('Public Gravity menu at Edge-like high zoom',()=>{
   expect(rect).toBeTruthy();
   expect(rect.y).toBeGreaterThanOrEqual(0);
   expect(rect.y+rect.height).toBeLessThanOrEqual(341);
-  await nav.locator('a[href="/windows-programs"]').scrollIntoViewIfNeeded();
-  await expect(nav.locator('a[href="/windows-programs"]')).toBeVisible();
+  await nav.locator('a[href="/#browse-catalog"]').scrollIntoViewIfNeeded();
+  await expect(nav.locator('a[href="/#browse-catalog"]')).toBeVisible();
   await nav.locator('button.gravity-nav-close').click();
   await expect(nav).toBeHidden();
   await expect(toggle).toHaveAttribute('aria-expanded','false');
@@ -29,13 +30,13 @@ test.describe('Public Gravity menu at Edge-like high zoom',()=>{
   await page.evaluate(()=>{
     const target=document.querySelector('header.site-header #site-nav');
     target.querySelectorAll('a[href]').forEach(a=>{
-      if(!['/','/windows-programs'].includes(a.getAttribute('href')))a.remove();
+      if(!['/','/#problem-path'].includes(a.getAttribute('href')))a.remove();
     });
   });
   await expect(nav.locator('a[href]')).toHaveCount(2);
   await page.locator('header.site-header [data-menu-toggle]').click();
-  await expect(nav.locator('a[href]')).toHaveCount(9);
-  await expect(nav.locator('a[href="/start-here"]')).toHaveCount(1);
+  await expect(nav.locator('a[href]')).toHaveCount(7);
+  await expect(nav.locator('a[href="/#problem-path"]')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await expect(nav).toBeHidden();
  });

@@ -420,6 +420,13 @@
       document.getElementById('gravity-welcome-title').focus();
       send('first_visit_welcome_view', { visit_type: gravityIsKnownBrowser ? 'reopened' : 'first_browser_visit' });
     }
+    document.querySelectorAll('[data-welcome-open]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (location.hash === '#welcome') openWelcome();
+        else location.hash = 'welcome';
+      });
+    });
     window.addEventListener('hashchange', function () {
       if (location.hash === '#welcome') openWelcome();
       else if (!welcome.hidden) closeWelcome('back');

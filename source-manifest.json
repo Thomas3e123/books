@@ -1786,7 +1786,7 @@
     },
     {
       "path": "site/assets/js/site.js",
-      "sha256": "2937de9ef54fc36c251d94baea12396103c1b3add2a98c9ef39b7c23b0709533"
+      "sha256": "b1317feb7ae68dbaabe0dba9a0675333f3798e2b72549e319d24336d3f982421"
     },
     {
       "path": "site/assets/js/testing-room.js",
@@ -2298,7 +2298,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "f619cbe65630b1790c78253119340fa9cffa6ccdec9669299daece29bdad232b"
+      "sha256": "f796380e80f42389e2732f8961663eca5c015711019c8aa1eb7185ab4dc9f975"
     },
     {
       "path": "site/installation-improvement.html",

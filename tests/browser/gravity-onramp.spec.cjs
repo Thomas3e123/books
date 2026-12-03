@@ -1,14 +1,13 @@
 const {test,expect}=require('@playwright/test');
 
-test('Homepage five-question audit leads to the native Gravity tool, not an external host',async({page})=>{
+test('Homepage problem choices open their matching operating-system sections',async({page})=>{
   await page.goto('/');
-  const entry=page.getByRole('link',{name:'Find your weakest system — 5 questions'});
-  await expect(entry).toHaveAttribute('href','/gravity-aware?tool=systems#gravity-quick-tools');
-  await expect(entry).not.toHaveAttribute('href',/muse\.ai/);
-  await page.goto('/gravity-aware?tool=systems#gravity-quick-tools');
-  await expect(page.locator('#gravity-quick-workspace')).toBeVisible();
-  await expect(page.locator('#gravity-quick-title')).toHaveText('Five-question system check');
-  await expect(page.locator('#gravity-quick-form fieldset')).toHaveCount(5);
+  await page.getByRole('link',{name:'Choose the problem to work on'}).click();
+  await expect(page).toHaveURL(/#problem-path$/);
+  const foodCost=page.locator('#problem-path a[href="/operating-systems#food-cost-inventory"]');
+  await expect(foodCost).toBeVisible();
+  await foodCost.click();
+  await expect(page).toHaveURL(/\/operating-systems#food-cost-inventory$/);
 });
 
 test('Five-question audit requires all answers, without pretending incomplete evidence is a diagnosis',async({page})=>{
@@ -61,7 +60,7 @@ test('The first visit shows the homepage and visitors can open the guide on dema
   await expect(welcome.locator('[data-welcome-path="registration"]')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(welcome.getByRole('button',{name:'Close guide'})).toBeFocused();
-  await welcome.getByRole('link',{name:/five-question check/}).click();
+  await welcome.getByRole('link',{name:/broader check/i}).click();
   await expect(page.locator('#gravity-quick-form select')).toHaveCount(5);
   await expect(page.getByRole('combobox',{name:'Do managers complete and review shift handoffs?'})).toBeVisible();
   await page.goto('/');
