@@ -6,7 +6,7 @@ test('Guide registry routes all published Gravity resources to valid same-site d
   await page.goto('/gravity-aware');
   const registry=await page.evaluate(()=>window.__GRAVITY_GUIDE_REGISTRY__);
   expect(registry).toBeTruthy();
-  expect(registry.resources.length).toBe(216);
+  expect(registry.resources.length).toBe(218);
   const site=path.resolve(__dirname,'../../site');
   const redirects=fs.readFileSync(path.join(site,'_redirects'),'utf8').split(/\r?\n/);
   const validRedirects=new Set(redirects.map(line=>line.trim().split(/\s+/)).filter(parts=>parts.length>=3&&!parts[0].includes('*')&&/^(200|301|302)!?$/.test(parts[2])).map(parts=>parts[0]));

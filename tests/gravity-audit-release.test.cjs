@@ -9,7 +9,7 @@ test('Guide routes specific resources before broad categories',()=>{
 });
 test('Guide prompt count matches active search dataset',()=>{
  const ctx={window:{}};vm.runInNewContext(fs.readFileSync('site/assets/js/gravity-guide-registry.js','utf8'),ctx);
- assert.equal(ctx.window.__GRAVITY_GUIDE_REGISTRY__.facts.ai_prompt_count,JSON.parse(fs.readFileSync('site/assets/data/restaurant-ai-prompts-350.json')).length);
+ assert.equal(ctx.window.__GRAVITY_GUIDE_REGISTRY__.facts.ai_prompt_count,JSON.parse(fs.readFileSync('site/assets/data/restaurant-ai-prompts-400.json')).length);
 });
 test('Production indexing changes do not remove preview safeguards',()=>{
  assert.match(fs.readFileSync('site/robots.txt','utf8'),/Disallow: \/\s/);
