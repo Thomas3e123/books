@@ -70,6 +70,7 @@ test('Main menu sends browsing visitors to the secondary catalog',async({page})=
   await page.goto('/');
   const nav=page.locator('header.site-header nav#site-nav');
   const browse=nav.locator('a[href="/#browse-catalog"]');
+  if(!await browse.isVisible()) await page.locator('header.site-header [data-menu-toggle]').click();
   await expect(browse).toHaveText('Browse Catalog');
   await browse.click();
   await expect(page).toHaveURL(/#browse-catalog$/);

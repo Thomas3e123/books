@@ -60,7 +60,7 @@ test('The first visit shows the homepage and visitors can open the guide on dema
   await expect(welcome.locator('[data-welcome-path="registration"]')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(welcome.getByRole('button',{name:'Close guide'})).toBeFocused();
-  await welcome.getByRole('link',{name:/five-question check/}).click();
+  await welcome.getByRole('link',{name:/broader check/i}).click();
   await expect(page.locator('#gravity-quick-form select')).toHaveCount(5);
   await expect(page.getByRole('combobox',{name:'Do managers complete and review shift handoffs?'})).toBeVisible();
   await page.goto('/');

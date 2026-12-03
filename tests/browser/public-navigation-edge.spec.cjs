@@ -16,8 +16,8 @@ test.describe('Public Gravity menu at Edge-like high zoom',()=>{
   expect(rect).toBeTruthy();
   expect(rect.y).toBeGreaterThanOrEqual(0);
   expect(rect.y+rect.height).toBeLessThanOrEqual(341);
-  await nav.locator('a[href="/windows-programs"]').scrollIntoViewIfNeeded();
-  await expect(nav.locator('a[href="/windows-programs"]')).toBeVisible();
+  await nav.locator('a[href="/#browse-catalog"]').scrollIntoViewIfNeeded();
+  await expect(nav.locator('a[href="/#browse-catalog"]')).toBeVisible();
   await nav.locator('button.gravity-nav-close').click();
   await expect(nav).toBeHidden();
   await expect(toggle).toHaveAttribute('aria-expanded','false');
@@ -29,7 +29,7 @@ test.describe('Public Gravity menu at Edge-like high zoom',()=>{
   await page.evaluate(()=>{
     const target=document.querySelector('header.site-header #site-nav');
     target.querySelectorAll('a[href]').forEach(a=>{
-      if(!['/','/windows-programs'].includes(a.getAttribute('href')))a.remove();
+      if(!['/','/#problem-path'].includes(a.getAttribute('href')))a.remove();
     });
   });
   await expect(nav.locator('a[href]')).toHaveCount(2);
