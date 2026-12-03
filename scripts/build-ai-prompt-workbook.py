@@ -75,6 +75,19 @@ GLOSSARY = [
     ('Text-to-speech (TTS)', 'Software that turns written words into spoken audio.'),
     ('Transcript', 'The written words spoken in an audio recording or video.'),
     ('Verification', 'A check using evidence to confirm that a result or action is correct.'),
+    ('Branch comparison', 'A review of differences between a candidate source branch and the branch used to build or publish the live site. It identifies changes, missing commits, and deployment risks before release.'),
+    ('Current digital edition', 'The actively offered digital version of a controlled resource, with matching search data, reader text, catalog details, and customer downloads. Older dated editions may remain archived.'),
+    ('Customer test', 'A structured evaluation in which an authorized customer performs defined tasks, reports observed behavior, and provides evidence for a product decision. A test result does not establish performance for every customer.'),
+    ('Deployment', 'The publication of a built source version to its intended live environment. Deployment records a release event; it does not by itself prove every customer workflow works.'),
+    ('Evidence signal', 'An observed pattern that may justify further investigation. It directs attention to a question but does not establish cause, intent, or individual responsibility.'),
+    ('Field Sheet', 'A concise practical companion to a Gravity Report article that turns its verified operating insight into actions, owners, evidence, and follow-up.'),
+    ('Problem-led path', 'A visitor route that starts with the restaurant problem they need to address and leads to a relevant resource and clear next action.'),
+    ('Release candidate', 'A specific source and asset set assembled for final review before publication. It remains unverified until required checks pass and the intended version is deployed.'),
+    ('Search visibility', 'How often and where a page appears in search results during a stated period, based on the available search data. It does not measure revenue or confirm that a visitor found the answer useful.'),
+    ('Source manifest', 'A generated record of tracked source files and their identifiers or hashes, used to show which source state was assembled for review or release.'),
+    ('Source-to-live status', 'The separately recorded state of a change as written, committed, built, deployed, and checked on the live site. Each stage requires its own evidence.'),
+    ('Tool workspace', 'A guided digital work area that collects task inputs, organizes the steps, preserves decisions, and produces an output for a manager to review.'),
+    ('Video walkthrough', 'A recorded demonstration of a named product or workflow, checked against the current released version and linked from its matching instructions.'),
 ]
 
 def fetch_rows():
