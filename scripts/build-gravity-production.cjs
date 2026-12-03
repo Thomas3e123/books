@@ -18,31 +18,38 @@ const privatePage=/^(apps\/|handbook-creator\/|system-workspaces\/|grv-fm-pm-hou
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.cpSync(source,out,{recursive:true});
 // Correct CURRENT customer-facing claims in production without rewriting historical
 // milestone counts (e.g. September's 215-prompt release). The controlled current
-// workbook and search index contain 350 entries; see current edition 2026-11-03.
-// This is a temporary publication safeguard pending source-page consolidation.
-const promptIndex=path.join(source,'assets/data/restaurant-ai-prompts-350.json');
+// workbook and search index contain 400 entries; see current edition 2026-12-03.
+const promptIndex=path.join(source,'assets/data/restaurant-ai-prompts-400.json');
 // Tiny synthetic build fixtures intentionally omit the complete product catalog.
 if(fs.existsSync(promptIndex)){
  const prompts=JSON.parse(fs.readFileSync(promptIndex,'utf8'));
- if(!Array.isArray(prompts)||prompts.length!==350)throw Error('Current AI workbook index must contain 350 prompts');
+ if(!Array.isArray(prompts)||prompts.length!==400)throw Error('Current AI workbook index must contain 400 prompts');
 }
 const CURRENT_COPY_FIXES=[
- ['The Restaurant AI Prompts & Systems Workbook currently contains 250 prompts','The Restaurant AI Prompts & Systems Workbook currently contains 350 prompts'],
- ['The Restaurant AI Prompts & Systems Workbook currently contains 325 prompts','The Restaurant AI Prompts & Systems Workbook currently contains 350 prompts'],
- ['Search 250 Prompts','Search 350 Prompts'],
- ['Search 325 Prompts','Search 350 Prompts'],
- ['325 practical copy-and-paste prompts','350 practical copy-and-paste prompts'],
- ['325 prompts connect the systems','350 prompts connect the systems'],
- ['The current Restaurant AI Prompts &amp; Systems Workbook contains 325 prompts','The current Restaurant AI Prompts &amp; Systems Workbook contains 350 prompts'],
- ['The current Restaurant AI Prompts & Systems Workbook contains 325 prompts','The current Restaurant AI Prompts & Systems Workbook contains 350 prompts'],
- ['Open the 325-prompt AI workbook','Open the 350-prompt AI workbook'],
- ['The current controlled edition now contains 250 prompts','The current controlled edition now contains 350 prompts']
+ ['The Restaurant AI Prompts & Systems Workbook currently contains 250 prompts','The Restaurant AI Prompts & Systems Workbook currently contains 400 prompts'],
+ ['The Restaurant AI Prompts & Systems Workbook currently contains 325 prompts','The Restaurant AI Prompts & Systems Workbook currently contains 400 prompts'],
+ ['The Restaurant AI Prompts & Systems Workbook currently contains 350 prompts','The Restaurant AI Prompts & Systems Workbook currently contains 400 prompts'],
+ ['Search 250 Prompts','Search 400 Prompts'],
+ ['Search 325 Prompts','Search 400 Prompts'],
+ ['Search 350 Prompts','Search 400 Prompts'],
+ ['325 practical copy-and-paste prompts','400 practical copy-and-paste prompts'],
+ ['350 practical copy-and-paste prompts','400 practical copy-and-paste prompts'],
+ ['325 prompts connect the systems','400 prompts connect the systems'],
+ ['350 prompts connect the systems','400 prompts connect the systems'],
+ ['The current Restaurant AI Prompts &amp; Systems Workbook contains 325 prompts','The current Restaurant AI Prompts &amp; Systems Workbook contains 400 prompts'],
+ ['The current Restaurant AI Prompts &amp; Systems Workbook contains 350 prompts','The current Restaurant AI Prompts &amp; Systems Workbook contains 400 prompts'],
+ ['The current Restaurant AI Prompts & Systems Workbook contains 325 prompts','The current Restaurant AI Prompts & Systems Workbook contains 400 prompts'],
+ ['The current Restaurant AI Prompts & Systems Workbook contains 350 prompts','The current Restaurant AI Prompts & Systems Workbook contains 400 prompts'],
+ ['Open the 325-prompt AI workbook','Open the 400-prompt AI workbook'],
+ ['Open the 350-prompt AI workbook','Open the 400-prompt AI workbook'],
+ ['The current controlled edition now contains 250 prompts','The current controlled edition now contains 400 prompts'],
+ ['The current controlled edition now contains 350 prompts','The current controlled edition now contains 400 prompts']
 ];
 function normalizeCurrentCopy(html){
  for(const [oldText,newText] of CURRENT_COPY_FIXES)html=html.replaceAll(oldText,newText);
- if(/(?:currently contains|current controlled edition now contains)\s+(?:250|325)\s+prompts/i.test(html)||
-    /Search (?:250|325) Prompts/i.test(html)||
-    /(?:250|325) practical copy-and-paste prompts/i.test(html))
+ if(/(?:currently contains|current controlled edition now contains)\s+(?:250|325|350)\s+prompts/i.test(html)||
+    /Search (?:250|325|350) Prompts/i.test(html)||
+    /(?:250|325|350) practical copy-and-paste prompts/i.test(html))
    throw Error('Old current AI prompt count remains in built page');
  return html;
 }

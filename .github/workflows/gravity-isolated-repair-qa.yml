@@ -58,10 +58,11 @@ jobs:
           node - <<'NODE'
           const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
           const read=p=>fs.readFileSync(p,'utf8');
-          const book=JSON.parse(read('site/assets/data/restaurant-ai-prompts-350.json'));
           const facts=JSON.parse(read('site/assets/data/gravity-current-facts.json'));
           const guide=JSON.parse(read('site/gravity-guide-registry-v2.json'));
-          assert.equal(book.length,350);assert.equal(facts.current_ai_prompt_count,350);assert.equal(guide.facts.ai_prompt_count,350);
+          const count=facts.current_ai_prompt_count;
+          const book=JSON.parse(read(`site/assets/data/restaurant-ai-prompts-${count}.json`));
+          assert.equal(book.length,count);assert.equal(guide.facts.ai_prompt_count,count);
           const index=read('site/gravity-report.html');
           const links=[...index.matchAll(/<a\b[^>]*href="\/assets\/downloads\/gravity-field-sheet-[^"]+\.pdf"[^>]*>/g)];
           assert.equal(links.length,10,'All 10 Report Field Sheet links must exist');

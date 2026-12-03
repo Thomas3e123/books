@@ -1,0 +1,72 @@
+name: Gravity AI Workbook 400 Build
+on:
+  push:
+    branches:
+      - feature/gravity-migration-phase1-2026-10-22
+    paths:
+      - '.github/workflows/gravity-ai-workbook-400.yml'
+      - 'scripts/build-ai-prompt-workbook.py'
+      - 'scripts/publish-ai-prompt-workbook-site.py'
+      - 'scripts/ai-prompts-251-275.json'
+      - 'scripts/ai-prompts-276-300.json'
+      - 'scripts/ai-prompts-301-325.json'
+      - 'scripts/ai-prompts-326-350.json'
+      - 'scripts/ai-prompts-351-375.json'
+      - 'scripts/ai-prompts-376-400.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gravity-ai-workbook-400
+  cancel-in-progress: false
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install document dependencies
+        run: python -m pip install python-docx reportlab pypdf
+      - name: Build Word PDF index and reader text
+        run: python scripts/build-ai-prompt-workbook.py
+      - name: Update site references
+        run: python scripts/publish-ai-prompt-workbook-site.py
+      - name: Refresh source manifest
+        run: node scripts/update-manifest.cjs
+      - name: Validate generated 400-prompt edition
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          from docx import Document
+          from pypdf import PdfReader
+          base=Path('site/assets')
+          rows=json.loads((base/'data/restaurant-ai-prompts-400.json').read_text(encoding='utf-8'))
+          assert len(rows)==400
+          assert [x['id'] for x in rows]==[f'GRV-AI-{i:03d}' for i in range(1,401)]
+          assert all(x.get('manager_check') for x in rows)
+          facts=json.loads((base/'data/gravity-current-facts.json').read_text(encoding='utf-8'))
+          guide=json.loads(Path('site/gravity-guide-registry-v2.json').read_text(encoding='utf-8'))
+          assert facts['current_ai_prompt_count']==400 and guide['facts']['ai_prompt_count']==400
+          stem='RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03'
+          docx='\n'.join(p.text for p in Document(base/'free-resources/ai'/f'{stem}.docx').paragraphs)
+          pdf='\n'.join(p.extract_text() or '' for p in PdfReader(base/'free-resources/ai'/f'{stem}.pdf').pages)
+          assert len(re.findall(r'GRV-AI-\d{3}',docx))==400
+          assert 'GRV-AI-400' in pdf and 'Glossary' in pdf
+          reader=(base/'reader/ai-prompts.txt').read_text(encoding='utf-8')
+          assert 'GRV-AI-400' in reader and 'PLAIN-LANGUAGE WORD DEFINITIONS' in reader
+          print('400 prompts, matching Word/PDF/reader outputs, current counts, and manager checks verified')
+          PY
+      - name: Commit verified generated edition
+        run: |
+          git config user.name "gravity-workbook-bot"
+          git config user.email "gravity-workbook-bot@users.noreply.github.com"
+          git add site/assets/data/restaurant-ai-prompts-400.json site/assets/data/gravity-current-facts.json site/assets/js/gravity-guide-registry.js site/gravity-guide-registry-v2.json site/assets/reader/ai-prompts.txt site/assets/free-resources/ai/ site/assets/reader/catalog.json site/assets/js/ai-prompt-search.js site/assets/js/book-reader.js site/gravity-guide.js site/restaurant-ai-prompt-search.html site/book-reader.html site/books.html site/toolkit.html site/free-resources.html site/system.html site/guest-service-complaints-recovery-workbook.html site/releases.html source-manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified 400-prompt Gravity workbook artifacts"
+            git push
+          fi
