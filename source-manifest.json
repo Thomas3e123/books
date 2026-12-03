@@ -886,63 +886,63 @@
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-C_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "3297edf6d95446bc19013de6b85e3f5864fcc09dc27ded4648192598de95d80d"
+      "sha256": "02943294b2891489e2648bdc7a0eb8c85fcd33c27c4f002c57db2b5db5f394db"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-FM_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "48ffd87510f5c333ad3bad68d013e5e2e166616103681a364ba8241f7eeeab88"
+      "sha256": "c0d590a17297e1e6bcd2a7c2b9ef317a992c332bfb499a12cbcb023f0fd9b1a9"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-FS_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "7f466e8958caff9118d1b43c1d7bb1e0ebe10ed34e9ef2b5797e176141b59b2d"
+      "sha256": "9eabdf7f2894007de0f8c39a4492855ad7f6a260cd5c5dadc683f60d70053b0c"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-F_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "2012b2a5e4d680b800fb033575628e28c5dd158b575bd5021739660953ac3481"
+      "sha256": "13ea890d4370730465a957d2aacfc20fd92dbd5359c89bcfbd06f2829f484fae"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-G_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "085e8e8e49bd836754c425298d5a12f411ae63d24e0f2b5cecd5ba9f7f3f3093"
+      "sha256": "c33c1fa45a35cdc4b070009db6654f4d120d30ab8ebc3c3e3e463c9ce7f8ceab"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-HR_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "7f7dc668b395fcd6df2e82badfee0c64ffa39ce21d8033470640c4cf2eb46b9a"
+      "sha256": "8e9fccc9feb08e90c84e48ae3e7c13d6822e257c8e1382a9b44598f48427f956"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-IV_SYSTEM_RELEASE_1.2_2026-08-22.zip",
-      "sha256": "e55654b9adf6c48ac9bf7d0b236b553b087c379734d4159ea787da932dee5f04"
+      "sha256": "bb0094fd4db5532b7b1bd1740a04029cbc6ceaf2c40f833a40298d62a3076b9a"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-I_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "0af5e70cd6a1ff83ff10e412d26c22e4d985fdad35c001e4af83127a3d3c5482"
+      "sha256": "a8eb2c3df7d3bcb3a0989f7a4d0083fa1947685b7bcfc9a194b0dbd4da3a9665"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-LP_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "4347eddfae8039c3145cd2766ac4fe896ab2fd7d5a7b56fdd379f4f7b2ee4d07"
+      "sha256": "ee7cddafffd7e65a3f5fd46bc45a31d67893f9bf43d36b826863da94d5d8c4bc"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-M_SYSTEM_RELEASE_1.2_2026-08-22.zip",
-      "sha256": "18c50a2c2c9eadde4ea873490e1b28f12cf5a685b55a8a49489619241fc2e7fb"
+      "sha256": "261213b8443f48a7cde072a52c2e302a207ffe281a9bb6e27cc36d8bd2b34030"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-P_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "dbbe233a1db29917f48973f0dbe9af0f511020925d5a5798a17c0c472f1c7f93"
+      "sha256": "3e8f002d1d3372a1587c8224bec2b8e02764ba4815d0c912e25486cdb89d98c7"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-RC_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "ad7e8008c3f7916a1512041abb0bdd9b1f4ad2c506cd604243fa4f1f9ab76b85"
+      "sha256": "686621ca31dca91c77c320173b8532c7f1dedc04ee3a594268faffbf247a6abe"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-R_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "17d6f7f0b4218413e3ced88638cf5c1e5c5499f516ce2ae50d391e62136a52a1"
+      "sha256": "060839d99b16d7fd63731fe795f658ac6da92419e437df94302828756d7573b4"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-SF_SYSTEM_RELEASE_1.3_2026-08-22.zip",
-      "sha256": "39f203178e01df8030382615221c30fb146f850faa3df13b0b5b4a45d2f1397f"
+      "sha256": "74f6e4f3c2412843f0e267e78d7d1fc55f91e5b808bb338bf852f2cf2ea73cc4"
     },
     {
       "path": "site/assets/free-resources/packages/current/GRV-T_SYSTEM_RELEASE_1.1_2026-08-22.zip",
-      "sha256": "a98c73cdf6ac79fb31c2ca400c489cdb9d6bf206a88529075b2a612afe8e01a5"
+      "sha256": "814dc2f2250599413a9db1189cdb884c0381f629aca4f8008004353da3d2f458"
     },
     {
       "path": "site/assets/free-resources/sales-intelligence-forecasting/Gravity_Sales_Intelligence_and_Forecasting_System_File_Guide.txt",
