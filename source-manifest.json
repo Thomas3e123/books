@@ -850,11 +850,11 @@
     },
     {
       "path": "site/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.docx",
-      "sha256": "1c51403fcfa4aa439bb48313e8e0bc356f465ca5173ad88bb34f73dfff830112"
+      "sha256": "e81be122facb2f3de00ae30f8a7abeae7c36f7eec60abedecac62194f10b72ce"
     },
     {
       "path": "site/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf",
-      "sha256": "519531535e99befcffc860deb31e3f0b59ca2166856e1a292971f2b1cb8919d5"
+      "sha256": "12c4f0b03396049886e89ae6313d50773b517000ab2557d53caa3aed0c95e5ee"
     },
     {
       "path": "site/assets/free-resources/improvement-plans/The_Gravity_30-Day_Improvement_Plan_Library_Founding_Year_Package.zip",
@@ -2658,7 +2658,7 @@
     },
     {
       "path": "site/standards-library.html",
-      "sha256": "50f1441b92767a36ce5dbf0665d33d7f87880a24270575851a8bbcf22b38dad1"
+      "sha256": "ead831a4711c8e6f29c912712b045d13c71eb2fdd85800f2806c7d4401911707"
     },
     {
       "path": "site/standards.html",
