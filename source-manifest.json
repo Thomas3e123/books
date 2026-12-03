@@ -2190,7 +2190,7 @@
     },
     {
       "path": "site/gravity-numbers-lab.html",
-      "sha256": "03c09253967cf76fb2d6185c0a034997e915f90c80809d9aa6c9a5b846ea364e"
+      "sha256": "b1dd6e51d58ba1a218074854d84295e859ddc4f2c9d6b20580eaeb07cc098b8d"
     },
     {
       "path": "site/gravity-quick-tools.html",
@@ -2350,11 +2350,11 @@
     },
     {
       "path": "site/pilot-room-protocols.json",
-      "sha256": "3f52510b73451675ebcc6f69957695e499178230697c0036aea4e756ac7d798b"
+      "sha256": "bcfec97331b494da2d65b722ab29903417a54f717faafa66350c04c5b9ba6e69"
     },
     {
       "path": "site/pilot-room-tool-process-test-protocols.md",
-      "sha256": "9fbfdf75c150286eb470439c4a2016a7e40adf92d7e2c1b605a00a506657288b"
+      "sha256": "5c3e0e4a4dce7bcb359d3b40029b774550433ba373c91627419bc748a1bd8949"
     },
     {
       "path": "site/pilot-room.html",

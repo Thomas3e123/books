@@ -1,6 +1,6 @@
 # Gravity Tool and Process Test Protocols
 
-Version 1.7 · 27 guides · 156 individual checks
+Version 1.8 · 27 guides · 160 individual checks
 
 This catalog is limited to tools and processes linked from Gravity’s public pages at the time it was prepared. If a listed link no longer opens, record the failing URL and mark that case Blocked. Use fictional restaurant data. For every case, record Pass, Fail, Blocked, Not tested, or Not applicable. If the expected result is unclear, mark Blocked or Not tested and describe what needs clarification. Do not enter private employee, guest, payroll, payment, or exact financial records. Analytics and conversion checks require a manager with access to the live analytics account and production diagnostics.
 
@@ -281,6 +281,22 @@ This catalog is limited to tools and processes linked from Gravity’s public pa
 #### NUM-05 — Output and explanation
 **Do this:** Print, copy, or export the result if offered and compare the explanation to the inputs.
 **Expected:** The output includes the result and enough context to understand the formula and units.
+
+#### NUM-06 — Guided food-cost known answer
+**Do this:** In the guided check, enter period “Pilot Week A,” beginning inventory $5,200, purchases $4,300, ending inventory $4,900, and food sales $16,500. Calculate.
+**Expected:** The check shows Pilot Week A, food used of $4,600, and food cost of 27.88%. The linked Food Cost % and Inventory Usage calculators show matching inputs and results.
+
+#### NUM-07 — Guided food-cost period label
+**Do this:** Repeat the known-answer calculation once with a period label and once with the label blank.
+**Expected:** The label appears in the result when provided. Leaving it blank does not block or change the calculation.
+
+#### NUM-08 — Guided food-cost validation and stale outputs
+**Do this:** After a successful check, try a missing amount, nonnumeric text, a negative amount, zero food sales, and ending inventory greater than beginning inventory plus purchases.
+**Expected:** Each invalid attempt shows a clear correction message. Previously transferred values are restored where they have not been manually changed, and no old success result remains.
+
+#### NUM-09 — Guided check clear and manual edits
+**Do this:** Enter manual values in the linked calculators, run a valid guided check, then clear it. Repeat after manually changing one linked value following a successful check.
+**Expected:** Clear resets the guided form and result. It restores the linked values from before the guided check, while preserving any linked value changed manually afterward.
 
 ### Recipe Works
 
