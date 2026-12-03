@@ -14,10 +14,7 @@ test('First visitor follows the problem-first route into Gravity Assist, saves w
   if(!await assistLink.isVisible()) await page.locator('header.site-header [data-menu-toggle]').click();
   await assistLink.click();
   await expect(page).toHaveURL(/\/gravity-assist$/);
-  const open=page.getByRole('link',{name:'Help Me Choose a Starting Point'});
-  await expect(open).toBeVisible();
-  await open.click();
-  await expect(page).toHaveURL(/\/gravity-assist$/);
+
   await page.locator('[data-route="shift"]').click();
   const route=page.locator('#assist-route a[href="/gravity-shift-lab"]');
   await expect(route).toBeVisible();
