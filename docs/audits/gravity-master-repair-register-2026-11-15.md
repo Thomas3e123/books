@@ -1,7 +1,13 @@
 # Gravity master repair register
 
-**Snapshot date:** November 23, 2026
+**Snapshot date:** December 3, 2026
 **Purpose:** One working queue for the Gravity site audit. New findings must be added here, deduplicated, prioritized, and given an evidence/status label before they are reported as another “new error.”
+
+
+
+## December 3 homepage mobile entry check
+
+**SRC-65 — passed in automated mobile viewport; physical handset still unverified.** The live homepage leads with recurring restaurant problems, uses “Choose the problem to work on” as its primary action, presents four problem paths, and places the site-transition announcement below the hero and problem chooser. The existing Playwright suite passed its 390 × 844 touch check with the cookie-choice banner present; the hero and primary action remained in view, and the food-cost path opened from the chooser. This confirms the emulated mobile path only. Keep the physical handset check open under QA-07.
 
 ## November 23 Gravity Report Field Sheets
 
