@@ -19,10 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify complete source manifest and static build (NO DEPLOY)
+      - name: Verify source manifest and approved production package (NO DEPLOY)
         run: |
           npm ci
           npm run build
+          node scripts/build-gravity-production.cjs
       - name: Review source attribution, product-claim safety, responsive CSS, links, and noindex
         run: |
           node - <<'NODE'
@@ -51,10 +52,14 @@ jobs:
           for(const frag of ['id="food-cost-inventory"','id="labor-workforce"'])assert(sys.includes(frag),'Missing in-page anchor '+frag);
           for(const path of ['/gravity-inventory-center','/gravity-shift-lab'])assert(routes.includes(path+' '),'Local route missing: '+path);
           assert(fs.existsSync('site/gravity-work-study-lab.html'),'Work Study route missing');
-          assert(start.includes('name="robots" content="noindex,nofollow"') || start.includes('name="robots" content="noindex,nofollow"'.replace(/"/g,"'")),'Start Here must remain noindex before public approval');
-          assert(sys.includes('name="robots" content="noindex,nofollow"') || sys.includes('name="robots" content="noindex,nofollow"'.replace(/"/g,"'")),'Operating Systems must remain noindex before public approval');
-          assert(hdr.includes('X-Robots-Tag: noindex, nofollow'),'Header noindex must remain');
-          console.log('GRAVITY_AI_MODE_COPY_REVIEW PASS — attribution, no guaranteed results, correct links, responsive page, NOINDEX; no deploy made');
+          const publicStart=fs.readFileSync('build/gravity-production/start-here.html','utf8');
+          const publicSystems=fs.readFileSync('build/gravity-production/operating-systems.html','utf8');
+          for(const [name,page] of [['Start Here',publicStart],['Operating Systems',publicSystems]]) {
+            assert(/<meta name="robots" content="index,follow,max-image-preview:large">/.test(page),name+' must be indexable in the approved public package');
+            assert(!/<meta name="robots" content="noindex/i.test(page),name+' must not carry preview noindex into production');
+          }
+          assert(hdr.includes('X-Robots-Tag: noindex, nofollow'),'Private-path header noindex must remain');
+          console.log('GRAVITY_AI_MODE_COPY_REVIEW PASS — attribution, no guaranteed results, correct links, responsive page, approved public indexing; no deploy made');
           NODE
       - name: Confirm only gravity copy and manifest changes vs parent commit
         run: |
