@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+// The main menu stays compact; full product links live in the secondary catalog.
 
 test.describe('Public Gravity menu at Edge-like high zoom',()=>{
  test.use({viewport:{width:480,height:340}});
