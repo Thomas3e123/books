@@ -34,19 +34,53 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / 'site/assets/data'
 READER = ROOT / 'site/assets/reader/ai-prompts.txt'
 OUT = ROOT / 'site/assets/free-resources/ai'
-COUNT = 350
+COUNT = 400
 BASE = 250
-STEM = 'RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_350_PROMPTS_2026-11-03'
+STEM = 'RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03'
 NAVY = colors.HexColor('#173340')
 GOLD = colors.HexColor('#AD8035')
 TEXT = colors.HexColor('#243745')
 MUTED = colors.HexColor('#57646A')
 PAPER = colors.HexColor('#F7F2E9')
 
+GLOSSARY = [
+    ('Acceptance criteria', 'Observable conditions that must be met before a test or release passes.'),
+    ('Accessibility', 'How well people with different abilities can use a page, document, or tool.'),
+    ('AI narration', 'A spoken recording created with artificial intelligence instead of a human voice recording.'),
+    ('Analytics session', 'A measured visit to a site; one person may create more than one session.'),
+    ('Caption', 'Text shown with a video, timed to the spoken words.'),
+    ('Canonical URL', 'The preferred web address search engines should treat as the main copy of a page.'),
+    ('Call to action (CTA)', 'A button or link that tells the visitor what to do next.'),
+    ('Conversion', 'A visitor completing the useful action a page is meant to support, such as signing up or downloading.'),
+    ('Click-through rate', 'The share of times a search result or link was shown that led to a click.'),
+    ('Domain migration', 'Moving a website from one web address or domain to another.'),
+    ('Edge request', 'A request handled by a website delivery service; it is not automatically a person or a visit.'),
+    ('Glossary', 'A list of important words with short definitions.'),
+    ('Handoff', 'A controlled transfer of selected information from one tool or person to another.'),
+    ('Impression', 'One recorded time a page or search result was shown to someone.'),
+    ('Index', 'An organized list that lets a search tool find and display matching content.'),
+    ('Local storage', 'Information saved in a browser or on a computer instead of a shared online account.'),
+    ('Manifest', 'A file list with verification details used to identify and check the correct source files.'),
+    ('Mobile viewport', 'The part of a web page visible on a phone screen at one time.'),
+    ('Narration', 'A spoken reading that accompanies an article or video.'),
+    ('Prompt', 'An instruction and context given to an AI tool to help it produce a useful draft or answer.'),
+    ('Pilot test', 'A limited trial used to learn whether a product or process works before wider release.'),
+    ('Publish', 'Make a finished item available to its intended public or customer audience.'),
+    ('Quota', 'A limit on how much of a service can be used in a set time period.'),
+    ('Redirect', 'A rule that sends a visitor from an old or incorrect web address to another page.'),
+    ('Search query', 'The words a person types or speaks into a search service.'),
+    ('Search intent', 'What a person is trying to find or accomplish with a search.'),
+    ('Search engine optimization (SEO)', 'Making site pages clearer and easier for search engines and visitors to find.'),
+    ('Search Console', 'Google’s service for seeing how a site appears and performs in Google Search.'),
+    ('Text-to-speech (TTS)', 'Software that turns written words into spoken audio.'),
+    ('Transcript', 'The written words spoken in an audio recording or video.'),
+    ('Verification', 'A check using evidence to confirm that a result or action is correct.'),
+]
+
 def fetch_rows():
     baseline = json.loads((INDEX/'restaurant-ai-prompts-250.json').read_text(encoding='utf-8'))
     additions = []
-    for first, last in ((251,275),(276,300),(301,325),(326,350)):
+    for first, last in ((251,275),(276,300),(301,325),(326,350),(351,375),(376,400)):
         path = ROOT/f'scripts/ai-prompts-{first}-{last}.json'
         rows = json.loads(path.read_text(encoding='utf-8'))
         assert len(rows) == last-first+1, f'Wrong count in {path}'
@@ -82,7 +116,7 @@ def reader_text(rows, ordered, groups):
         'Restaurant AI Prompts &','Systems Workbook','',
         f'{len(rows)} practical copy-and-paste prompts for restaurant leadership,',
         'service, Work Study Lab, SOP Foundry, Shift Lab, Inventory Center,',
-        'Testing Room, Windows software, governance, and verified improvement.','',
+        'website discovery, Gravity Report media, pilot testing, and verified improvement.','',
         'THE GRAVITY SYSTEM AI COMPANION','',
         'Use AI to organize the work. Keep management judgment, real evidence,',
         'approved procedures, customer privacy and verified results in control.','',
@@ -105,8 +139,11 @@ def reader_text(rows, ordered, groups):
           '5. Protect employee, customer, recipe and credential data.','',
           'VERSION CONTROL','',
           'Prompts 001–250 retain the existing controlled digital text.',
-          'Prompts 251–350 are appended additions based on later Gravity work.',
+          'Prompts 251–400 are appended additions based on later Gravity work.',
           'Earlier editions remain archived, not silently replaced.','']
+    top.extend(['', '='*66, 'PLAIN-LANGUAGE WORD DEFINITIONS', '='*66])
+    for term, definition in GLOSSARY:
+        top.append(f'{term}: {definition}')
     for cat in ordered:
         top.extend(['', '='*66, cat, '='*66])
         for r in groups[cat]:
@@ -166,16 +203,16 @@ def build_docx(rows,ordered,groups,path):
     footer.alignment=WD_ALIGN_PARAGRAPH.CENTER
     footer.add_run('THOMAS BUTLER  ·  RESTAURANT AI WORKBOOK  ·  ')
     set_page_field(footer)
-    doc.core_properties.title='Restaurant AI Prompts & Systems Workbook — 350 Prompts'
+    doc.core_properties.title='Restaurant AI Prompts & Systems Workbook — 400 Prompts'
     doc.core_properties.author='Thomas Butler'
     doc.core_properties.subject='The Gravity Restaurant Leadership System'
     doc.add_paragraph('THE GRAVITY RESTAURANT LEADERSHIP SYSTEM','Subtitle')
     doc.add_heading('Restaurant AI Prompts & Systems Workbook',0)
     h=doc.add_paragraph(f'{len(rows)} practical prompts — complete digital edition')
     h.style='Subtitle'
-    doc.add_paragraph('Restaurant operations · Work Study Lab · SOP control · Staffing · Inventory · Testing & Windows · Owner–GM governance')
+    doc.add_paragraph('Restaurant operations · Gravity system design · Website discovery · Gravity Report media · Pilot testing · Verified improvement')
     doc.add_paragraph('THOMAS BUTLER  |  THOMAS MONROE BOOKS')
-    doc.add_paragraph('November 2026 digital update  •  Prompts 001–250 preserved; 251–350 appended.')
+    doc.add_paragraph('December 2026 digital update  •  Prompts 001–250 preserved; 251–400 appended.')
     doc.add_paragraph('These prompts support professional judgment and working drafts. Managers must verify source records, employee protections, safety standards and operational approval before implementation.')
     doc.add_page_break()
     doc.add_heading('How to use this workbook',level=1)
@@ -189,7 +226,13 @@ def build_docx(rows,ordered,groups,path):
     doc.add_heading('Category guide',level=1)
     for cat in ordered:doc.add_paragraph(f'{cat.title()} — {len(groups[cat])} prompts',style='List Bullet')
     doc.add_heading('Version control',level=1)
-    doc.add_paragraph('The existing 250-prompt digital index is the preserved baseline. One hundred newly developed prompts were added without deleting or renumbering a prior prompt. Older downloadable editions remain archival and are not labeled as the current edition.')
+    doc.add_paragraph('The existing 250-prompt digital index is the preserved baseline. One hundred fifty newly developed prompts were added without deleting or renumbering a prior prompt. Older downloadable editions remain archival and are not labeled as the current edition.')
+    doc.add_heading('Plain-language word definitions',level=1)
+    for term, definition in GLOSSARY:
+        p=doc.add_paragraph()
+        run=p.add_run(term+' — ')
+        run.bold=True
+        p.add_run(definition)
     doc.add_page_break()
     for cat in ordered:
         doc.add_heading(cat.title(),level=1)
@@ -223,7 +266,7 @@ def cover_footer(canvas, doc):
     canvas.line(.70*inch,.62*inch,7.80*inch,.62*inch)
     canvas.setFont('GravitySans',7.5)
     canvas.setFillColor(MUTED)
-    canvas.drawString(.72*inch,.43*inch,'THOMAS MONROE BOOKS  /  THE GRAVITY SYSTEM  /  NOVEMBER 2026')
+    canvas.drawString(.72*inch,.43*inch,'THOMAS MONROE BOOKS  /  THE GRAVITY SYSTEM  /  DECEMBER 2026')
     canvas.drawRightString(7.77*inch,.43*inch,str(doc.page))
     canvas.restoreState()
 
@@ -246,10 +289,10 @@ def build_pdf(rows,ordered,groups,path):
     story.append(Paragraph('THE GRAVITY RESTAURANT LEADERSHIP SYSTEM',subtitle))
     story.append(Paragraph('Restaurant AI Prompts<br/>&amp; Systems Workbook',title))
     story.append(Paragraph(f'{len(rows)} practical copy-and-paste restaurant leadership prompts',cover))
-    story.append(Paragraph('Work Study Lab  ·  SOP Foundry  ·  Shift Lab  ·  Inventory Center<br/>Testing &amp; Windows  ·  Owner–GM governance  ·  Verified improvement',cover))
+    story.append(Paragraph('Gravity system design  ·  Website discovery  ·  Gravity Report media<br/>Pilot testing  ·  Customer-ready workflows  ·  Verified improvement',cover))
     story.append(Spacer(1,.42*inch))
     story.append(Paragraph('THOMAS BUTLER  |  THOMAS MONROE BOOKS',subtitle))
-    story.append(Paragraph('November 2026 digital update · Prompts 001–250 preserved; 251–350 appended.',cover))
+    story.append(Paragraph('December 2026 digital update · Prompts 001–250 preserved; 251–400 appended.',cover))
     story.append(Paragraph('The prompts organize working drafts and questions; they do not replace owner, manager, safety, HR or legal judgment. Review all applicable standards and verify evidence before acting.',body))
     story.append(PageBreak())
     story.append(Paragraph('How to use this workbook',cat))
@@ -264,7 +307,10 @@ def build_pdf(rows,ordered,groups,path):
     for c in ordered:story.append(Paragraph(f'{pdf_markup(c.title())}  ·  {len(groups[c])} prompts',small))
     story.append(Spacer(1,.15*inch))
     story.append(Paragraph('Version control',cat))
-    story.append(Paragraph('The existing controlled 250-prompt index has been kept intact. One hundred new prompts are appended. Older downloadable files remain archived; this PDF and matching Word edition contain the complete current set.',body))
+    story.append(Paragraph('The existing controlled 250-prompt index has been kept intact. One hundred fifty new prompts are appended. Older downloadable files remain archived; this PDF and matching Word edition contain the complete current set.',body))
+    story.append(Paragraph('Plain-language word definitions',cat))
+    for term, definition in GLOSSARY:
+        story.append(Paragraph(f'<b>{escape(term)}</b> — {escape(definition)}',small))
     story.append(PageBreak())
     for category in ordered:
         story.append(Paragraph(pdf_markup(category.title()),cat))
@@ -276,12 +322,12 @@ def build_pdf(rows,ordered,groups,path):
             story.extend([KeepTogether([h,ref]),prompt,manager])
     doc=SimpleDocTemplate(str(path),pagesize=letter,leftMargin=.75*inch,rightMargin=.75*inch,
                           topMargin=.74*inch,bottomMargin=.78*inch,
-                          title='Restaurant AI Prompts & Systems Workbook — 350 Prompts',
+                          title='Restaurant AI Prompts & Systems Workbook — 400 Prompts',
                           author='Thomas Butler',subject='The Gravity Restaurant Leadership System')
     doc.build(story,onFirstPage=cover_footer,onLaterPages=cover_footer)
     pages=PdfReader(str(path))
     text='\n'.join(p.extract_text() or '' for p in pages.pages)
-    for i in (1,200,250,251,275,300,325,350):
+    for i in (1,200,250,251,275,300,325,350,351,375,400):
         assert f'GRV-AI-{i:03d}' in text, f'Prompt {i} missing from PDF'
     assert path.stat().st_size>100000, 'PDF unexpectedly small'
     print('PDF_PAGES='+str(len(pages.pages)))
@@ -289,7 +335,7 @@ def build_pdf(rows,ordered,groups,path):
 def verify_docx(path):
     d=Document(str(path))
     text='\n'.join(p.text for p in d.paragraphs)
-    for i in (1,200,250,251,275,300,325,350):
+    for i in (1,200,250,251,275,300,325,350,351,375,400):
         assert f'GRV-AI-{i:03d}' in text, f'Prompt {i} missing from Word'
     assert len([p for p in d.paragraphs if p.text.startswith('MANAGER CHECK')]) == COUNT
 
@@ -307,8 +353,8 @@ def main():
     build_pdf(rows,ordered,groups,pdf)
     print('AI_WORKBOOK_PROMPTS='+str(len(rows)))
     print('AI_WORKBOOK_CATEGORIES='+str(len(ordered)))
-    print('AI_WORKBOOK_ADDED=100 BASELINE_PRESERVED=250')
-    print('AI_WORKBOOK_EDITION=2026-11-03 VERIFIED_COUNT=350')
+    print('AI_WORKBOOK_ADDED=150 BASELINE_PRESERVED=250')
+    print('AI_WORKBOOK_EDITION=2026-12-03 VERIFIED_COUNT=400')
     print(f'AI_WORKBOOK_DOCX={docx.relative_to(ROOT)} ({docx.stat().st_size} bytes)')
     print(f'AI_WORKBOOK_PDF={pdf.relative_to(ROOT)} ({pdf.stat().st_size} bytes)')
     print(f'AI_WORKBOOK_INDEX={index_path.relative_to(ROOT)}')

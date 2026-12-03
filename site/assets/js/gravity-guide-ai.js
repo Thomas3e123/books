@@ -36,7 +36,7 @@ const direct=[
   [/\b(?:sign[ -]?in|log[ -]?in|login)\b/i,'Find the Correct Sign-in','/help-center'],
   [/sop[ -]?library|volume 1|volume 2|volume 3/i,'Open the Gravity SOP Library','/gravity-sop-library-set'],
   [/handbook[ -]?creator|create.*handbook|build.*handbook/i,'Open Gravity Handbook Creator','/gravity-handbook-creator'],
-  [/ai[ -]?prompts|prompt[ -]?workbook|chatgpt prompts/i,'Search 350 AI Prompts','/restaurant-ai-prompt-search'],
+  [/ai[ -]?prompts|prompt[ -]?workbook|chatgpt prompts/i,'Search 400 AI Prompts','/restaurant-ai-prompt-search'],
   [/employee.*(phone|code|pin|access)|(?:phone|code|pin).*employee/i,'Open Employee Access','/e'],
   [/work[ -]?study|task[ -]?timing|motion[ -]?study|bottleneck|time[ -]?study/i,'Open Gravity Work Study Lab','/gravity-work-study-lab'],
   [/\b(?:create|make|build|draft|write|edit|prepare|generate)\b.{0,50}\b(?:a\s+)?(?:document|policy|letter|memo|notice)\b/i,'Open Gravity Document Studio','/gravity-document-studio'],

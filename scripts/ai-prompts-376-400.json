@@ -1,0 +1,202 @@
+[
+  {
+    "number": 376,
+    "id": "GRV-AI-376",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "ARTICLE-TO-NARRATION SOURCE LOCK",
+    "prompt": "Prepare narration from the approved [Gravity Report article]. Preserve its meaning, examples, claims, and links; do not add facts or change the author’s conclusion. Mark any sentence that will sound awkward aloud and propose a spoken-language edit for approval without replacing the published article text.",
+    "manager_check": "Compare the approved script with the article and resolve every wording change before recording or synthesis."
+  },
+  {
+    "number": 377,
+    "id": "GRV-AI-377",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "NATURAL NARRATION VOICE REVIEW",
+    "prompt": "Evaluate [narration sample] for a clear, natural, professional voice. Check pronunciation of restaurant terms, pacing, emphasis, pauses, warmth, and distracting synthetic artifacts. Identify exact timestamps and replacement wording or voice settings; do not describe a voice as human-recorded unless it is.",
+    "manager_check": "Listen to the complete sample on laptop speakers and headphones before approving the voice."
+  },
+  {
+    "number": 378,
+    "id": "GRV-AI-378",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "NARRATION COMPLETENESS AND SILENCE CHECK",
+    "prompt": "Inspect the full [article narration audio] from beginning to end. Compare it with the approved script, locate missing or repeated passages, unexplained silence, abrupt cuts, volume changes, and incorrect pronunciation. Return a timestamped correction list and confirm whether the file is complete enough to pair with video.",
+    "manager_check": "Check the actual audio playback; a file existing or opening does not prove it contains complete narration."
+  },
+  {
+    "number": 379,
+    "id": "GRV-AI-379",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "ARTICLE VIDEO AUDIO-TRACK VERIFICATION",
+    "prompt": "Check [article video] for an audible, complete soundtrack. Confirm that the narration starts and ends correctly, the level is audible on common devices, and no black or silent segment was exported by mistake. Record file duration, audio presence, and any exact timestamp needing correction.",
+    "manager_check": "Play the exported video itself from start to finish; do not infer audio from the separate source file."
+  },
+  {
+    "number": 380,
+    "id": "GRV-AI-380",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "ARTICLE VIDEO PRODUCTION RECORD",
+    "prompt": "Create a production record for [Gravity Report article] that tracks the approved article, narration script, audio file, video file, thumbnail, captions, reviewer, correction history, YouTube status, and published link. Make it obvious which asset is current and what remains blocked or unverified.",
+    "manager_check": "Assign one owner and verify filenames, versions, and public links before marking the article complete."
+  },
+  {
+    "number": 381,
+    "id": "GRV-AI-381",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "ARTICLE VIDEO BATCH READINESS",
+    "prompt": "Review [batch of article videos] before upload. For each article confirm approved copy, audible narration, correct title and thumbnail, captions or transcript, description, Gravity Report link, and current release status. Separate ready-now videos from items needing repair and state the precise blocker for each.",
+    "manager_check": "Never mark a batch ready based only on filenames or an upload queue; inspect each final video."
+  },
+  {
+    "number": 382,
+    "id": "GRV-AI-382",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "UPLOAD QUOTA AND PUBLISHING PLAN",
+    "prompt": "Plan publishing for [approved videos] when the platform has a daily upload quota. Identify which complete videos can publish now, which need to wait, their planned dates, and who will verify the public result. Do not create duplicate uploads or describe a scheduled video as already published.",
+    "manager_check": "Confirm the live channel status and time zone for every video reported as published or scheduled."
+  },
+  {
+    "number": 383,
+    "id": "GRV-AI-383",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "REPLACEMENT VIDEO VERSION CONTROL",
+    "prompt": "Manage a corrected replacement for [video with an error]. Compare the old and new files, document the defect fixed, verify narration and duration, update the production tracker, and identify whether the old public upload must be removed, unlisted, or retained with a clear reason.",
+    "manager_check": "Open and review the replacement file before changing the public link or removing the earlier version."
+  },
+  {
+    "number": 384,
+    "id": "GRV-AI-384",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "CAPTION AND TRANSCRIPT ACCURACY",
+    "prompt": "Compare [video captions or transcript] with its approved narration. Correct names, restaurant terms, punctuation, speaker timing, and omitted phrases. Mark uncertain words for listening review and make sure a viewer can follow the article without sound.",
+    "manager_check": "Review captions against the final video, not an earlier script or audio version."
+  },
+  {
+    "number": 385,
+    "id": "GRV-AI-385",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "YOUTUBE DESCRIPTION AND SOURCE LINK",
+    "prompt": "Write a YouTube title and description for [published Gravity Report article video]. Use an accurate, useful title; summarize the article without exaggerating; link to the original article and Gravity site; and include only relevant search terms. Keep any disclosure about AI narration accurate and visible.",
+    "manager_check": "Open each link and confirm the article, channel, and narration disclosure match the finished video."
+  },
+  {
+    "number": 386,
+    "id": "GRV-AI-386",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "WALKTHROUGH VIDEO PRODUCT PARITY",
+    "prompt": "Compare [system walkthrough video] with the current tool and manual. List every feature shown, product name, screen, menu path, and promised result. Flag demonstrations that are outdated, incomplete, or suggest a feature that customers cannot use in the released version.",
+    "manager_check": "Replay the walkthrough against the released build and update the video or its warning before customers rely on it."
+  },
+  {
+    "number": 387,
+    "id": "GRV-AI-387",
+    "category": "GRAVITY REPORT AUDIO & VIDEO",
+    "title": "VIDEO DISTRIBUTION STATUS RECONCILIATION",
+    "prompt": "Reconcile [video tracker], [YouTube channel], and [site video library]. For each title record source file, current version, public URL, publication date, and placement on the site. Flag missing, duplicate, unlisted, or inaccessible items without assuming that upload equals publication.",
+    "manager_check": "Verify status using the public channel and site links, not only an internal tracker."
+  },
+  {
+    "number": 388,
+    "id": "GRV-AI-388",
+    "category": "PUBLIC PILOT & RELEASE READINESS",
+    "title": "PILOT ROOM FIRST-VISIT PATH",
+    "prompt": "Walk through [pilot room] as an invited restaurant owner who has not seen Gravity before. Check the access link, opening explanation, what to test first, where to report a problem, and how to leave or return. Identify points that require project knowledge the visitor may not have.",
+    "manager_check": "Test the exact customer-facing link and confirm it explains the pilot before requesting feedback."
+  },
+  {
+    "number": 389,
+    "id": "GRV-AI-389",
+    "category": "PUBLIC PILOT & RELEASE READINESS",
+    "title": "PILOT FEATURE ACCEPTANCE CRITERIA",
+    "prompt": "For [pilot feature], define a short customer test with a starting state, realistic task, expected result, unacceptable failure, and evidence to record. Use the same criteria for every tester so feedback can be compared without asking customers to diagnose the code.",
+    "manager_check": "Have a team member run the test from a clean start and confirm every expected result is observable."
+  },
+  {
+    "number": 390,
+    "id": "GRV-AI-390",
+    "category": "PUBLIC PILOT & RELEASE READINESS",
+    "title": "PILOT BLOCKER TRIAGE AND CLOSURE",
+    "prompt": "Review [pilot issue list]. Classify each issue as access blocker, data-loss risk, incorrect result, usability problem, unclear instruction, or enhancement. Give each one evidence, owner, next action, retest steps, and current status. Keep unresolved blockers visible until a retest proves closure.",
+    "manager_check": "Do not downgrade a blocker because of a deadline; record the verified retest result."
+  },
+  {
+    "number": 391,
+    "id": "GRV-AI-391",
+    "category": "PUBLIC PILOT & RELEASE READINESS",
+    "title": "TEST VIDEO PURPOSE AND EXPECTATION REVIEW",
+    "prompt": "Review [pilot walkthrough] as a guide to the feature under test. Check that it explains what the feature should do, what the tester should try, what result to expect, and where limitations remain. Separate confirmed behavior from planned or unfinished work.",
+    "manager_check": "Use the released test build to validate every instruction and label uncertain behavior plainly."
+  },
+  {
+    "number": 392,
+    "id": "GRV-AI-392",
+    "category": "PUBLIC PILOT & RELEASE READINESS",
+    "title": "CUSTOMER FEEDBACK TO VERIFIED FIX",
+    "prompt": "Turn [pilot tester feedback] into a reproducible issue. Preserve the tester's words, record device and steps when available, distinguish expected behavior from actual behavior, and propose a retest that the tester or manager can complete. Link any accepted fix to its verification evidence.",
+    "manager_check": "Do not claim the customer problem is fixed until the same steps pass after the change."
+  },
+  {
+    "number": 393,
+    "id": "GRV-AI-393",
+    "category": "PUBLIC PILOT & RELEASE READINESS",
+    "title": "PILOT ACCESS AND PRIVATE-MATERIAL BOUNDARY",
+    "prompt": "Review [pilot room] for the boundary between public test instructions, customer-visible assets, and private working materials. Identify anything that exposes credentials, internal notes, employee records, unreleased promises, or another customer's data and recommend a safe access or removal change.",
+    "manager_check": "Test permissions as a customer account and remove private information before expanding access."
+  },
+  {
+    "number": 394,
+    "id": "GRV-AI-394",
+    "category": "PUBLIC PILOT & RELEASE READINESS",
+    "title": "RELEASE READINESS EVIDENCE BOARD",
+    "prompt": "Build an evidence board for [release]. Track each user-visible feature through source changed, content reviewed, tests passed, package built, links checked, release approved, and live behavior verified. Attach the proof for each status and label any stage that has not yet occurred.",
+    "manager_check": "Keep planned, built, uploaded, published, and live-verified as separate statuses."
+  },
+  {
+    "number": 395,
+    "id": "GRV-AI-395",
+    "category": "PUBLIC PILOT & RELEASE READINESS",
+    "title": "RELEASE CLAIMS ACROSS SITE AND MEDIA",
+    "prompt": "Compare feature claims on [site page], [manual], [walkthrough], and [announcement]. Mark each claim as available, in testing, planned, or retired, and correct inconsistent wording. Keep release dates, access conditions, and known limits aligned across every channel.",
+    "manager_check": "Verify every availability claim against the live product before publishing a customer-facing update."
+  },
+  {
+    "number": 396,
+    "id": "GRV-AI-396",
+    "category": "CONTENT VERSIONING & PROMPT MAINTENANCE",
+    "title": "PROMPT HARVEST FROM COMPLETED WORK",
+    "prompt": "Review [completed Gravity project or release] and identify genuinely reusable restaurant-management prompts. Capture the problem, useful input, workflow, manager decision, verification evidence, and safety boundary. Exclude one-off code instructions unless they teach a repeatable release or quality-control practice.",
+    "manager_check": "Require a real completed source and reject prompts that merely repeat an existing prompt with new wording."
+  },
+  {
+    "number": 397,
+    "id": "GRV-AI-397",
+    "category": "CONTENT VERSIONING & PROMPT MAINTENANCE",
+    "title": "PROMPT DUPLICATE AND COVERAGE AUDIT",
+    "prompt": "Compare [new prompt candidates] with the current workbook by problem, inputs, decision logic, and manager check. Identify true duplicates, useful extensions, and uncovered work. Recommend only additions that teach a distinct reusable action, and preserve source links and existing prompt numbers.",
+    "manager_check": "Search the complete current index and verify numbering before accepting any new prompt."
+  },
+  {
+    "number": 398,
+    "id": "GRV-AI-398",
+    "category": "CONTENT VERSIONING & PROMPT MAINTENANCE",
+    "title": "PLAIN-LANGUAGE GLOSSARY BUILDER",
+    "prompt": "Review [new workbook material] for technical or project-specific words a restaurant manager may not know. Build a glossary with short, plain-language definitions, one example where useful, and no circular explanations. Include only terms needed to understand the material; keep the glossary consistent across Word, PDF, and searchable text.",
+    "manager_check": "Ask a nontechnical restaurant manager to review unfamiliar terms and confirm the glossary appears in every edition."
+  },
+  {
+    "number": 399,
+    "id": "GRV-AI-399",
+    "category": "CONTENT VERSIONING & PROMPT MAINTENANCE",
+    "title": "WORKBOOK RELEASE REFERENCE UPDATE",
+    "prompt": "Prepare a new edition of [prompt workbook] from its controlled source files. Preserve prior prompt text and IDs, add only approved numbered prompts, update current counts and download references, regenerate the searchable reader, and list every site page or manifest that needs the new filename.",
+    "manager_check": "Compare source rows with the generated Word, PDF, JSON index, and reader text before release."
+  },
+  {
+    "number": 400,
+    "id": "GRV-AI-400",
+    "category": "CONTENT VERSIONING & PROMPT MAINTENANCE",
+    "title": "GLOSSARY AND PROMPT CROSS-CHECK",
+    "prompt": "Check [workbook edition] for new terms used in prompt titles, instructions, and manager checks. Confirm each necessary unfamiliar term has one consistent definition, prompt references remain accurate, and the glossary does not define ordinary words or repeat the same explanation in several sections.",
+    "manager_check": "Check the generated PDF, Word file, and search text because a glossary included in only one format is incomplete."
+  }
+]

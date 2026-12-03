@@ -4,9 +4,9 @@ THE RESTAURANT LEADERSHIP SYSTEM
 Restaurant AI Prompts &
 Systems Workbook
 
-350 practical copy-and-paste prompts for restaurant leadership,
+400 practical copy-and-paste prompts for restaurant leadership,
 service, Work Study Lab, SOP Foundry, Shift Lab, Inventory Center,
-Testing Room, Windows software, governance, and verified improvement.
+website discovery, Gravity Report media, pilot testing, and verified improvement.
 
 THE GRAVITY SYSTEM AI COMPANION
 
@@ -66,6 +66,11 @@ EVIDENCE & IMPROVEMENT — 7 prompts (#326–#332)
 GRAVITY REPORT & FIELD SHEETS — 7 prompts (#333–#339)
 GRAVITY ASSIST & RELEASE SAFETY — 7 prompts (#340–#346)
 HANDBOOK & APP QUALITY — 4 prompts (#347–#350)
+WEBSITE DISCOVERY & CONVERSION — 15 prompts (#351–#365)
+GRAVITY SYSTEM INSTALLATION — 10 prompts (#366–#375)
+GRAVITY REPORT AUDIO & VIDEO — 12 prompts (#376–#387)
+PUBLIC PILOT & RELEASE READINESS — 8 prompts (#388–#395)
+CONTENT VERSIONING & PROMPT MAINTENANCE — 5 prompts (#396–#400)
 
 HOW TO USE THE WORKBOOK
 
@@ -78,9 +83,44 @@ HOW TO USE THE WORKBOOK
 VERSION CONTROL
 
 Prompts 001–250 retain the existing controlled digital text.
-Prompts 251–350 are appended additions based on later Gravity work.
+Prompts 251–400 are appended additions based on later Gravity work.
 Earlier editions remain archived, not silently replaced.
 
+
+==================================================================
+PLAIN-LANGUAGE WORD DEFINITIONS
+==================================================================
+Acceptance criteria: Observable conditions that must be met before a test or release passes.
+Accessibility: How well people with different abilities can use a page, document, or tool.
+AI narration: A spoken recording created with artificial intelligence instead of a human voice recording.
+Analytics session: A measured visit to a site; one person may create more than one session.
+Caption: Text shown with a video, timed to the spoken words.
+Canonical URL: The preferred web address search engines should treat as the main copy of a page.
+Call to action (CTA): A button or link that tells the visitor what to do next.
+Conversion: A visitor completing the useful action a page is meant to support, such as signing up or downloading.
+Click-through rate: The share of times a search result or link was shown that led to a click.
+Domain migration: Moving a website from one web address or domain to another.
+Edge request: A request handled by a website delivery service; it is not automatically a person or a visit.
+Glossary: A list of important words with short definitions.
+Handoff: A controlled transfer of selected information from one tool or person to another.
+Impression: One recorded time a page or search result was shown to someone.
+Index: An organized list that lets a search tool find and display matching content.
+Local storage: Information saved in a browser or on a computer instead of a shared online account.
+Manifest: A file list with verification details used to identify and check the correct source files.
+Mobile viewport: The part of a web page visible on a phone screen at one time.
+Narration: A spoken reading that accompanies an article or video.
+Prompt: An instruction and context given to an AI tool to help it produce a useful draft or answer.
+Pilot test: A limited trial used to learn whether a product or process works before wider release.
+Publish: Make a finished item available to its intended public or customer audience.
+Quota: A limit on how much of a service can be used in a set time period.
+Redirect: A rule that sends a visitor from an old or incorrect web address to another page.
+Search query: The words a person types or speaks into a search service.
+Search intent: What a person is trying to find or accomplish with a search.
+Search engine optimization (SEO): Making site pages clearer and easier for search engines and visitors to find.
+Search Console: Google’s service for seeing how a site appears and performs in Google Search.
+Text-to-speech (TTS): Software that turns written words into spoken audio.
+Transcript: The written words spoken in an audio recording or video.
+Verification: A check using evidence to confirm that a result or action is correct.
 
 ==================================================================
 SHIFT LEADERSHIP
@@ -3824,3 +3864,373 @@ ID: GRV-AI-350
 For [station], turn repeated SOP views, quiz errors, search gaps, cross-station interest, and recipe spikes into cautious training signals. Restrict manager visibility, avoid employee surveillance conclusions, and recommend confirmation before action.
 
 Manager check: Confirm the inputs are accurate and appropriately authorized. Record the responsible manager, required evidence, review date, and measurable proof before approving or publishing any result.
+
+==================================================================
+WEBSITE DISCOVERY & CONVERSION
+==================================================================
+
+PROMPT 351 • PROBLEM-LED HOMEPAGE ROUTE
+ID: GRV-AI-351
+
+Review [homepage] for a restaurant owner who needs help now. Build one default route that starts with the visitor's urgent problem, gives one clear next action, and explains how the related operating system, standards, SOPs, and tools support the work. Keep the book and resource catalog available for browsing without making it compete with the problem route.
+
+Manager check: Confirm every problem choice leads to a working, relevant next step and does not promise an outcome the system cannot prove.
+
+PROMPT 352 • NAVIGATION CHOICE-LOAD REVIEW
+ID: GRV-AI-352
+
+Audit [site navigation] for competing starting points. Group pages by the visitor's task, identify labels that make visitors compare similar destinations, and recommend a shorter primary menu with a clear problem route and a secondary catalog. Preserve necessary customer, help, and policy routes.
+
+Manager check: Test the revised labels and destinations on desktop and mobile; keep access to important help and policy pages.
+
+PROMPT 353 • MOBILE MENU CONSISTENCY SWEEP
+ID: GRV-AI-353
+
+Compare the mobile menu on [list of important pages]. Record missing, duplicate, reordered, or incorrectly styled links, including menu button behavior and keyboard or screen-reader labels. Recommend the smallest shared fix and list the pages and screen widths that must be checked afterward.
+
+Manager check: Verify the menu opens, closes, and reaches the same approved destinations on each page checked.
+
+PROMPT 354 • ALTERNATIVES PAGE EVIDENCE REVIEW
+ID: GRV-AI-354
+
+Draft a fair comparison of [system] with [named alternatives] for independent restaurant owners. Compare only verifiable categories such as audience, implementation approach, included materials, ongoing work, access, and pricing. Separate documented facts from interpretation, link to primary sources, and explain who may prefer each option.
+
+Manager check: Verify every competitor claim from a current primary source and remove unsupported superiority or savings claims.
+
+PROMPT 355 • FIRST-VISIT INTERRUPTION TEST
+ID: GRV-AI-355
+
+Evaluate [first-visit popup or welcome dialog] against the visitor's ability to read the page, use mobile navigation, reach the main action, and return later. Identify when it appears, whether it blocks content, how it closes, and what analytics prove it helps. Recommend keeping, delaying, or removing it based on measured user behavior.
+
+Manager check: Do not retain an interruption merely because it is available; compare completion and abandonment evidence.
+
+PROMPT 356 • SEARCH-LANGUAGE CONTENT MAP
+ID: GRV-AI-356
+
+Group [Search Console queries or verified customer search phrases] by the underlying restaurant problem and likely intent. Map each group to an existing useful page, flag groups with no accurate destination, and propose a small number of pages only where the visitor needs a distinct answer. Do not create thin pages just to repeat keywords.
+
+Manager check: Use real query evidence and ensure each proposed page provides a complete, distinct answer.
+
+PROMPT 357 • SEARCH CONSOLE PERFORMANCE DIAGNOSIS
+ID: GRV-AI-357
+
+Analyze [Search Console export] by date, query, page, impressions, clicks, click-through rate, and average position. Compare matched time periods and separate branded from non-branded demand. Identify pages gaining or losing search visibility, plausible causes to investigate, and next actions. Do not treat impressions, visits, and conversions as interchangeable.
+
+Manager check: Verify date ranges, filters, and property scope before drawing conclusions; label correlation as an inference.
+
+PROMPT 358 • SITE TRAFFIC SOURCE RECONCILIATION
+ID: GRV-AI-358
+
+Compare [Netlify edge requests], [analytics sessions], and [Search Console clicks] for the same date range. Explain what each source counts, check bots and static assets, identify sampling or tracking gaps, and report which conclusions each dataset supports. Do not describe raw edge requests as people or customer conversions.
+
+Manager check: Use aligned time zones and date ranges, and state clearly when no conversion measurement is configured.
+
+PROMPT 359 • DOMAIN-MIGRATION REDIRECT AUDIT
+ID: GRV-AI-359
+
+Audit [old domain, new domain, and redirect rules] for direct one-to-one mappings, redirect chains, loops, missing destinations, canonical tags, sitemap hostnames, and indexed duplicate pages. Prioritize pages with existing search traffic or backlinks and produce a test list with the expected final URL and status.
+
+Manager check: Test live responses and Search Console indexing evidence before calling a redirect or migration issue fixed.
+
+PROMPT 360 • SEARCH SNIPPET AND PAGE INTENT ALIGNMENT
+ID: GRV-AI-360
+
+Review the title, description, heading, and first screen of [page] against its intended search query and visitor task. Rewrite them to describe the real page, use plain language, set an accurate expectation, and offer one relevant next action. Flag duplicate snippets and page copy that does not fulfill its search promise.
+
+Manager check: Confirm the page actually answers the query before changing search-facing wording.
+
+PROMPT 361 • ACCESSIBLE MOBILE TASK REVIEW
+ID: GRV-AI-361
+
+Walk through [visitor task] on a small phone screen using the supplied page list. Check readable text, tap targets, contrast, focus visibility, sticky headers, forms, errors, search, and whether the main action stays clear. Return observed issues with page, step, evidence, severity, and a concrete correction.
+
+Manager check: Record actual device or viewport and recheck the task after each relevant change.
+
+PROMPT 362 • VISITOR ROUTE TASK COMPLETION TEST
+ID: GRV-AI-362
+
+Pretend you are a restaurant owner trying to solve [problem]. Starting from [entry page], follow every link and form needed to reach a useful result. At each step record what you expect, what the page offers, any terminology you may not know, and where you would stop or hesitate. Recommend only changes supported by the observed route.
+
+Manager check: Use a real visitor goal and confirm every destination and action works before release.
+
+PROMPT 363 • 404 RECOVERY AND SEARCH PATH
+ID: GRV-AI-363
+
+Review [not-found page] for a visitor who entered a broken or outdated link. Provide a clear explanation, a working home link, useful search or topic routes, and a way to report the broken link. Check that it preserves the site's navigation and does not expose server or file-system details.
+
+Manager check: Test an actual missing URL and verify the response is a real 404 with usable recovery links.
+
+PROMPT 364 • CTA VALUE AND DESTINATION MATCH
+ID: GRV-AI-364
+
+Review the primary button on [page]. State what a visitor believes will happen, inspect the destination and access requirements, and compare that with the button label and surrounding copy. Recommend a plain-language label that accurately describes one next action; flag any mismatch between promised and delivered value.
+
+Manager check: Open the destination as a first-time visitor and verify its access, price, and next step.
+
+PROMPT 365 • LONG-PAGE SCANNABILITY PLAN
+ID: GRV-AI-365
+
+Review [long page] for a busy restaurant owner on a phone. Identify repeated points, dense paragraphs, missing headings, and decisions buried deep in the page. Propose a shorter outline with descriptive headings, useful lists or tables, and clear summary actions while preserving necessary facts and links.
+
+Manager check: Do not remove safety, pricing, access, or policy details merely to shorten the page.
+
+==================================================================
+GRAVITY SYSTEM INSTALLATION
+==================================================================
+
+PROMPT 366 • ONE-SYSTEM GUIDED WORKFLOW DESIGN
+ID: GRV-AI-366
+
+Design [Gravity operating system] as a guided workspace for one real restaurant problem. Define the starting question, minimum verified inputs, step sequence, checks, decisions the manager must make, output, handoffs, and follow-up. Keep the user inside one clear workflow and avoid requiring separate spreadsheets, calculators, or documents when the workspace can handle them.
+
+Manager check: Validate that every output follows from visible inputs and remains subject to manager approval.
+
+PROMPT 367 • MANAGER INPUT-BURDEN REDUCTION
+ID: GRV-AI-367
+
+Inspect [manager workflow] and list every field, document, calculation, repeat entry, and outside task the manager must complete. Separate essential evidence from convenience fields. Redesign the sequence so managers enter only information needed for the decision, confirm required work, and receive an organized result with missing items visible.
+
+Manager check: Do not hide or infer a required fact; show what is missing and why it matters.
+
+PROMPT 368 • CONNECTED WORKSPACE HANDOFF CONTRACT
+ID: GRV-AI-368
+
+Map the handoff from [source Gravity workspace] to [receiving workspace]. Specify which verified fields travel, which stay behind, what the receiving tool displays for confirmation, how conflicting values are handled, and how the user returns to the source. Prevent silent replacement of work already in progress.
+
+Manager check: Test with an existing destination record and confirm the user sees and approves transferred data before use.
+
+PROMPT 369 • SYSTEM OUTPUT TRACEABILITY
+ID: GRV-AI-369
+
+For [system result], trace each recommendation or total back to the user-provided input, approved standard, formula, or stated assumption. Identify unsupported output, hidden defaults, rounding, and missing data. Propose an explanation beside the result so a manager can understand and verify how it was produced.
+
+Manager check: Recalculate important figures independently and do not approve an output with an unexplained source.
+
+PROMPT 370 • SYSTEM HOUSE SCOPE AND BOUNDARIES
+ID: GRV-AI-370
+
+Define the user-facing boundary for [Gravity system house]: the problem it handles, tasks it includes, information it needs, its output, and situations that must go to a manager or another system. List what the system does not decide. Use language that helps a restaurant manager choose the right starting point without learning software terminology.
+
+Manager check: Confirm the stated capabilities exist in the delivered system and identify human approval points.
+
+PROMPT 371 • CUSTOMER KIT COMPLETENESS CHECK
+ID: GRV-AI-371
+
+Inspect [downloadable Gravity system ZIP] as a first-time customer. Verify the main program, current user manual, quick start, supporting templates, version information, and example files are present, correctly named, and usable. List anything that would force a manager to search elsewhere or install unrelated tools to finish the stated task.
+
+Manager check: Open the archive and each included file; verify the manual matches the exact program version.
+
+PROMPT 372 • SYSTEM START-TO-FINISH ACCEPTANCE RUN
+ID: GRV-AI-372
+
+Create a realistic acceptance run for [Gravity system] from a blank customer account or workspace to a completed result. Include only necessary sample data, expected screen changes, calculation or document checks, save and reopen steps, and a final verification. Mark outcomes that require a manager instead of assuming success.
+
+Manager check: Use a clean test profile and compare the final result with independently known expected values.
+
+PROMPT 373 • EVIDENCE-TO-ACTION CLOSEOUT
+ID: GRV-AI-373
+
+Turn [identified restaurant problem] into a controlled closeout record. Link the verified starting evidence, approved action, accountable owner, due date, follow-up observation, and result. If the original problem continues, preserve that finding and define the next correction instead of marking the issue closed prematurely.
+
+Manager check: Close the issue only when the agreed measure demonstrates the result held under normal operation.
+
+PROMPT 374 • MANUAL AND WORKSPACE FEATURE PARITY
+ID: GRV-AI-374
+
+Compare the current [system manual] with the delivered [web or desktop workspace]. Check names, screens, field order, save behavior, file paths, supported formats, and known limits. Produce a list of instructions that are stale, missing, or impossible to follow and identify the manual edition each correction belongs in.
+
+Manager check: Verify instructions against the released product build rather than relying on an older draft.
+
+PROMPT 375 • LOCAL DATA SAVE AND RECOVERY TEST
+ID: GRV-AI-375
+
+Test how [desktop or browser workspace] saves, exports, backs up, and restores customer work. Use non-sensitive sample records and check a normal close, unexpected restart, update, second device, and recovery. State clearly what is stored locally, what is not synchronized, and which recovery steps require the user.
+
+Manager check: Do not promise recovery or synchronization until each path has been reproduced and documented.
+
+==================================================================
+GRAVITY REPORT AUDIO & VIDEO
+==================================================================
+
+PROMPT 376 • ARTICLE-TO-NARRATION SOURCE LOCK
+ID: GRV-AI-376
+
+Prepare narration from the approved [Gravity Report article]. Preserve its meaning, examples, claims, and links; do not add facts or change the author’s conclusion. Mark any sentence that will sound awkward aloud and propose a spoken-language edit for approval without replacing the published article text.
+
+Manager check: Compare the approved script with the article and resolve every wording change before recording or synthesis.
+
+PROMPT 377 • NATURAL NARRATION VOICE REVIEW
+ID: GRV-AI-377
+
+Evaluate [narration sample] for a clear, natural, professional voice. Check pronunciation of restaurant terms, pacing, emphasis, pauses, warmth, and distracting synthetic artifacts. Identify exact timestamps and replacement wording or voice settings; do not describe a voice as human-recorded unless it is.
+
+Manager check: Listen to the complete sample on laptop speakers and headphones before approving the voice.
+
+PROMPT 378 • NARRATION COMPLETENESS AND SILENCE CHECK
+ID: GRV-AI-378
+
+Inspect the full [article narration audio] from beginning to end. Compare it with the approved script, locate missing or repeated passages, unexplained silence, abrupt cuts, volume changes, and incorrect pronunciation. Return a timestamped correction list and confirm whether the file is complete enough to pair with video.
+
+Manager check: Check the actual audio playback; a file existing or opening does not prove it contains complete narration.
+
+PROMPT 379 • ARTICLE VIDEO AUDIO-TRACK VERIFICATION
+ID: GRV-AI-379
+
+Check [article video] for an audible, complete soundtrack. Confirm that the narration starts and ends correctly, the level is audible on common devices, and no black or silent segment was exported by mistake. Record file duration, audio presence, and any exact timestamp needing correction.
+
+Manager check: Play the exported video itself from start to finish; do not infer audio from the separate source file.
+
+PROMPT 380 • ARTICLE VIDEO PRODUCTION RECORD
+ID: GRV-AI-380
+
+Create a production record for [Gravity Report article] that tracks the approved article, narration script, audio file, video file, thumbnail, captions, reviewer, correction history, YouTube status, and published link. Make it obvious which asset is current and what remains blocked or unverified.
+
+Manager check: Assign one owner and verify filenames, versions, and public links before marking the article complete.
+
+PROMPT 381 • ARTICLE VIDEO BATCH READINESS
+ID: GRV-AI-381
+
+Review [batch of article videos] before upload. For each article confirm approved copy, audible narration, correct title and thumbnail, captions or transcript, description, Gravity Report link, and current release status. Separate ready-now videos from items needing repair and state the precise blocker for each.
+
+Manager check: Never mark a batch ready based only on filenames or an upload queue; inspect each final video.
+
+PROMPT 382 • UPLOAD QUOTA AND PUBLISHING PLAN
+ID: GRV-AI-382
+
+Plan publishing for [approved videos] when the platform has a daily upload quota. Identify which complete videos can publish now, which need to wait, their planned dates, and who will verify the public result. Do not create duplicate uploads or describe a scheduled video as already published.
+
+Manager check: Confirm the live channel status and time zone for every video reported as published or scheduled.
+
+PROMPT 383 • REPLACEMENT VIDEO VERSION CONTROL
+ID: GRV-AI-383
+
+Manage a corrected replacement for [video with an error]. Compare the old and new files, document the defect fixed, verify narration and duration, update the production tracker, and identify whether the old public upload must be removed, unlisted, or retained with a clear reason.
+
+Manager check: Open and review the replacement file before changing the public link or removing the earlier version.
+
+PROMPT 384 • CAPTION AND TRANSCRIPT ACCURACY
+ID: GRV-AI-384
+
+Compare [video captions or transcript] with its approved narration. Correct names, restaurant terms, punctuation, speaker timing, and omitted phrases. Mark uncertain words for listening review and make sure a viewer can follow the article without sound.
+
+Manager check: Review captions against the final video, not an earlier script or audio version.
+
+PROMPT 385 • YOUTUBE DESCRIPTION AND SOURCE LINK
+ID: GRV-AI-385
+
+Write a YouTube title and description for [published Gravity Report article video]. Use an accurate, useful title; summarize the article without exaggerating; link to the original article and Gravity site; and include only relevant search terms. Keep any disclosure about AI narration accurate and visible.
+
+Manager check: Open each link and confirm the article, channel, and narration disclosure match the finished video.
+
+PROMPT 386 • WALKTHROUGH VIDEO PRODUCT PARITY
+ID: GRV-AI-386
+
+Compare [system walkthrough video] with the current tool and manual. List every feature shown, product name, screen, menu path, and promised result. Flag demonstrations that are outdated, incomplete, or suggest a feature that customers cannot use in the released version.
+
+Manager check: Replay the walkthrough against the released build and update the video or its warning before customers rely on it.
+
+PROMPT 387 • VIDEO DISTRIBUTION STATUS RECONCILIATION
+ID: GRV-AI-387
+
+Reconcile [video tracker], [YouTube channel], and [site video library]. For each title record source file, current version, public URL, publication date, and placement on the site. Flag missing, duplicate, unlisted, or inaccessible items without assuming that upload equals publication.
+
+Manager check: Verify status using the public channel and site links, not only an internal tracker.
+
+==================================================================
+PUBLIC PILOT & RELEASE READINESS
+==================================================================
+
+PROMPT 388 • PILOT ROOM FIRST-VISIT PATH
+ID: GRV-AI-388
+
+Walk through [pilot room] as an invited restaurant owner who has not seen Gravity before. Check the access link, opening explanation, what to test first, where to report a problem, and how to leave or return. Identify points that require project knowledge the visitor may not have.
+
+Manager check: Test the exact customer-facing link and confirm it explains the pilot before requesting feedback.
+
+PROMPT 389 • PILOT FEATURE ACCEPTANCE CRITERIA
+ID: GRV-AI-389
+
+For [pilot feature], define a short customer test with a starting state, realistic task, expected result, unacceptable failure, and evidence to record. Use the same criteria for every tester so feedback can be compared without asking customers to diagnose the code.
+
+Manager check: Have a team member run the test from a clean start and confirm every expected result is observable.
+
+PROMPT 390 • PILOT BLOCKER TRIAGE AND CLOSURE
+ID: GRV-AI-390
+
+Review [pilot issue list]. Classify each issue as access blocker, data-loss risk, incorrect result, usability problem, unclear instruction, or enhancement. Give each one evidence, owner, next action, retest steps, and current status. Keep unresolved blockers visible until a retest proves closure.
+
+Manager check: Do not downgrade a blocker because of a deadline; record the verified retest result.
+
+PROMPT 391 • TEST VIDEO PURPOSE AND EXPECTATION REVIEW
+ID: GRV-AI-391
+
+Review [pilot walkthrough] as a guide to the feature under test. Check that it explains what the feature should do, what the tester should try, what result to expect, and where limitations remain. Separate confirmed behavior from planned or unfinished work.
+
+Manager check: Use the released test build to validate every instruction and label uncertain behavior plainly.
+
+PROMPT 392 • CUSTOMER FEEDBACK TO VERIFIED FIX
+ID: GRV-AI-392
+
+Turn [pilot tester feedback] into a reproducible issue. Preserve the tester's words, record device and steps when available, distinguish expected behavior from actual behavior, and propose a retest that the tester or manager can complete. Link any accepted fix to its verification evidence.
+
+Manager check: Do not claim the customer problem is fixed until the same steps pass after the change.
+
+PROMPT 393 • PILOT ACCESS AND PRIVATE-MATERIAL BOUNDARY
+ID: GRV-AI-393
+
+Review [pilot room] for the boundary between public test instructions, customer-visible assets, and private working materials. Identify anything that exposes credentials, internal notes, employee records, unreleased promises, or another customer's data and recommend a safe access or removal change.
+
+Manager check: Test permissions as a customer account and remove private information before expanding access.
+
+PROMPT 394 • RELEASE READINESS EVIDENCE BOARD
+ID: GRV-AI-394
+
+Build an evidence board for [release]. Track each user-visible feature through source changed, content reviewed, tests passed, package built, links checked, release approved, and live behavior verified. Attach the proof for each status and label any stage that has not yet occurred.
+
+Manager check: Keep planned, built, uploaded, published, and live-verified as separate statuses.
+
+PROMPT 395 • RELEASE CLAIMS ACROSS SITE AND MEDIA
+ID: GRV-AI-395
+
+Compare feature claims on [site page], [manual], [walkthrough], and [announcement]. Mark each claim as available, in testing, planned, or retired, and correct inconsistent wording. Keep release dates, access conditions, and known limits aligned across every channel.
+
+Manager check: Verify every availability claim against the live product before publishing a customer-facing update.
+
+==================================================================
+CONTENT VERSIONING & PROMPT MAINTENANCE
+==================================================================
+
+PROMPT 396 • PROMPT HARVEST FROM COMPLETED WORK
+ID: GRV-AI-396
+
+Review [completed Gravity project or release] and identify genuinely reusable restaurant-management prompts. Capture the problem, useful input, workflow, manager decision, verification evidence, and safety boundary. Exclude one-off code instructions unless they teach a repeatable release or quality-control practice.
+
+Manager check: Require a real completed source and reject prompts that merely repeat an existing prompt with new wording.
+
+PROMPT 397 • PROMPT DUPLICATE AND COVERAGE AUDIT
+ID: GRV-AI-397
+
+Compare [new prompt candidates] with the current workbook by problem, inputs, decision logic, and manager check. Identify true duplicates, useful extensions, and uncovered work. Recommend only additions that teach a distinct reusable action, and preserve source links and existing prompt numbers.
+
+Manager check: Search the complete current index and verify numbering before accepting any new prompt.
+
+PROMPT 398 • PLAIN-LANGUAGE GLOSSARY BUILDER
+ID: GRV-AI-398
+
+Review [new workbook material] for technical or project-specific words a restaurant manager may not know. Build a glossary with short, plain-language definitions, one example where useful, and no circular explanations. Include only terms needed to understand the material; keep the glossary consistent across Word, PDF, and searchable text.
+
+Manager check: Ask a nontechnical restaurant manager to review unfamiliar terms and confirm the glossary appears in every edition.
+
+PROMPT 399 • WORKBOOK RELEASE REFERENCE UPDATE
+ID: GRV-AI-399
+
+Prepare a new edition of [prompt workbook] from its controlled source files. Preserve prior prompt text and IDs, add only approved numbered prompts, update current counts and download references, regenerate the searchable reader, and list every site page or manifest that needs the new filename.
+
+Manager check: Compare source rows with the generated Word, PDF, JSON index, and reader text before release.
+
+PROMPT 400 • GLOSSARY AND PROMPT CROSS-CHECK
+ID: GRV-AI-400
+
+Check [workbook edition] for new terms used in prompt titles, instructions, and manager checks. Confirm each necessary unfamiliar term has one consistent definition, prompt references remain accurate, and the glossary does not define ordinary words or repeat the same explanation in several sections.
+
+Manager check: Check the generated PDF, Word file, and search text because a glossary included in only one format is incomplete.

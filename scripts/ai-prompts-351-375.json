@@ -1,0 +1,202 @@
+[
+  {
+    "number": 351,
+    "id": "GRV-AI-351",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "PROBLEM-LED HOMEPAGE ROUTE",
+    "prompt": "Review [homepage] for a restaurant owner who needs help now. Build one default route that starts with the visitor's urgent problem, gives one clear next action, and explains how the related operating system, standards, SOPs, and tools support the work. Keep the book and resource catalog available for browsing without making it compete with the problem route.",
+    "manager_check": "Confirm every problem choice leads to a working, relevant next step and does not promise an outcome the system cannot prove."
+  },
+  {
+    "number": 352,
+    "id": "GRV-AI-352",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "NAVIGATION CHOICE-LOAD REVIEW",
+    "prompt": "Audit [site navigation] for competing starting points. Group pages by the visitor's task, identify labels that make visitors compare similar destinations, and recommend a shorter primary menu with a clear problem route and a secondary catalog. Preserve necessary customer, help, and policy routes.",
+    "manager_check": "Test the revised labels and destinations on desktop and mobile; keep access to important help and policy pages."
+  },
+  {
+    "number": 353,
+    "id": "GRV-AI-353",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "MOBILE MENU CONSISTENCY SWEEP",
+    "prompt": "Compare the mobile menu on [list of important pages]. Record missing, duplicate, reordered, or incorrectly styled links, including menu button behavior and keyboard or screen-reader labels. Recommend the smallest shared fix and list the pages and screen widths that must be checked afterward.",
+    "manager_check": "Verify the menu opens, closes, and reaches the same approved destinations on each page checked."
+  },
+  {
+    "number": 354,
+    "id": "GRV-AI-354",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "ALTERNATIVES PAGE EVIDENCE REVIEW",
+    "prompt": "Draft a fair comparison of [system] with [named alternatives] for independent restaurant owners. Compare only verifiable categories such as audience, implementation approach, included materials, ongoing work, access, and pricing. Separate documented facts from interpretation, link to primary sources, and explain who may prefer each option.",
+    "manager_check": "Verify every competitor claim from a current primary source and remove unsupported superiority or savings claims."
+  },
+  {
+    "number": 355,
+    "id": "GRV-AI-355",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "FIRST-VISIT INTERRUPTION TEST",
+    "prompt": "Evaluate [first-visit popup or welcome dialog] against the visitor's ability to read the page, use mobile navigation, reach the main action, and return later. Identify when it appears, whether it blocks content, how it closes, and what analytics prove it helps. Recommend keeping, delaying, or removing it based on measured user behavior.",
+    "manager_check": "Do not retain an interruption merely because it is available; compare completion and abandonment evidence."
+  },
+  {
+    "number": 356,
+    "id": "GRV-AI-356",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "SEARCH-LANGUAGE CONTENT MAP",
+    "prompt": "Group [Search Console queries or verified customer search phrases] by the underlying restaurant problem and likely intent. Map each group to an existing useful page, flag groups with no accurate destination, and propose a small number of pages only where the visitor needs a distinct answer. Do not create thin pages just to repeat keywords.",
+    "manager_check": "Use real query evidence and ensure each proposed page provides a complete, distinct answer."
+  },
+  {
+    "number": 357,
+    "id": "GRV-AI-357",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "SEARCH CONSOLE PERFORMANCE DIAGNOSIS",
+    "prompt": "Analyze [Search Console export] by date, query, page, impressions, clicks, click-through rate, and average position. Compare matched time periods and separate branded from non-branded demand. Identify pages gaining or losing search visibility, plausible causes to investigate, and next actions. Do not treat impressions, visits, and conversions as interchangeable.",
+    "manager_check": "Verify date ranges, filters, and property scope before drawing conclusions; label correlation as an inference."
+  },
+  {
+    "number": 358,
+    "id": "GRV-AI-358",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "SITE TRAFFIC SOURCE RECONCILIATION",
+    "prompt": "Compare [Netlify edge requests], [analytics sessions], and [Search Console clicks] for the same date range. Explain what each source counts, check bots and static assets, identify sampling or tracking gaps, and report which conclusions each dataset supports. Do not describe raw edge requests as people or customer conversions.",
+    "manager_check": "Use aligned time zones and date ranges, and state clearly when no conversion measurement is configured."
+  },
+  {
+    "number": 359,
+    "id": "GRV-AI-359",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "DOMAIN-MIGRATION REDIRECT AUDIT",
+    "prompt": "Audit [old domain, new domain, and redirect rules] for direct one-to-one mappings, redirect chains, loops, missing destinations, canonical tags, sitemap hostnames, and indexed duplicate pages. Prioritize pages with existing search traffic or backlinks and produce a test list with the expected final URL and status.",
+    "manager_check": "Test live responses and Search Console indexing evidence before calling a redirect or migration issue fixed."
+  },
+  {
+    "number": 360,
+    "id": "GRV-AI-360",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "SEARCH SNIPPET AND PAGE INTENT ALIGNMENT",
+    "prompt": "Review the title, description, heading, and first screen of [page] against its intended search query and visitor task. Rewrite them to describe the real page, use plain language, set an accurate expectation, and offer one relevant next action. Flag duplicate snippets and page copy that does not fulfill its search promise.",
+    "manager_check": "Confirm the page actually answers the query before changing search-facing wording."
+  },
+  {
+    "number": 361,
+    "id": "GRV-AI-361",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "ACCESSIBLE MOBILE TASK REVIEW",
+    "prompt": "Walk through [visitor task] on a small phone screen using the supplied page list. Check readable text, tap targets, contrast, focus visibility, sticky headers, forms, errors, search, and whether the main action stays clear. Return observed issues with page, step, evidence, severity, and a concrete correction.",
+    "manager_check": "Record actual device or viewport and recheck the task after each relevant change."
+  },
+  {
+    "number": 362,
+    "id": "GRV-AI-362",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "VISITOR ROUTE TASK COMPLETION TEST",
+    "prompt": "Pretend you are a restaurant owner trying to solve [problem]. Starting from [entry page], follow every link and form needed to reach a useful result. At each step record what you expect, what the page offers, any terminology you may not know, and where you would stop or hesitate. Recommend only changes supported by the observed route.",
+    "manager_check": "Use a real visitor goal and confirm every destination and action works before release."
+  },
+  {
+    "number": 363,
+    "id": "GRV-AI-363",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "404 RECOVERY AND SEARCH PATH",
+    "prompt": "Review [not-found page] for a visitor who entered a broken or outdated link. Provide a clear explanation, a working home link, useful search or topic routes, and a way to report the broken link. Check that it preserves the site's navigation and does not expose server or file-system details.",
+    "manager_check": "Test an actual missing URL and verify the response is a real 404 with usable recovery links."
+  },
+  {
+    "number": 364,
+    "id": "GRV-AI-364",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "CTA VALUE AND DESTINATION MATCH",
+    "prompt": "Review the primary button on [page]. State what a visitor believes will happen, inspect the destination and access requirements, and compare that with the button label and surrounding copy. Recommend a plain-language label that accurately describes one next action; flag any mismatch between promised and delivered value.",
+    "manager_check": "Open the destination as a first-time visitor and verify its access, price, and next step."
+  },
+  {
+    "number": 365,
+    "id": "GRV-AI-365",
+    "category": "WEBSITE DISCOVERY & CONVERSION",
+    "title": "LONG-PAGE SCANNABILITY PLAN",
+    "prompt": "Review [long page] for a busy restaurant owner on a phone. Identify repeated points, dense paragraphs, missing headings, and decisions buried deep in the page. Propose a shorter outline with descriptive headings, useful lists or tables, and clear summary actions while preserving necessary facts and links.",
+    "manager_check": "Do not remove safety, pricing, access, or policy details merely to shorten the page."
+  },
+  {
+    "number": 366,
+    "id": "GRV-AI-366",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "ONE-SYSTEM GUIDED WORKFLOW DESIGN",
+    "prompt": "Design [Gravity operating system] as a guided workspace for one real restaurant problem. Define the starting question, minimum verified inputs, step sequence, checks, decisions the manager must make, output, handoffs, and follow-up. Keep the user inside one clear workflow and avoid requiring separate spreadsheets, calculators, or documents when the workspace can handle them.",
+    "manager_check": "Validate that every output follows from visible inputs and remains subject to manager approval."
+  },
+  {
+    "number": 367,
+    "id": "GRV-AI-367",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "MANAGER INPUT-BURDEN REDUCTION",
+    "prompt": "Inspect [manager workflow] and list every field, document, calculation, repeat entry, and outside task the manager must complete. Separate essential evidence from convenience fields. Redesign the sequence so managers enter only information needed for the decision, confirm required work, and receive an organized result with missing items visible.",
+    "manager_check": "Do not hide or infer a required fact; show what is missing and why it matters."
+  },
+  {
+    "number": 368,
+    "id": "GRV-AI-368",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "CONNECTED WORKSPACE HANDOFF CONTRACT",
+    "prompt": "Map the handoff from [source Gravity workspace] to [receiving workspace]. Specify which verified fields travel, which stay behind, what the receiving tool displays for confirmation, how conflicting values are handled, and how the user returns to the source. Prevent silent replacement of work already in progress.",
+    "manager_check": "Test with an existing destination record and confirm the user sees and approves transferred data before use."
+  },
+  {
+    "number": 369,
+    "id": "GRV-AI-369",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "SYSTEM OUTPUT TRACEABILITY",
+    "prompt": "For [system result], trace each recommendation or total back to the user-provided input, approved standard, formula, or stated assumption. Identify unsupported output, hidden defaults, rounding, and missing data. Propose an explanation beside the result so a manager can understand and verify how it was produced.",
+    "manager_check": "Recalculate important figures independently and do not approve an output with an unexplained source."
+  },
+  {
+    "number": 370,
+    "id": "GRV-AI-370",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "SYSTEM HOUSE SCOPE AND BOUNDARIES",
+    "prompt": "Define the user-facing boundary for [Gravity system house]: the problem it handles, tasks it includes, information it needs, its output, and situations that must go to a manager or another system. List what the system does not decide. Use language that helps a restaurant manager choose the right starting point without learning software terminology.",
+    "manager_check": "Confirm the stated capabilities exist in the delivered system and identify human approval points."
+  },
+  {
+    "number": 371,
+    "id": "GRV-AI-371",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "CUSTOMER KIT COMPLETENESS CHECK",
+    "prompt": "Inspect [downloadable Gravity system ZIP] as a first-time customer. Verify the main program, current user manual, quick start, supporting templates, version information, and example files are present, correctly named, and usable. List anything that would force a manager to search elsewhere or install unrelated tools to finish the stated task.",
+    "manager_check": "Open the archive and each included file; verify the manual matches the exact program version."
+  },
+  {
+    "number": 372,
+    "id": "GRV-AI-372",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "SYSTEM START-TO-FINISH ACCEPTANCE RUN",
+    "prompt": "Create a realistic acceptance run for [Gravity system] from a blank customer account or workspace to a completed result. Include only necessary sample data, expected screen changes, calculation or document checks, save and reopen steps, and a final verification. Mark outcomes that require a manager instead of assuming success.",
+    "manager_check": "Use a clean test profile and compare the final result with independently known expected values."
+  },
+  {
+    "number": 373,
+    "id": "GRV-AI-373",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "EVIDENCE-TO-ACTION CLOSEOUT",
+    "prompt": "Turn [identified restaurant problem] into a controlled closeout record. Link the verified starting evidence, approved action, accountable owner, due date, follow-up observation, and result. If the original problem continues, preserve that finding and define the next correction instead of marking the issue closed prematurely.",
+    "manager_check": "Close the issue only when the agreed measure demonstrates the result held under normal operation."
+  },
+  {
+    "number": 374,
+    "id": "GRV-AI-374",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "MANUAL AND WORKSPACE FEATURE PARITY",
+    "prompt": "Compare the current [system manual] with the delivered [web or desktop workspace]. Check names, screens, field order, save behavior, file paths, supported formats, and known limits. Produce a list of instructions that are stale, missing, or impossible to follow and identify the manual edition each correction belongs in.",
+    "manager_check": "Verify instructions against the released product build rather than relying on an older draft."
+  },
+  {
+    "number": 375,
+    "id": "GRV-AI-375",
+    "category": "GRAVITY SYSTEM INSTALLATION",
+    "title": "LOCAL DATA SAVE AND RECOVERY TEST",
+    "prompt": "Test how [desktop or browser workspace] saves, exports, backs up, and restores customer work. Use non-sensitive sample records and check a normal close, unexpected restart, update, second device, and recovery. State clearly what is stored locally, what is not synchronized, and which recovery steps require the user.",
+    "manager_check": "Do not promise recovery or synchronization until each path has been reproduced and documented."
+  }
+]

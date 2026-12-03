@@ -2,7 +2,7 @@
   "files": [
     {
       "path": "site/404.html",
-      "sha256": "89f9c986e563a0ae0605e1e02d4dec7e834f64c02ef1994973e4963f92c3bbde"
+      "sha256": "f07f00d515c04e07ae3a174f657d291e018477258e97ebe98267f25ec81ce8be"
     },
     {
       "path": "site/_headers",
@@ -14,7 +14,7 @@
     },
     {
       "path": "site/about.html",
-      "sha256": "a0d5b0abdb443ff5505bd0ee39b1f9995552f8ca8793f866060cb0bcb52ef224"
+      "sha256": "9f580b11f9e7bb058394356a475f3aaf2e8752e72f45d75cb081f57a6ced4db3"
     },
     {
       "path": "site/apps/inventory-center/assets/css/inventory.css",
@@ -438,7 +438,7 @@
     },
     {
       "path": "site/assets/data/gravity-current-facts.json",
-      "sha256": "4e76d6e2b08288363f65dfb4759338eaa9c569e7e70448356118ef4a1d38cfc0"
+      "sha256": "f6a4eb25957279ca57e0eed4237d0656771ff18f9dbe1b3548208799c2fd6087"
     },
     {
       "path": "site/assets/data/gravity-sop-library.json",
@@ -459,6 +459,10 @@
     {
       "path": "site/assets/data/restaurant-ai-prompts-350.json",
       "sha256": "5c4306cac03ef77e10bbce66411ec6ec7c4acdf4895d0b5858bdcc00c3259f53"
+    },
+    {
+      "path": "site/assets/data/restaurant-ai-prompts-400.json",
+      "sha256": "1525463e520dfe2fb5007e0ccad8cde7558a83b17dede2d107a08153c5a9e29e"
     },
     {
       "path": "site/assets/downloads/GRAVITY_ELITE_DAILY_CONTROL_FORMS_v1.0.docx",
@@ -843,6 +847,14 @@
     {
       "path": "site/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_350_PROMPTS_2026-11-03.pdf",
       "sha256": "5f63c09c05d9c8eb210b5dc389c38c0704b0416bc40ababb174f2ae5ecd49c10"
+    },
+    {
+      "path": "site/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.docx",
+      "sha256": "9194152a5dc7fef65c3b4ec1138b1b838afbb29572172b97db6509bfb50c1b56"
+    },
+    {
+      "path": "site/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf",
+      "sha256": "27d0c7e81002ecf75a115d7bb6964995813ca190d88dbd4fdc2a1367019716c2"
     },
     {
       "path": "site/assets/free-resources/improvement-plans/The_Gravity_30-Day_Improvement_Plan_Library_Founding_Year_Package.zip",
@@ -1434,11 +1446,11 @@
     },
     {
       "path": "site/assets/js/ai-prompt-search.js",
-      "sha256": "cbaa0880f7334828a782ae7ea537da06b55533a176164f4b61361d034e7b596f"
+      "sha256": "b0b37eb0a008087d9db1be023217d19d83a22e5fed25c1e0a223f0465a9168f2"
     },
     {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "152666fc6a5d0c80b09a124c51d376fbc5392a1f62bbbdc8fa8acb4b822a8904"
+      "sha256": "df40628eab0ab01fdc44ff0b8267c7892621b1f6728e3a113dfd2aeaae8273a7"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -1474,11 +1486,11 @@
     },
     {
       "path": "site/assets/js/gravity-guide-ai.js",
-      "sha256": "d7a068b4b878b9c10cab3b683e678692dd52907438a95a5b40eef7c277637306"
+      "sha256": "80cf81e99854f8f5ef646931f4be21982f341f120120b78c55e5e09799cd37fb"
     },
     {
       "path": "site/assets/js/gravity-guide-registry.js",
-      "sha256": "7b9e2930f500b3e187aee2a44c4cd3d5c0a0d17bd4788a6c2c14e5be3cef4c7c"
+      "sha256": "50dbc5b55d5549f3489f474226cffdfd8919d641d27496e0f133938f0927bc15"
     },
     {
       "path": "site/assets/js/gravity-identity-client.js",
@@ -1794,7 +1806,7 @@
     },
     {
       "path": "site/assets/reader/ai-prompts.txt",
-      "sha256": "2b9bf19ec9386b56a62bf97302e542a5cd2103314c82f895da5e1ff20b00ac88"
+      "sha256": "0806f0a4cb801941b7d84952e4b16a75754deb9ee4d33b9ec065dc4ff7f9286a"
     },
     {
       "path": "site/assets/reader/bar-inventory.txt",
@@ -1806,7 +1818,7 @@
     },
     {
       "path": "site/assets/reader/catalog.json",
-      "sha256": "19d40ac71d7704bd8f5d7a3c8c735fa4694c79f7ba5aab61ec3155b38fce919c"
+      "sha256": "4534a35e1131bee810a43ecfc73c6fe2acef3731be6e75c92f48cfd027c63e36"
     },
     {
       "path": "site/assets/reader/employee-training-sop-tracker.txt",
@@ -2102,23 +2114,23 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "2d40e6a67c0248b3446171efbc20048d1c7c752ed874585933c56da9305e1a4c"
+      "sha256": "fabee1cbdd1f5dccd46387cee99e7ac677d8eba6b435a35ba0dc0e8dab18a39d"
     },
     {
       "path": "site/books.html",
-      "sha256": "feeb2c43a3d5fa66715d5577b0a9955a9d977d4d6b391299a0ff1b396f20a42d"
+      "sha256": "9d81b2ae2c844b3be7b5d31911f689fbc16ac18f2102cbdd0b755e5411e013f0"
     },
     {
       "path": "site/contact.html",
-      "sha256": "0d20f34407718c533add939ce1867b409b4c4ae4ef728d4866e87d957f556bcb"
+      "sha256": "1cf23d40cef490b2c2ffd055c4be6b55f89b0c67cac226e18469c417f5487c72"
     },
     {
       "path": "site/cookies.html",
-      "sha256": "01c429ddaae24f498f5206180587ead3e715ae46f4f529ecb63ce3c18d089cc9"
+      "sha256": "b62b2f73ba759482c70508f71ecdd7d0cce1e542d97502a5395d71ecfcdc819b"
     },
     {
       "path": "site/customer-resources.html",
-      "sha256": "852e02550ebf7c4d9c8711c3bbf03771371bfde800cda69dde008346d60ac5b6"
+      "sha256": "b0a6780bdc07a9849391dbea35b55b3aac1273d6d0f8ff38b8c2e51ea27005c8"
     },
     {
       "path": "site/facilities-house-pilot.html",
@@ -2126,15 +2138,15 @@
     },
     {
       "path": "site/free-resources.html",
-      "sha256": "82b61e0edc1413263111dd6f4d6b6bd3e84efaf5ebfde5a8e11fbcd0eaa1e6b2"
+      "sha256": "3fad468d2b803232f2c7b9865cfaa4a318fb087a279e82e53f8a65f8475caf1d"
     },
     {
       "path": "site/gravity-assist.html",
-      "sha256": "3fa8f65683993f5a17b95cd26632cfc91a1dfae149514129610ec7ae7c8b5f5a"
+      "sha256": "e0b3c29d024228f4ec1c7719ff93b8976b1330c9194c95ee9a6d213cf2e29396"
     },
     {
       "path": "site/gravity-aware.html",
-      "sha256": "0fe3e9363c4772b39ecdf194fa03429488c43ef3aeb33ac2cd7af82bf811dddf"
+      "sha256": "fa36ef41781fc66c4c3dbf235ee5ea40de666538a6f83d9b4b0f3af4b6a1a010"
     },
     {
       "path": "site/gravity-cloud-vault.html",
@@ -2142,23 +2154,23 @@
     },
     {
       "path": "site/gravity-document-studio.html",
-      "sha256": "28a41be1242ba53d8c9ab67556e6a543fd5b19f8c234dbf7c9486f95dae97f42"
+      "sha256": "6f7f96614edee1ec471cf6d058b2363a489cd73c9a40747813c5c8157f0cb139"
     },
     {
       "path": "site/gravity-forms-personalizer.html",
-      "sha256": "47ff330e94631416c9697e5c06c1286923388bc10f411c32e44380d72bcb9a78"
+      "sha256": "ae697508c8859e37740613c89d31ec43c5087dccda3c7632973dff98e5b62a7b"
     },
     {
       "path": "site/gravity-fulfillment-center.html",
-      "sha256": "4aff1fa52f851c21609ea01b5b2a8dc61a10360eb6fe72a0a991bc61300cc0a6"
+      "sha256": "c172587a4bca04af53f6f4598018fd85536916eeefb9b6f7a6fbd75e6290d506"
     },
     {
       "path": "site/gravity-fulfillment-personalizer.html",
-      "sha256": "66954588740e5c4e2e4ee84a502816e00bda8fb5db5ada424cbbf5b24cf2f3ad"
+      "sha256": "819750e3559b3ceb2c594ae4e8a5ba95e55267144c97e573748265a89d4e2f1b"
     },
     {
       "path": "site/gravity-guide-registry-v2.json",
-      "sha256": "fa14600e01fbae363452509e4c0a0e394afda0154b57b447f172c0660ac0b7f6"
+      "sha256": "891dbe8970e4ebd6ecee653e9786a65dfff68602f2a7b22c9471e2049c2a23af"
     },
     {
       "path": "site/gravity-guide.css",
@@ -2166,27 +2178,27 @@
     },
     {
       "path": "site/gravity-guide.js",
-      "sha256": "dff0cb425674905d185da08641c20ed3d37cdff5e4ae10fd2b3bd11615f31da6"
+      "sha256": "f7c06548e3e0dd1eff4828c7f8e8bb627c5d327e925bafdf6e40c3ca7e6c0112"
     },
     {
       "path": "site/gravity-handbook-creator.html",
-      "sha256": "bd0d6e4b7fdd0b2a0fb0e2ab3c758f21aedac701e4945bc53ab3f9a2d4d6ee54"
+      "sha256": "cf613d7895cee175f99db800df0f662371bcd359765f9d2da30f3502f8ff8c23"
     },
     {
       "path": "site/gravity-inventory-center.html",
-      "sha256": "779eb8000c9aae21ed04c500dda9a590265090329746a5604d23f1fca9980a46"
+      "sha256": "563996d8fed95fe0008c77987248af49f0ceb50b0726451f1350e035d40351ee"
     },
     {
       "path": "site/gravity-numbers-lab.html",
-      "sha256": "2d34d3cd19fac3374a7ad0ede399710630e0ff355cb1689a74ff0a45bdae1aed"
+      "sha256": "540baf124a8cbd8532cb249321395ce80740b76b5996909a28089fbdc60d0315"
     },
     {
       "path": "site/gravity-quick-tools.html",
-      "sha256": "50cf67340de8cd8a19d0b32da389f70012f80fb32f6cf9e6010e8ccf417f5ef0"
+      "sha256": "cd9907f65f063fb9c532f5294682e05b05eb8af13b9c0debd13ec19861481b70"
     },
     {
       "path": "site/gravity-recipe-works.html",
-      "sha256": "c82d24e831a10843c61f4b4c0b02c7240c9be4e2cbc52cb4c4571aab5cd58d4e"
+      "sha256": "8994aa4cb77b00452e72a672dc7878f772bae4a06369bd21ccd1787a584d8825"
     },
     {
       "path": "site/gravity-report-confirmed.html",
@@ -2198,11 +2210,11 @@
     },
     {
       "path": "site/gravity-report-thanks.html",
-      "sha256": "393546cc8b421804f9904dabbc01939a344200e2d25c5e5315a5966bb5107ee9"
+      "sha256": "5d99b9ae2a1cb7b38170373808a62a96904b7d5e730e83cbbb3c4508fae2e069"
     },
     {
       "path": "site/gravity-report.html",
-      "sha256": "8f073d991f5b080db8706f2eec317263dc0acbab9c1fe8c98fa63033fa848e5e"
+      "sha256": "43069e1305b530bb9b38450da5cb6e3a7da70400a40dfa8f7b1113f43b005bdc"
     },
     {
       "path": "site/gravity-shift-lab-sw.js",
@@ -2210,7 +2222,7 @@
     },
     {
       "path": "site/gravity-shift-lab.html",
-      "sha256": "f6ae7e9169a26bbc91f87303f4a8aab3abadb815edfd283a24c26a2b10e32c97"
+      "sha256": "c4966c1e3d54aa93e8c7af40e4043458a6e989a10f7576c14ce4a246c0ee3ed7"
     },
     {
       "path": "site/gravity-shift-lab.webmanifest",
@@ -2218,15 +2230,15 @@
     },
     {
       "path": "site/gravity-signals-manager-guide.html",
-      "sha256": "563aab03ad20babf2f216338e5d8531e83c1a64495533d1b11f608182d5645b2"
+      "sha256": "2afb1ed7648229f70ec434370ed7bd5a25ee05e66f487b76f6f9ae5cca93980d"
     },
     {
       "path": "site/gravity-sop-foundry.html",
-      "sha256": "5c5fba961b72dbfa27cc43436f1e6f218e98d33f6a7151caab3e46ac889c4ace"
+      "sha256": "1d88b2df6cdded6f83775e7088d5bf5c21d030caee5ac12c55042dd94523271a"
     },
     {
       "path": "site/gravity-sop-library-set.html",
-      "sha256": "5e9b8c36e5695bac21a55fdb562fa9afb43810b2b88f96ea7a2e68c61baf9500"
+      "sha256": "2063ec91e222a7bb4f5f36f4b7b66216207d2289ba359549c65f5b5b8ddbdd37"
     },
     {
       "path": "site/gravity-sop-library-volume-1-web.html",
@@ -2234,7 +2246,7 @@
     },
     {
       "path": "site/gravity-sop-library-volume-1.html",
-      "sha256": "495a5ddca14f1d01825eb0bd6175b733aacc15859e9c6288827472544ebbd4e9"
+      "sha256": "d8447a9276c31e9db734544bd3cff69d48975ac836f58219a8a5b8a9bdbd1f19"
     },
     {
       "path": "site/gravity-sop-library-volume-2-web.html",
@@ -2242,7 +2254,7 @@
     },
     {
       "path": "site/gravity-sop-library-volume-2.html",
-      "sha256": "43315accb20994bc0bd9d2ca92187f43d25dbe23dc5ec2631ca69ee82b276ef4"
+      "sha256": "64790278aba2315c4710772216b18727adc857ebc7114bd2159256b00a953290"
     },
     {
       "path": "site/gravity-sop-library-volume-3-web.html",
@@ -2250,19 +2262,19 @@
     },
     {
       "path": "site/gravity-sop-library-volume-3.html",
-      "sha256": "e88c595967c8777044b2be5a3af3f302b48d2a836914de86365a08f0995b11e5"
+      "sha256": "8bb1044966af9c511644c8088d81403480b7acb500e81b8f096bfd19821e1f2b"
     },
     {
       "path": "site/gravity-system-field-guide.html",
-      "sha256": "f26b3c4c12ab8f5ea7106cf70b100936c8245615c65b0632a9ec985729aa3b25"
+      "sha256": "9d498c4982327fc3af55459ec3ace1f89d61f07ffaa9fed919d3a13d321f1d62"
     },
     {
       "path": "site/gravity-vs-7shifts-and-restaurantowner.html",
-      "sha256": "5736be6164d7e66153d7a983d645cd3b4cd355bf1c9d6291c9c71c3bdbb4c6c8"
+      "sha256": "979fe642355457dc1ecc89da1be95c24ae13dc0ce4d9ec27241ac3040992a39e"
     },
     {
       "path": "site/gravity-work-study-lab.html",
-      "sha256": "f0842c5cf2a1bfadfc34fd5fea967053e0e082e430a59d9956c2fc58118c36ef"
+      "sha256": "ae0ae6373a272a12c526e679f79ed233b434e36b27be9880e53098241034e298"
     },
     {
       "path": "site/grv-fm-pm-house/index.html",
@@ -2270,11 +2282,11 @@
     },
     {
       "path": "site/guest-relationship-retention-manual.html",
-      "sha256": "9790b6e872c471386e0513eed72afc777f85737dc1a7fc65f7412d13b839f941"
+      "sha256": "a98d55cccf76604627a14c0a6711fc1ceace7f36af38bcd88f8e744109f26b11"
     },
     {
       "path": "site/guest-service-complaints-recovery-workbook.html",
-      "sha256": "b67eeb8c3e84bd2ca7168c2de5baab9a26b8f10c0e8712c429aad72fe67dfd09"
+      "sha256": "074464d77e7e24ed7bcd4dc76e951972893a184530a99925bcff0bfd3ae0375c"
     },
     {
       "path": "site/handbook-app-privacy.html",
@@ -2286,39 +2298,39 @@
     },
     {
       "path": "site/help-center.html",
-      "sha256": "e3c666096b657adcd0691c93553f2f11c93a98ddecbcd57cc0a3e1248fc4f865"
+      "sha256": "d5c73014a8f5fef639fb4b1c6cdb3277282b44d5a5f672c252e1a6d8ddd87080"
     },
     {
       "path": "site/hiring-interviewing-employee-retention-tracker.html",
-      "sha256": "798a8027e554a44cb2c5b9d7783031c2ef83cf16f8e940eeef03ba16b54cb4b4"
+      "sha256": "e7ebd2ed94a466b2fc58776bbffa425db4b40fd9a337912ac8dc287674396e29"
     },
     {
       "path": "site/improvement-plans.html",
-      "sha256": "d300a42c00a8cb653c1d4fee97cee14f103ffdb9ebfdf9c2b54c5fc181c7a651"
+      "sha256": "59fd85a0974ae21dfa2969de66ebed27d947f367e8d1c5e53bd1290b27d81131"
     },
     {
       "path": "site/index.html",
-      "sha256": "f796380e80f42389e2732f8961663eca5c015711019c8aa1eb7185ab4dc9f975"
+      "sha256": "0439797286b1bd741ddc7287338fadd35fe611dcbeb0e02234229f2d682c31f5"
     },
     {
       "path": "site/installation-improvement.html",
-      "sha256": "c4bdb9d238dbe4679522702f56b6d480f90d9dd2df254531995f851f29e65c93"
+      "sha256": "edd5a6d6d4469b3e29a7960f92eb1326c8098fa999fe797b316efac4c0898486"
     },
     {
       "path": "site/intelligence-ai.html",
-      "sha256": "4857960c250a8a662c469efe95672e51b0eeedec42276a1fedd2416abfc477f1"
+      "sha256": "6b7fe79300cc131bc74cb3f5129238d4b5df176621f084c7631ac45d9fceb413"
     },
     {
       "path": "site/knowledge-center.html",
-      "sha256": "747ec690198fc627976d2f2c12f14a1d1595373ed30f44f24aff7a5ebef58c95"
+      "sha256": "9b927598632e2ecb25fac375c684a778f0de734103b9a28974151571fcd55055"
     },
     {
       "path": "site/manager-readiness-leadership-development.html",
-      "sha256": "51e67a111c5fc109da67c85a7650fd23924cfe678422776187a8d0d168d13be7"
+      "sha256": "2e6d11fa805724d0117bdd46cfde785bcf712c8e136709c75fbee1a61c3b4e3c"
     },
     {
       "path": "site/operating-systems.html",
-      "sha256": "490e43a5051a450ed889eef29927895af3f0340c1151184bf935c91d02164555"
+      "sha256": "f6a8933ce3e3d158e3be89ad3a7ea9b753945528c21e77810c8407043b320592"
     },
     {
       "path": "site/owner-gm-governance-agreement-pack.html",
@@ -2326,7 +2338,7 @@
     },
     {
       "path": "site/performance-profitability-manual.html",
-      "sha256": "6b3c009cef07dcb7789f3928f456172721d163051823846aa8eca743f12b5a37"
+      "sha256": "32486b80ea224046f9d797224641d6b5c6331faba67710c80bc17ea6409e5842"
     },
     {
       "path": "site/pilot-room-manager.html",
@@ -2350,27 +2362,27 @@
     },
     {
       "path": "site/privacy.html",
-      "sha256": "42b0cb34753786694b80956326f9537cd5c883a21b81177cdfdfd636999d27c7"
+      "sha256": "59294452fc0ec5aac60d9526013f7626954054f8f40439fb8ca98fda31035d40"
     },
     {
       "path": "site/qr-code-generator.html",
-      "sha256": "bd03533a27c152680e662adff6d54b8733d41ef9968570d9210e85671d3a3fc2"
+      "sha256": "fcb103be1362dee7e354245e94d2385deb5bb7d2b876fcb9e99bd15193bc56ab"
     },
     {
       "path": "site/quiet-gravity.html",
-      "sha256": "a4c8c771bb41613b59361f87dce08cc2970fa1bc2f04b7d2c6c82b234a42aee8"
+      "sha256": "485c74adc576b3714503064fadd0faf865f784ca90cda63d1cfaeee83d1ba807"
     },
     {
       "path": "site/refund.html",
-      "sha256": "9f55d75cb94d3027ed2690d9c814e0c95403da5260b4ec7fb667b334a9b56ff5"
+      "sha256": "39e6520fe1d07ebae491c0ea41ea68b7849545ed7b433f158d8196b6bcf22b3a"
     },
     {
       "path": "site/register.html",
-      "sha256": "3fc0be45e2fed5945190ad8721cc01d46b73c80c2d4ced3a1877fd837b480f5a"
+      "sha256": "4d94c3f200dd2e0174fc55f7fd11d1f28f35a3b23cd30b7305a6c98570dc0740"
     },
     {
       "path": "site/registration-thanks.html",
-      "sha256": "3dc25c284d20f9ef5d566ed980f7d32069a1290e6d89a61e8249e802f77e60cc"
+      "sha256": "057290f44b6397649dcaae7760d40683946662475feac2b55905ccdfc9747523"
     },
     {
       "path": "site/release-validator.mjs",
@@ -2378,59 +2390,59 @@
     },
     {
       "path": "site/releases.html",
-      "sha256": "4a1275aff3cba429c613a75dfa742bc3495904cb894b7e766332a2cb6b32ae6c"
+      "sha256": "58ec017e9446e228be1e4bf43b2073b59b5e6c6a5628e88d913db1ae381df2f2"
     },
     {
       "path": "site/restaurant-ai-prompt-search.html",
-      "sha256": "17ced65062dee813d28a96307a8f412150220e85cdcac30712e4e70e047a9280"
+      "sha256": "627cfd0adda1209a5d651a1423ef13c63c5a3987e855f5190712adbc60126068"
     },
     {
       "path": "site/restaurant-bar-beverage-inventory-ordering.html",
-      "sha256": "250dc8dce1ba85591c3744d049c357e173706a1628364866183447533c016217"
+      "sha256": "f33768b7fca1df557b78b44760ee96c91e354fa7177d3b382c738a8afd95eee3"
     },
     {
       "path": "site/restaurant-bar-beverage-pour-cost-control.html",
-      "sha256": "401ddd69d4893445f05d70043c80a8c0a2dfea1ac14f201009f98408cb95f706"
+      "sha256": "db3d0e660e9bee5da9dde0a0c84c4f27f5bb3dcc80151217eef23a40f06b43ed"
     },
     {
       "path": "site/restaurant-cleaning-checklist.html",
-      "sha256": "7516a902538a1504dda51c8047e2a7e28d4f99e4ee31f2c9490f35c05bf3c171"
+      "sha256": "7789a61e7f70c55443d30da0d5b3b8d7360f990960cd8b72c45089f731d26e16"
     },
     {
       "path": "site/restaurant-closing-checklist.html",
-      "sha256": "45a61488c9f45291e643706db62225d972432d7307a003bafebb6837b6ff86d4"
+      "sha256": "85259ea7c6e9debc9f5c2c59e3cfe851be48c11253be8129d6e6818904f0b9d8"
     },
     {
       "path": "site/restaurant-corrective-action-record.html",
-      "sha256": "8500226a5aead65f281c910af818af04aab947d2486dde70f422ab7c6a8653f2"
+      "sha256": "37a1ec8652caace9ed744c2ff688b2b65c5cf98adca9e57e1bdb44ad97fb5945"
     },
     {
       "path": "site/restaurant-daily-prep-sheet.html",
-      "sha256": "32afd1b845c757d9503f820b162cec32e6dc880912c02ad76b4a8b82daa80089"
+      "sha256": "68efb724df29d933533ddc9f50136e0e13e7a1eb5eb01506f7900f7bcf12fbf0"
     },
     {
       "path": "site/restaurant-employee-onboarding-checklist.html",
-      "sha256": "afcf381e0c0ca165e2a5cbf8c98d7a8ff05e4eaa5dc9d4d5b41745f3eebda59b"
+      "sha256": "a06dc09e0e8f929f23a8b9067536740a7f80e4312fca50fd97905970838e7d40"
     },
     {
       "path": "site/restaurant-employee-schedule-publishing-guide.html",
-      "sha256": "b9e0dbf267a3864647dcddae946ea9da8f2df828ace3f8bd29f3ff69a6ec36a8"
+      "sha256": "a6836907e9c4694e070195cfa99933e579e00bcf5139a3a4ba907f9cfa49568d"
     },
     {
       "path": "site/restaurant-employee-training-acknowledgment-qualification-guide.html",
-      "sha256": "371f39874820a27aec784f8588c010252bfcb65dca95de30000f8209c53bf995"
+      "sha256": "1b186df543a04bcf7af133bd7e4a964acf14c657d8ba78280057f9e05e7b85e6"
     },
     {
       "path": "site/restaurant-employee-training-checklist.html",
-      "sha256": "5cf3082ddc0e8ad2325206b965e4863bc48c8b97c507a273deb4122deacf87c8"
+      "sha256": "0312c29c417057c4d03adf5e5ee3157ac6a68e228a5000befa38d8f6155c88a2"
     },
     {
       "path": "site/restaurant-employee-training-sop-tracker.html",
-      "sha256": "b72659efd875e1cc1123965646a35793a3821ff2272a7ed1d69b0940882942fc"
+      "sha256": "867d05a6de99c143507c843197d71a9fbb617847a68cd49376ecdfdbb412170b"
     },
     {
       "path": "site/restaurant-equipment-maintenance-log.html",
-      "sha256": "50a4c116a33aa74654c23d79f3be10b5858577296c4e353519e8bb0167933956"
+      "sha256": "04e6cbe54fb62bef04a46306b721288d65c9add69da13498110904530e87e960"
     },
     {
       "path": "site/restaurant-existing-sop-library-import-guide.html",
@@ -2438,195 +2450,195 @@
     },
     {
       "path": "site/restaurant-food-cost-calculator.html",
-      "sha256": "626c029267de4000272cd4bb6fb140bee2058fb752bf80a4d87db58bc595a231"
+      "sha256": "4dda33f67abc0824bc14ad1dff5793dc00b61945b1eb7b0ac04e04ba521c7629"
     },
     {
       "path": "site/restaurant-food-cost-control.html",
-      "sha256": "476954748b6db61b73657c0a78940c0a7ea4b338ba996e8364c0cc52e80867ce"
+      "sha256": "77aa6c719e9d679c1082b87c18216c873e97dfe4d4eb460c6ff445d2abdf6433"
     },
     {
       "path": "site/restaurant-food-cost-percentage-formula.html",
-      "sha256": "bfaf811afea3e3e64e144c4956d4a421b383aa933ee919cb6f8d0bbbe7a54f5d"
+      "sha256": "9ff182608b2744a1fc1627428b0a29ee66e8fe26ce09f0aee00779eda5c0a170"
     },
     {
       "path": "site/restaurant-food-cost-variance.html",
-      "sha256": "0271aa0913a5877e1bf8a1835e55188aed49b0ad5f1f278bdc55830f0561645b"
+      "sha256": "6b8061b653d7a036946feab3904538c23adc602a69a1c4cf0c48b231fb63bd16"
     },
     {
       "path": "site/restaurant-food-cost-waste-inventory-control.html",
-      "sha256": "f8f1c75ec84cc09141ce25110524edce6071e22b7064a6ad8740f784e2e91fd4"
+      "sha256": "c8ef8b14f025a58403599f51ddc609e9634a5c7af18f213e99be7ea40808ed95"
     },
     {
       "path": "site/restaurant-guest-complaint-recovery.html",
-      "sha256": "3ef392ab15c8716dd07458fe821b7943e0d7126dec2557eb7247db9ef7ed37f3"
+      "sha256": "1225dfbba8dbd4e1b620cde49c5a34c339fcc9bc5f6c88b7c68adf73f0c73d85"
     },
     {
       "path": "site/restaurant-inventory-barcode-local-purchasing-guide.html",
-      "sha256": "55d875282d5ea14feab5095135bf56179c395e390ab86e2d5861139eae54faf9"
+      "sha256": "a3c47fbb8ac80ef61f46256ea9672c6fe3dff16b1488d5f958e1fe3921c17974"
     },
     {
       "path": "site/restaurant-inventory-count-variance-backup-guide.html",
-      "sha256": "abf2e8cb3fb27f61f24ab8ca126b07d88acefda39a0c6594920224c11074e6a2"
+      "sha256": "1ec47dcf4d8bb0f3dd2af88e22842ea873be1f67c43eb57957205b8146322e7c"
     },
     {
       "path": "site/restaurant-inventory-par-worksheet.html",
-      "sha256": "57330813957cc416eb38ed70629aeb2a505fc8074e0affb2058428068cb9cd44"
+      "sha256": "75a7b76bc78624d2ec0da6ee430e4f67f4541500c3732bd1828dc85240a84111"
     },
     {
       "path": "site/restaurant-inventory-setup-workflow-guide.html",
-      "sha256": "c26bcbd7661de6cb93cfa14c04162c853d6ceeca202c5300cbc112dfea37cbfe"
+      "sha256": "95e3bd6c1c658e6b11ad0e83348d1010eda151baaf843931398b039427b7e06d"
     },
     {
       "path": "site/restaurant-inventory-waste-control.html",
-      "sha256": "906f43dca050033d4c01e1d3a2c396da42b3be53025d05a31e0cccb321408a89"
+      "sha256": "14d9b52f70f54ab385f6800b92635c3dede282f990d0c84ec375321d78dd38ca"
     },
     {
       "path": "site/restaurant-kitchen-closing-checklist.html",
-      "sha256": "a7c6971dc81964a38500f7318c055be896ff5f4a25be59a64eeb03c2ba32f1b9"
+      "sha256": "de1945770b0ce32890b5a9409cc74934839ac2e50c2699733395bc52f77c5743"
     },
     {
       "path": "site/restaurant-kitchen-opening-checklist.html",
-      "sha256": "60c45d43c5c3262a88916eaa94abfdb7de462f5a3fc080d8e52cb303b214604a"
+      "sha256": "9b19bbd24d7c3e2cec61aee216f0176f73e737bba8bbb7ff74354dc3eb7fdafe"
     },
     {
       "path": "site/restaurant-labor-control-scheduling-planner.html",
-      "sha256": "b7f21aea672596b6c836bf59264281e6cd087cba7f97d8880828aa3a01d4b807"
+      "sha256": "fa8f353480a72321f0741c7cce98dc5872d75b1978a237d57a5775b151ce197f"
     },
     {
       "path": "site/restaurant-labor-cost-calculator.html",
-      "sha256": "ded0029686c44bf6e48de7c4a6349e92de79ab28fc5e6043368900c4744edb38"
+      "sha256": "8d3bdc42be862b9642ef9ea84247e18e5c5f5db76bff50cc56f6776be55da23e"
     },
     {
       "path": "site/restaurant-labor-cost-control.html",
-      "sha256": "3e57a7e4c0c3dc924cb9c66bd439ca92aab82143e333b812328e7fc16b92e99e"
+      "sha256": "dd1e9261751b4894606cf8a36bb31a0162d3eff92403ae5e35359ca15f153a00"
     },
     {
       "path": "site/restaurant-labor-cost-percentage-formula.html",
-      "sha256": "56280bffee54b22ec54c2a3e348fed263f638d861802a5835df846727a7b820a"
+      "sha256": "a32c5b8887c8dc3e1115e875c57c1f8831c2049eb7f3d469a9f4a6220883ca24"
     },
     {
       "path": "site/restaurant-line-check-checklist.html",
-      "sha256": "77faa3dd999dbc6cd6abc0efb999808db95f2d0dc0631fc577f9886eed25473a"
+      "sha256": "41cfad2fee36981d1424192a6c0057f690d2f8d9bbb1bbd090c626f75ab864b1"
     },
     {
       "path": "site/restaurant-management-forms-checklists.html",
-      "sha256": "6520c9534d11f6fb26c72be50f5f6e8625f32e22653c546794010eff8f0475ea"
+      "sha256": "4fb293bb8e25d822d21dfe2264a01532436062fc54b3c95d281188f422505088"
     },
     {
       "path": "site/restaurant-manager-checklist.html",
-      "sha256": "fc5cde8d2ef8e9d4e7384e9aa4d2cc07b6160684f8a035c8d4ca9063cba7017b"
+      "sha256": "11eeeb56a93eedc8ed267e09bf6b64ebe1ae578f8514ad87d579239f21971966"
     },
     {
       "path": "site/restaurant-manager-interview-questions.html",
-      "sha256": "85d6b0b33b1e185bbd2ebc7b965fc66a920b041efe4c12c134e4ad73489f9b22"
+      "sha256": "50d2a38bf17c99238d5e39f4f6c0b6cf0f48c7351114c15ddbc271e0a4e81f19"
     },
     {
       "path": "site/restaurant-manager-log-shift-handoff.html",
-      "sha256": "fdce4b4477ffb691025d78ff62a4f6baa9eafa5771637daec86fd3a53d06d6af"
+      "sha256": "ca4cca07759aa283adb6911193f2a836b986a6ef4a5cd09f9342dcc42870e762"
     },
     {
       "path": "site/restaurant-manager-training-program.html",
-      "sha256": "401abb4d2a11033813459040f82033111e27a343ac5fe32b63a2ee9d39a9aca5"
+      "sha256": "47e7b0c9fc270339f7d92653b01166152c757b9a1f04057b419a468d05528ea9"
     },
     {
       "path": "site/restaurant-opening-checklist.html",
-      "sha256": "37d11b7e7567f2570745fca2ca839a1da28faa00659d8cd423de180e93b8c2d7"
+      "sha256": "8b019b6c83c3393ff69461b416b3e55f834a7d86f0e41ded4d93166ec9b2ede6"
     },
     {
       "path": "site/restaurant-operational-poster-qr-guide.html",
-      "sha256": "5125955360ee5d1a538645169007345f664cb300f1d887e8f6cb05144de13b0f"
+      "sha256": "9a6bbc00b98260862abeae8c4339cda27d4bfcbd862cec01c02df7109ed9db74"
     },
     {
       "path": "site/restaurant-portion-control-food-cost.html",
-      "sha256": "64ffdfc34e23af2bd7ce40ae02e48581f60954764b4d1d38404ac13c5c140c7a"
+      "sha256": "b60ed634d4e5e001932e91326383b1ae592e5cad8ef4269e492264841539650f"
     },
     {
       "path": "site/restaurant-pre-shift-checklist.html",
-      "sha256": "82f46714f55b9fed4badedd1077f772962b1cc86af19e92342c6f8e318ef6e76"
+      "sha256": "a2e80cb916061d9b598858cb063462817298960ef9a4332d8c2594492df5a3db"
     },
     {
       "path": "site/restaurant-pre-shift-meeting-checklist.html",
-      "sha256": "540861f05515c4c87f2f3d1f69e4e9450172f242a7ec40aa7976327d49d9bf96"
+      "sha256": "311e6f6f52382925536c0635c0d7a210a4a4dc3bd9e0861f2257a09ec2cc38b3"
     },
     {
       "path": "site/restaurant-receiving-food-cost-control.html",
-      "sha256": "f9c414504b4df1e658dd72c0c948dd8caa9c72ec147455aee89e31016b9df0d6"
+      "sha256": "f33f7d62ea84544b6cbd0b461cdcb25ab56f593808c40c53e9a22aa27dcf9eed"
     },
     {
       "path": "site/restaurant-recipe-costing-guide.html",
-      "sha256": "84e6e7773010cf5ad6b03d05dae9e41727082fec0756ba705d05ba774b037c30"
+      "sha256": "0c485f011b4f8b21586698a0fd55c57336572b0d6cef560f36d344cf9fdf4ecb"
     },
     {
       "path": "site/restaurant-sales-forecasting.html",
-      "sha256": "1c6a244d741dc2b769096a11fed57d7d674401f2022de781e8d392bef87e55ef"
+      "sha256": "373fa28b97ce1c4c544b3c3e5fd845070f29e53614d6d5e04037b7867f610664"
     },
     {
       "path": "site/restaurant-schedule-validation-conflict-overtime-guide.html",
-      "sha256": "56a92edcf801fc533dbd837678db5e329e5601fb1ccd17dc4253d7295a04d558"
+      "sha256": "92784700977152f531db4e993c1a4b45b4b2033635ec3537d0677f32eec58bc2"
     },
     {
       "path": "site/restaurant-server-side-work-checklist.html",
-      "sha256": "eb46edbf06fedd15e803a4a6a95b573a0b3aaf568860df6a3e38116b7e205973"
+      "sha256": "ce05d84d9ecbf18faf3beb5e70fc7ee175fd2f45b870740172b612f9f947e410"
     },
     {
       "path": "site/restaurant-server-training-checklist.html",
-      "sha256": "985ab73a97284bcb3c8daabf0a1fc45d04fd37de835c0898a5d0481c485b3104"
+      "sha256": "af52a78243a9356aab32dcaf910fa62330c3fec13243fbeb3fb9580a58e9fe84"
     },
     {
       "path": "site/restaurant-shift-handoff-checklist.html",
-      "sha256": "cbb4f2e4c6ba16bd831680b81fb9ae0d578bc233b99870695647ddbc605c1093"
+      "sha256": "4429b099f63e661e2a45c833f46148cd01a2e6a3e3d864a564af3c2528a6d217"
     },
     {
       "path": "site/restaurant-shift-manager-checklist.html",
-      "sha256": "f9631245bbb61c2556e2340be7e56038efddc039e04f60b05245f630aac6b624"
+      "sha256": "f07849ca418ab81e65e61f7436ad377688d777ad239894da2a63bf8f9d20b4ed"
     },
     {
       "path": "site/restaurant-sop-revision-control-guide.html",
-      "sha256": "195992ec18dd0a8da59cb17e90dd4297ecda7bd7cf035fad80b711475ff14cd9"
+      "sha256": "d7a7ae6c3f56a1005767dc4e3729467daa738080fcdd23da14e37ccb878bfd6e"
     },
     {
       "path": "site/restaurant-sop-station-operations-builder.html",
-      "sha256": "824b7d21504169f641b19ae8514835a6b347f1aed35016ad0e08368130ee2741"
+      "sha256": "ab93a94ab117df5cefa7bb5b5230ec2ea590ece4441f9b5b40227f09cf9c678e"
     },
     {
       "path": "site/restaurant-sop-template-guide.html",
-      "sha256": "2eb9cde2f4544c2332b147cff3a78f6c6063d0628fc1e5d6bb46dd2f685a72f8"
+      "sha256": "cb9b2202f3a106d93d456be74bcf5d3b97d25a1a920481d170b349de5e71388a"
     },
     {
       "path": "site/restaurant-sop-training-retraining-guide.html",
-      "sha256": "792f3f337fbebf8a57004bec776224be60775129163b6eb0caada8ca232a472b"
+      "sha256": "ea616f395de1ced1c95b7b02dfba4ab0ec8f70c231be6cda7a5e843f52a90de4"
     },
     {
       "path": "site/restaurant-staff-scheduling-guide.html",
-      "sha256": "54e40a6ad52a05b566d130f4f1049a1def0d5d6c3d80ed5828017a3aa44e28b3"
+      "sha256": "8daf1304af819c527401561b0d7c83189c2d6ca0ee65718888451555ac623835"
     },
     {
       "path": "site/restaurant-station-training-checklist.html",
-      "sha256": "6c0ecdf320ac5cfead727fd6ff140672e9098b209a423a6192de282f24573c87"
+      "sha256": "addec6a8b3d4f9924ac9d77f475efc5e76823543925af5a85d0aa003b441b6f1"
     },
     {
       "path": "site/restaurant-training-matrix-guide.html",
-      "sha256": "cddc0f8f97da3d4d0f78fd858115245eb92f2ec9a1e1af967ed84bb67bebaf54"
+      "sha256": "791745e3b2834d33745cf7e71ea2778968f7c0cb3cf58ca1f5c21d0ace4bfcdb"
     },
     {
       "path": "site/restaurant-training-sign-off-checklist.html",
-      "sha256": "eae752fb02eb9a1e58d184e2e1ceeccbaaadfb860d8bcec89217f87a44d6f1ba"
+      "sha256": "ea31a882c8c0a21deab6aee8629cab035b3edb00838bfa8f7ba03275a0e6c4fb"
     },
     {
       "path": "site/restaurant-waste-spill-comp-log.html",
-      "sha256": "e2e7573ab9500a9cadbd41bdd608eb8d241070d194f081bca57c8bb5dd1b8d4d"
+      "sha256": "17dfc5b581abe1386c98e190364f6a24c1d03906e12fedc778a31129a81fd6bd"
     },
     {
       "path": "site/restaurant-weekly-business-review.html",
-      "sha256": "ff1d86ebf94637d53b8d3250969ed7480f256d0df0d8c650f366b79a5d3be094"
+      "sha256": "795904443f5d6c0e773efcaf2d0f6c8a845e0718833ce260b93e8dcfc5e05fad"
     },
     {
       "path": "site/review-thanks.html",
-      "sha256": "a236dc74ca75625bbc60e33487af9c6d0fd820faa562bc0c69545beb95f8f0d3"
+      "sha256": "0e45b436d958078696bb095ee1ef65d19e8cb06ee5afa84ffc863807eef3acef"
     },
     {
       "path": "site/review.html",
-      "sha256": "994cef0074bda202bdbbae4826a66a5d32e1e4893a5e8f6fe1aa39b3d06e436a"
+      "sha256": "1ba39cf1d0f9dbbffd2827b84348e4283e24bf5881e7a103a89999d185342778"
     },
     {
       "path": "site/robots.txt",
@@ -2634,7 +2646,7 @@
     },
     {
       "path": "site/sales-intelligence-forecasting.html",
-      "sha256": "94d86eea3ccf93e4fcc4d31f44c80709d4fc233a55c56c89c870520dbb0df54d"
+      "sha256": "ccdf9bcdb103c5a4731721a79d71baa10b44d6410475b8b39ccab13f67b520f1"
     },
     {
       "path": "site/sitemap.xml",
@@ -2642,23 +2654,23 @@
     },
     {
       "path": "site/standards-intelligence-manual.html",
-      "sha256": "b91dc439d3ca330750a5e021f55f36efdf85f2713d1eeaa6fc81d0e905b2be1b"
+      "sha256": "d189d376e2744ff551ebdd229d48c3e869cff378a410dd43f9b14cfe7deed338"
     },
     {
       "path": "site/standards-library.html",
-      "sha256": "ace24c6c05b204bcc02fb994e4b1eda136c0311eba93bbfe7f79fb83aeac808f"
+      "sha256": "50f1441b92767a36ce5dbf0665d33d7f87880a24270575851a8bbcf22b38dad1"
     },
     {
       "path": "site/standards.html",
-      "sha256": "c5f43c435fed329cdfdd27fc8c002d7976a942e6fc7b7b88f80ad9c85db1a18f"
+      "sha256": "77acf45fa13981cc82cae50117b4457553837d6df24dcb531b8c4d30d81ff338"
     },
     {
       "path": "site/start-here.html",
-      "sha256": "127e6d58ad0ddea4bf213a8a8751e1a06433d2125ea5e16f09ec4c2ea6e451ea"
+      "sha256": "928c4c1ffd08abd7b578a4b37c40180b51312e81ca31ae80f72f5cb6a538f2b9"
     },
     {
       "path": "site/support.html",
-      "sha256": "a9556055689a2da6a9ecef588854280d5d4fbb7e94c6f0c6bc4adba37d057a70"
+      "sha256": "36f57e46c539f87660b1954ae84dea66cba0d7ef10e433391d63edecaea66eef"
     },
     {
       "path": "site/system-tours.html",
@@ -2734,15 +2746,15 @@
     },
     {
       "path": "site/system.html",
-      "sha256": "0dd8a91358652c27a968b88892c75fe4f6f344f9a5f197c26c98bb30a61833c9"
+      "sha256": "d713b6e01ccf8627a5e14d84b601e3cf21992294c5b88f94b59fd5dbafefef35"
     },
     {
       "path": "site/systems-of-service.html",
-      "sha256": "ceb607a162bc29d88dba15785280120097f3c3113a478f5eed46d3887f305574"
+      "sha256": "16507507671d9c30855b236fe072b7012df6f8778991b42d3ae7911e5b4562da"
     },
     {
       "path": "site/terms.html",
-      "sha256": "2c2184deee7d83694a1b4ed4d386c387680d2f316b6c491a2bb52acbc83f6b2a"
+      "sha256": "002b93da523996ad3c5aa74beda0f29f5cd46e40730d09878b45e33d1b82ce45"
     },
     {
       "path": "site/testing-room-manager.html",
@@ -2754,11 +2766,11 @@
     },
     {
       "path": "site/the-owners-chair.html",
-      "sha256": "6cb729eabe4e621acacf8132e85cb08f98406981f42872ee3fb8796061cd40ba"
+      "sha256": "5c0f8a4d2f523242c5ed944898471e04a8784dbe464adabfc27ccfaf339dd4a5"
     },
     {
       "path": "site/toolkit.html",
-      "sha256": "d2e667be799af323c2410b879fd65f834a471fb9669760ce1ce05c3fc75c2ccc"
+      "sha256": "dbc677404624d156253e5b04eb6457a633526a9cf11277425006bffaf1553858"
     },
     {
       "path": "site/windows-programs.html",
