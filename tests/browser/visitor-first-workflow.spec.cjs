@@ -1,11 +1,19 @@
 const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
 
-test('First visitor can go from homepage through Start Here and Gravity Assist, save work, and return',async({page})=>{
+test('First visitor follows the problem-first route into Gravity Assist, saves work, and returns',async({page})=>{
   await page.goto('/');
   await expect(page.locator('#gravity-first-visit')).toBeHidden();
-  await page.locator('a.btn[href="/start-here"]').first().click();
-  await expect(page).toHaveURL(/\/start-here$/);
+  await page.locator('a.btn[href="#problem-path"]').first().click();
+  await expect(page).toHaveURL(/#problem-path$/);
+  const recurring=page.locator('#problem-path a[href="/operating-systems#implementation-verification"]');
+  await expect(recurring).toBeVisible();
+  await recurring.click();
+  await expect(page).toHaveURL(/\/operating-systems#implementation-verification$/);
+  const assistLink=page.locator('header.site-header #site-nav a[href="/gravity-assist"]');
+  if(!await assistLink.isVisible()) await page.locator('header.site-header [data-menu-toggle]').click();
+  await assistLink.click();
+  await expect(page).toHaveURL(/\/gravity-assist$/);
   const open=page.getByRole('link',{name:'Help Me Choose a Starting Point'});
   await expect(open).toBeVisible();
   await open.click();

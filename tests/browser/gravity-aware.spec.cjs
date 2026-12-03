@@ -1,14 +1,16 @@
 const {test,expect}=require('@playwright/test');
-test('Homepage opens the five-question assessment directly',async({page})=>{
+test('Homepage routes visitors through the problem-first path',async({page})=>{
   await page.goto('/');
-  const link=page.getByRole('link',{name:/Find your weakest system/i});
-  await expect(link).toHaveAttribute('href','/gravity-aware?tool=systems#gravity-quick-tools');
-  if(await page.locator('#gravity-first-visit').isVisible()) await page.getByRole('button',{name:'Enter the Full Site'}).click();
+  const link=page.getByRole('link',{name:'Choose the problem to work on'});
+  await expect(link).toHaveAttribute('href','#problem-path');
   await link.click();
-  await expect(page).toHaveURL(/gravity-aware\?tool=systems#gravity-quick-tools/);
-  await expect(page.locator('#gravity-quick-workspace')).toBeVisible();
-  await expect(page.locator('#gravity-quick-workspace select')).toHaveCount(5);
-  await expect(page.locator('#gravity-quick-workspace #gravity-quick-title')).toHaveText('Five-question system check');
+  await expect(page).toHaveURL(/#problem-path$/);
+  const cards=page.locator('#problem-path .home-problem-card');
+  await expect(cards).toHaveCount(4);
+  await expect(cards.nth(0).locator('a')).toHaveAttribute('href','/operating-systems#implementation-verification');
+  await expect(cards.nth(1).locator('a')).toHaveAttribute('href','/operating-systems#food-cost-inventory');
+  await expect(cards.nth(2).locator('a')).toHaveAttribute('href','/operating-systems#labor-workforce');
+  await expect(cards.nth(3).locator('a')).toHaveAttribute('href','/operating-systems#training-certification');
 });
 test('Assessment analytics tracks actions without collecting individual answers',async({page})=>{
   const events=[];
@@ -64,8 +66,13 @@ test('Site search directs visitors to individual operating-system sections',asyn
   await expect(page.locator('#gravity-site-search-results a',{hasText:'Food Cost, Inventory & Purchasing'})).toHaveAttribute('href','/operating-systems#food-cost-inventory');
 });
 
-test('Main menu routes Free Resources to the download library',async({page})=>{
+test('Main menu sends browsing visitors to the secondary catalog',async({page})=>{
   await page.goto('/');
   const nav=page.locator('header.site-header nav#site-nav');
-  await expect(nav.locator('a[href="/free-resources"]')).toHaveText('Free Resources');
+  const browse=nav.locator('a[href="/#browse-catalog"]');
+  await expect(browse).toHaveText('Browse Catalog');
+  await browse.click();
+  await expect(page).toHaveURL(/#browse-catalog$/);
+  await expect(page.locator('#browse-catalog .home-catalog-links a[href="/books"]')).toHaveCount(1);
+  await expect(page.locator('#browse-catalog .home-catalog-links a[href="/free-resources"]')).toHaveCount(1);
 });

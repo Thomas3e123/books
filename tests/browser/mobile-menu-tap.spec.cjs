@@ -5,7 +5,7 @@ test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
 test('first-time visitors can tap Menu and follow links on two pages', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#gravity-first-visit')).toBeHidden();
-  for (const path of ['/books', '/help-center']) {
+  for (const path of ['/gravity-assist', '/help-center']) {
     const menu = page.locator('header.site-header [data-menu-toggle]');
     await menu.tap();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
@@ -19,8 +19,8 @@ test('visitors can navigate when the menu script is unavailable', async ({ page 
   await page.route('**/assets/js/site.js*', route => route.abort());
   await page.goto('/');
   await expect(page.locator('header.site-header [data-menu-toggle]')).toBeHidden();
-  await page.locator('#site-nav a[href="/books"]').tap();
-  await expect(page).toHaveURL(/\/books$/);
+  await page.locator('#site-nav a[href="/gravity-assist"]').tap();
+  await expect(page).toHaveURL(/\/gravity-assist$/);
 });
 
 test('fresh homepage shows the headline and five-question check with the cookie choice present', async ({page}) => {
@@ -32,8 +32,9 @@ test('fresh homepage shows the headline and five-question check with the cookie 
   await expect(page.getByRole('button',{name:'Decline analytics'})).toBeVisible();
   const hero=page.locator('main .hero');
   await expect(hero.locator('h1')).toBeInViewport({ratio:1});
-  const action=hero.getByRole('link',{name:'Start the five-question check'});
+  const action=hero.getByRole('link',{name:'Choose the problem to work on'});
   await expect(action).toBeInViewport({ratio:1});
   await action.tap();
-  await expect(page.locator('#gravity-quick-form fieldset')).toHaveCount(5);
+  await expect(page.locator('#problem-path .home-problem-card')).toHaveCount(4);
+  await expect(page.locator('#problem-path a[href="/operating-systems#food-cost-inventory"]')).toBeVisible();
 });
