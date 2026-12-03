@@ -135,9 +135,15 @@ function standaloneHtml(systemId) {
     html=html.replace(/<script src="[^"]*workspace-engine\.js" data-workspace-engine><\/script>/,handoffBlock+embedded);
     if (html===before) throw new Error('Could not embed offline engine for '+systemId);
   } else {
-    const before=html;
-    html=html.replace(/<script[^>]*data-handoff-center[^>]*><\/script>/,handoffBlock);
-    if (html===before) throw new Error('Could not embed handoff tool for '+systemId);
+    // GRV-FM's preview already carries the full, current handoff script. Other
+    // offline pages keep an empty placeholder that must be filled at build time.
+    const alreadyEmbedded=html.includes('data-handoff-center')&&
+      html.includes('gravity_workspace_handoff_queue_v1');
+    if(!alreadyEmbedded){
+      const before=html;
+      html=html.replace(/<script[^>]*data-handoff-center[^>]*><\/script>/,handoffBlock);
+      if(html===before)throw new Error('Could not embed handoff tool for '+systemId);
+    }
   }
   return html;
 }
