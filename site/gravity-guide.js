@@ -5,6 +5,40 @@ const norm=s=>(s||'').toLowerCase().replace(/[^a-z0-9&'\-\s]/g,' ').replace(/\s+
 const words=s=>norm(s).split(' ').filter(x=>x.length>2&&!['the','and','for','with','this','that','from','your','you','are','can','how','what','where','need','help'].includes(x));
 try{Object.assign(state,JSON.parse(sessionStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+let collisionFrame=0;
+function overlaps(a,b){return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top}
+function guideOverlapsCard(){
+  if(!launch||launch.hidden||!panel.hidden)return false;
+  const guide=launch.getBoundingClientRect();
+  return Array.from(document.querySelectorAll('.system-card')).some(card=>{
+    const rect=card.getBoundingClientRect();
+    return rect.width>0&&rect.height>0&&rect.bottom>0&&rect.top<innerHeight&&rect.right>0&&rect.left<innerWidth&&overlaps(guide,rect);
+  });
+}
+function updateGuidePosition(){
+  if(!root||!launch||launch.hidden||!panel.hidden){root.classList.remove('gg-avoid-overlap');return}
+  if(!document.querySelector('.system-card')){root.style.left='';root.style.right='';root.style.top='';root.style.bottom='';root.classList.remove('gg-avoid-overlap');return}
+  const header=document.querySelector('.site-header');
+  const top=Math.max(78,(header?header.getBoundingClientRect().bottom:0)+12);
+  const positions=[
+    {left:'',right:'22px',top:'',bottom:'22px'},
+    {left:'22px',right:'',top:'',bottom:'22px'},
+    {left:'',right:'22px',top:top+'px',bottom:''},
+    {left:'22px',right:'',top:top+'px',bottom:''}
+  ];
+  for(const pos of positions){
+    root.style.left=pos.left;root.style.right=pos.right;root.style.top=pos.top;root.style.bottom=pos.bottom;
+    if(!guideOverlapsCard()){root.classList.remove('gg-avoid-overlap');return}
+  }
+  root.classList.add('gg-avoid-overlap');
+}
+function scheduleGuidePosition(){
+  if(collisionFrame)return;
+  collisionFrame=requestAnimationFrame(()=>{collisionFrame=0;updateGuidePosition()});
+}
+window.addEventListener('scroll',scheduleGuidePosition,{passive:true});
+window.addEventListener('resize',scheduleGuidePosition,{passive:true});
+setTimeout(scheduleGuidePosition,0);
 function add(role,text,actions=[],choices=[]){const n=document.createElement('div');n.className='gg-message '+role;const p=document.createElement('p');p.textContent=text;n.appendChild(p);if(actions.length){const d=document.createElement('div');d.className='gg-actions';actions.forEach((a,i)=>{if(!a||!a.url)return;const x=document.createElement('a');x.href=a.url;x.textContent=a.label||'Open';if(i===0)x.className='primary';d.appendChild(x)});n.appendChild(d)}if(choices.length){const d=document.createElement('div');d.className='gg-choices';choices.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>ask(c);d.appendChild(b)});n.appendChild(d)}messages.appendChild(n);requestAnimationFrame(()=>{const b=panel.querySelector('.gg-body');b.scrollTop=b.scrollHeight})}
 const res=id=>db?.resources?.find(r=>r.id===id);
 function resourceScore(r,q){if(!r.public_recommend||!['live','in_development'].includes(r.status))return -99;const nq=norm(q),qw=words(q);let s=0,nm=norm(r.name),pur=norm(r.purpose),kw=(r.keywords||[]).map(norm),tags=(r.tags||[]).map(norm);if(nq===nm)s+=30;if(nq.includes(nm)&&nm.length>5)s+=14;for(const w of qw){if(nm.includes(w))s+=5;if(pur.includes(w))s+=2;if(kw.some(k=>k===w||k.includes(w)))s+=3;if(tags.some(t=>t.includes(w)))s+=3}if(/book|workbook/.test(nq)&&/book|workbook/.test(r.type))s+=4;if(/form|checklist|log|sheet|worksheet/.test(nq)&&/(form|checklist|log|sheet|worksheet)/.test(nm+' '+r.type))s+=5;if(/system/.test(nq)&&r.type==='operating_system')s+=5;return s}
