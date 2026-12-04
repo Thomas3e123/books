@@ -14,7 +14,7 @@
     },
     {
       "path": "site/about.html",
-      "sha256": "11eac0e31362b04724d3b32769717157717c877622bf10b47c60b7c4d2a2e239"
+      "sha256": "ccc1f9002a24d0da497f0ccdd5d3fa694e456934e9ebb06e7212e0160800bd00"
     },
     {
       "path": "site/apps/inventory-center/assets/css/inventory.css",
@@ -390,7 +390,7 @@
     },
     {
       "path": "site/assets/css/system-tours.css",
-      "sha256": "3b3f6b7377f3e27edc81e5cd79a045789ec3f3c16d383404b2cded2391dd9414"
+      "sha256": "7f83b9515eeb7a2fd715bf745452a9748e83a31c31e82e9a4fc97bd91f60e7e0"
     },
     {
       "path": "site/assets/css/testing-room-home.css",
@@ -1798,7 +1798,7 @@
     },
     {
       "path": "site/assets/js/site.js",
-      "sha256": "3025b7da6fbdca163d67b566a263ea908c7ac9fe25f6cf9e5510f7b74b99d800"
+      "sha256": "20a84363dab9289776014d30589e783bbda05d58c26ff7fad83c20c83684e58d"
     },
     {
       "path": "site/assets/js/testing-room.js",
@@ -2138,7 +2138,7 @@
     },
     {
       "path": "site/free-resources.html",
-      "sha256": "16c519006305ee8c0bade2411ceaddec619f1f974065b48b728d45ada7bd26eb"
+      "sha256": "aad6582c1d33767edd1711ceaf5242158548f545daf98b4e90ad7627ff1e6ac8"
     },
     {
       "path": "site/gravity-assist.html",
@@ -2162,7 +2162,7 @@
     },
     {
       "path": "site/gravity-fulfillment-center.html",
-      "sha256": "39396476760086c79141680bc8547486c64c8314fa7bc05cef1253fc6f03e83c"
+      "sha256": "d55f8a731dd8331176b6b7a61c2bfeea69f935d8655b1798690e18501e921f28"
     },
     {
       "path": "site/gravity-fulfillment-personalizer.html",
@@ -2310,7 +2310,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "845b28d520864e64c3d27bd6fbaea6cea73b6ac9e69d3f8ae5f2739cd77d6167"
+      "sha256": "db2b01af2ebf769cb184c5c928df716c2fabfe926a04c6d3ca1de6f43471d5f8"
     },
     {
       "path": "site/installation-improvement.html",
@@ -2330,7 +2330,7 @@
     },
     {
       "path": "site/operating-systems.html",
-      "sha256": "d07ffd73bf3fae1d436267c7f3feeb08693fc0a8760c1211c8d7fb55df54696e"
+      "sha256": "35e1051522fe994666aa0dd7ec301d5b1478b31c60a673bad30c19b812df40fe"
     },
     {
       "path": "site/owner-gm-governance-agreement-pack.html",
@@ -2666,7 +2666,7 @@
     },
     {
       "path": "site/start-here.html",
-      "sha256": "5f3344f5fcfb91bf5020d4cae7b35665aedd9e2383457bc1e0141dfe57460987"
+      "sha256": "6db5072fb6af23eee67ecd79ac348390c6f13ee9baed4108519b15705c3ba33c"
     },
     {
       "path": "site/support.html",
@@ -2774,7 +2774,7 @@
     },
     {
       "path": "site/windows-programs.html",
-      "sha256": "2b5697a7c0de6185c107246b455675ab497af02965da3726eb97cbc5d82a9a06"
+      "sha256": "95f902c57dc359e0dcf96e2e65038dfc9a98f9036662e0ea0dfc764f321492b0"
     },
     {
       "path": "site/work-study-prebeta-build.txt",
