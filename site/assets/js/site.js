@@ -1052,4 +1052,35 @@ document.addEventListener('mouseover',function(e){var a=e.target&&e.target.close
   btn.addEventListener('click',function(){show(panel.hidden)});input.addEventListener('input',render);document.addEventListener('click',function(e){if(!box.contains(e.target))show(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){show(false);btn.focus();}});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+
+ // Keep the floating Guide from covering interactive controls in the current viewport.
+ function syncGuideOverlap(){
+  var root=document.getElementById('gravity-guide-root');
+  var launch=document.getElementById('gravity-guide-launcher');
+  var panel=document.getElementById('gravity-guide-panel');
+  if(!root||!launch)return;
+  if(panel&&!panel.hidden){root.classList.remove('gg-avoid-overlap');return;}
+  var a=launch.getBoundingClientRect(),blocked=false;
+  if(a.width&&a.height){
+   var controls=document.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),select,textarea,button,a[href],summary');
+   controls.forEach(function(el){
+    if(blocked||root.contains(el)||el.disabled||el.closest('[hidden]'))return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.bottom<=0||r.top>=window.innerHeight||r.right<=0||r.left>=window.innerWidth)return;
+    if(a.left<r.right&&a.right>r.left&&a.top<r.bottom&&a.bottom>r.top)blocked=true;
+   });
+  }
+  root.classList.toggle('gg-avoid-overlap',blocked);
+ }
+ var guideOverlapQueued=false;
+ function queueGuideOverlap(){
+  if(guideOverlapQueued)return;
+  guideOverlapQueued=true;
+  requestAnimationFrame(function(){guideOverlapQueued=false;syncGuideOverlap();});
+ }
+ window.addEventListener('scroll',queueGuideOverlap,{passive:true});
+ window.addEventListener('resize',queueGuideOverlap,{passive:true});
+ document.addEventListener('focusin',queueGuideOverlap);
+ document.addEventListener('focusout',queueGuideOverlap);
+ queueGuideOverlap();
 })();
