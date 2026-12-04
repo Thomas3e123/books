@@ -94,7 +94,7 @@
       if (nav.classList.contains('open') && !nav.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1180) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1400) setMenu(false); });
   }
 
   document.querySelectorAll('[data-path-filter]').forEach(function (btn) {
