@@ -354,7 +354,7 @@
     },
     {
       "path": "site/assets/css/gravity-refinement.css",
-      "sha256": "40989d86af318bcddd81f287eccf3e76c345ef82b3a537870c9e3de014a1fd5b"
+      "sha256": "041c056b13027aaebc82b1358fe0537f81ce83f5c9362aa8a3b5050917021234"
     },
     {
       "path": "site/assets/css/gravity-report-reading.css",
@@ -1486,7 +1486,7 @@
     },
     {
       "path": "site/assets/js/gravity-guide-ai.js",
-      "sha256": "80cf81e99854f8f5ef646931f4be21982f341f120120b78c55e5e09799cd37fb"
+      "sha256": "0146614d1d3d5808d80cb58cbac10ac7d78dbbc98b9e8f28917baa61492d1e9b"
     },
     {
       "path": "site/assets/js/gravity-guide-registry.js",

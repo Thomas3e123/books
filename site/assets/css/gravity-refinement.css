@@ -122,3 +122,4 @@ body:has(header.site-header #site-nav) main :is(.btn, .mini-btn):is(a[href], but
 
 /* The offer is stated once above the catalog; remove the repeated promotional block from every file link. */
 #choose .system-card .gravity-download-trust { display: none !important; }
+#choose { scroll-margin-top: 104px; }
