@@ -1000,7 +1000,7 @@ document.addEventListener('mouseover',function(e){var a=e.target&&e.target.close
     var heading = document.querySelector('main h1, #main h1');
     var active = header.querySelector('nav a[aria-current="page"]');
     var name = heading ? heading.textContent.trim() : (active ? active.textContent.trim() : '');
-    var roomNames = {'/gravity-assist':'Gravity Assist','/gravity-shift-lab':'Shift Lab','/gravity-sop-foundry':'SOP Foundry','/gravity-inventory-center':'Inventory Center','/gravity-work-study-lab':'Work Study Lab','/gravity-recipe-works':'Recipe Works','/gravity-aware':'Gravity Aware'};
+    var roomNames = {'/gravity-assist':'Gravity Assist','/gravity-shift-lab':'Shift Lab','/gravity-sop-foundry':'SOP Foundry','/gravity-inventory-center':'Inventory Center','/gravity-work-study-lab':'Work Study Lab','/gravity-recipe-works':'Recipe Works','/gravity-aware':'Gravity Aware','/pilot-room':'Pilot Room'};
     name = roomNames[path] || name.replace(/^The Gravity (Restaurant )?/i, '').replace(/^Gravity /i, '');
     if (!name || name.length > 65) name = path.split('/').filter(Boolean).pop().replace(/[-_]/g, ' ');
     var inner = header.querySelector('.header-inner');
