@@ -109,6 +109,10 @@ body:has(header.site-header #site-nav) main :is(.btn, .mini-btn):is(a[href], but
 .gg-launcher-title { font-size: 15px; }
 .gg-launcher-subtitle { font-size: 11px; }
 .gravity-guide-root.gg-avoid-overlap .gravity-guide-launcher { visibility: hidden; pointer-events: none; }
+@media (min-width: 761px) and (max-width: 1400px) {
+  .ga-worknav { gap: 5px; }
+  .ga-worknav a { padding: 8px 10px; font-size: 12px; }
+}
 .page-hero .gravity-download-trust, .hero .gravity-download-trust, .section.dark .gravity-download-trust, .systems-hero .gravity-download-trust,
 .page-hero .gravity-download-trust strong, .hero .gravity-download-trust strong, .section.dark .gravity-download-trust strong, .systems-hero .gravity-download-trust strong {
   color: #f4ecdf !important;

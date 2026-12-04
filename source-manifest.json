@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 31624)
+Total output lines: 3000
+
 {
   "files": [
     {
@@ -354,7 +357,7 @@
     },
     {
       "path": "site/assets/css/gravity-refinement.css",
-      "sha256": "041c056b13027aaebc82b1358fe0537f81ce83f5c9362aa8a3b5050917021234"
+      "sha256": "b532ab174a53334eed7f6285f9b7b4ad1947ad9a27e8014c296f93b696a2c635"
     },
     {
       "path": "site/assets/css/gravity-report-reading.css",
@@ -1310,163 +1313,7 @@
     },
     {
       "path": "site/assets/images/manager-readiness-owner-gm-instructor-cover.png",
-      "sha256": "d4db1c34e313874f7ee70cc3be6acca5913833f095fe44d74771018cd9261ff7"
-    },
-    {
-      "path": "site/assets/images/manager-readiness-trainee-workbook-cover.png",
-      "sha256": "c836901aee43454125303b63a639936ab93144b1b3a4978105d65ce17d8740aa"
-    },
-    {
-      "path": "site/assets/images/overview-v1-8/page-01.webp",
-      "sha256": "02a8b7e89cf76674ad17a484d2e27d2498f5dea4527953dd30892092d3dcc712"
-    },
-    {
-      "path": "site/assets/images/overview-v1-8/page-03.webp",
-      "sha256": "814db4aad3d0a25ae0e6d03dcd5f113ba717f514fdac667833b3120b7fafdb55"
-    },
-    {
-      "path": "site/assets/images/overview-v1-8/page-05.webp",
-      "sha256": "472bf1fa6e16f74ed3d50a92ea800bafd23e432d5e21a96bed790def91d6b684"
-    },
-    {
-      "path": "site/assets/images/overview-v1-8/page-07.webp",
-      "sha256": "0cb414da1434b2e92eb7d177bc4a1ccb8b020c53f9b2345f040cef3f2056be81"
-    },
-    {
-      "path": "site/assets/images/owners-chair-site-cover-elite-20260813.jpg",
-      "sha256": "cf130851bf2ab1c499cd4c007d95aaad06ed4d2bb1ea8e39a53fa506994af028"
-    },
-    {
-      "path": "site/assets/images/report-approved-masthead.webp",
-      "sha256": "9448d065186ccdd1e6f656e73c07e00c1be5441addbb517ca5acce343d330ede"
-    },
-    {
-      "path": "site/assets/images/report-compact-gr-icon.webp",
-      "sha256": "bdea9ef2c2640107a80517453e178242919520a899effcd3a13f09efb9afc567"
-    },
-    {
-      "path": "site/assets/images/report-editorial-masthead.svg",
-      "sha256": "b5ebc90e15dd27eebcf5b9474af2caa65bbe6d5cf98623bcaa0950bc3adb805c"
-    },
-    {
-      "path": "site/assets/images/report-editorial-monogram.svg",
-      "sha256": "341664a0e0f247de0e19645c2b4ce62e5b8008372ae64359ee52782434c1bca4"
-    },
-    {
-      "path": "site/assets/images/report-favicon-96.png",
-      "sha256": "8c2d746d40c9bf56bf9c8b514a6c7ac1f80372875e87a133f76b47e684098572"
-    },
-    {
-      "path": "site/assets/images/report-full-gold-emblem.webp",
-      "sha256": "8750cbd33edea314fc90eddaa026f881953ba030101ad6bf588ad97fb752db1f"
-    },
-    {
-      "path": "site/assets/images/report-social-preview.jpg",
-      "sha256": "fe1ff6dcd7907942fc0c0f1916b08b7c4a19115f88456b208744039df9f65b39"
-    },
-    {
-      "path": "site/assets/images/shift-lab-icon-192.png",
-      "sha256": "696f9810a7a7a65b85aae95001e53af78c4494699f66936b6bc9c4423007a472"
-    },
-    {
-      "path": "site/assets/images/shift-lab-icon-512.png",
-      "sha256": "44ba631c1c99a1effcaac5407df690e38c9e4fd070973c7bb72f9598b46e5a07"
-    },
-    {
-      "path": "site/assets/images/square-support-qr-code-600.png",
-      "sha256": "4465db310f5868b1a04f69b220a7b50b4e408aa16210d347a1327a9587456374"
-    },
-    {
-      "path": "site/assets/images/system-art/cash-loss-prevention-2026-08-28.jpg",
-      "sha256": "e5a4b1cd83263f3c510ae551b25da3c3310ddf8554182cbbd7952435103012b2"
-    },
-    {
-      "path": "site/assets/images/system-art/facilities-maintenance-2026-08-28.jpg",
-      "sha256": "6be10541edd8462d88c4795f686424f19f9d34c084d95172d3b5906cad2e52ba"
-    },
-    {
-      "path": "site/assets/images/system-art/food-cost-inventory-2026-08-28.jpg",
-      "sha256": "e2d139c36ed4d55154aadafbe080425cabb2cce06b84058ae7ba8f624a2e59b6"
-    },
-    {
-      "path": "site/assets/images/system-art/food-safety-sanitation-2026-08-28.jpg",
-      "sha256": "58f7e36816ef5bbd3db57049e5752f334a5c02f1bf6b174b511de5c3367f20a4"
-    },
-    {
-      "path": "site/assets/images/system-art/growth-sales-2026-08-28.jpg",
-      "sha256": "648cdd992bec276fb350e026fd9c6cc5a8fdd585f2c1c34472370e4eb4cb63fe"
-    },
-    {
-      "path": "site/assets/images/system-art/guest-relationship-retention-2026-08-28.jpg",
-      "sha256": "613d45655fa7ab2c184437d0fef7ba19f13ee96fe3cabc9877e4014a1caa9cf9"
-    },
-    {
-      "path": "site/assets/images/system-art/hiring-retention-2026-08-28.jpg",
-      "sha256": "34a65e3851f574bbb71de44dacbc0bf3bb612e70bd6b6e27890e4df7af7994b8"
-    },
-    {
-      "path": "site/assets/images/system-art/implementation-verification-2026-08-28.jpg",
-      "sha256": "ffb3b0f674470ba7d78b8bc72d4ac75de71920668839ef7c5614fa5925012681"
-    },
-    {
-      "path": "site/assets/images/system-art/labor-workforce-2026-08-28.jpg",
-      "sha256": "571fada80aea5127f4dd02cf3226a1b356b233b6c5502e3c07a92e35c262b120"
-    },
-    {
-      "path": "site/assets/images/system-art/manager-development-2026-08-28.jpg",
-      "sha256": "0a0ec4e0e96973dac83a32e93f373678cfee9a1fd436d7228188b5fbccaf97e0"
-    },
-    {
-      "path": "site/assets/images/system-art/performance-profitability-2026-08-28.jpg",
-      "sha256": "5dd96eacd24bce0ca0a416fc5cefd1f1e59dc18d7222c9a074a3269cf707193c"
-    },
-    {
-      "path": "site/assets/images/system-art/risk-continuity-2026-08-28.jpg",
-      "sha256": "4627e05133f96cd5e92ac81f88fff48154be71483eb0cb412fc5a4895ed1e6ad"
-    },
-    {
-      "path": "site/assets/images/system-art/sales-intelligence-2026-08-28.jpg",
-      "sha256": "be0b1585eb8dd2d1ae2bf3e889b5c9da9efb93ac8a8511dc5ac787751b5516f0"
-    },
-    {
-      "path": "site/assets/images/system-art/standards-intelligence-2026-08-28.jpg",
-      "sha256": "54a85247a222006b2c9c907c052025844b8bc8abcd30eb2e75eb59867614209d"
-    },
-    {
-      "path": "site/assets/images/system-art/training-certification-2026-08-28.jpg",
-      "sha256": "549b7ef246994a853646d6b0eab55da097dd71cbda85984f8f766db505fb593c"
-    },
-    {
-      "path": "site/assets/images/thomas-butler-author-portrait-quiet-gravity.webp",
-      "sha256": "406fe94ad2e56d6d45d77dbb5b8dcf622f58228f5fe53ea2d43cd33bf098c91f"
-    },
-    {
-      "path": "site/assets/js/QR_ENCODER_LICENSE.txt",
-      "sha256": "c62e242d0701d393efbcd32f35cbd2077bb4856768f0f94f5df62f251e7660bc"
-    },
-    {
-      "path": "site/assets/js/ai-prompt-search.js",
-      "sha256": "b0b37eb0a008087d9db1be023217d19d83a22e5fed25c1e0a223f0465a9168f2"
-    },
-    {
-      "path": "site/assets/js/book-reader.js",
-      "sha256": "498b1e87f22d6eb0696d39fd740ca6c8a95161ae41468823fb0af39e4dc215e2"
-    },
-    {
-      "path": "site/assets/js/facilities-house-pilot.js",
-      "sha256": "55ae361694b6bb0c04b5accec961fe2e275045bd9987f75d4d89b9072b25a256"
-    },
-    {
-      "path": "site/assets/js/gravity-aware-study.js",
-      "sha256": "ebe62879adadbe45a5fd7ea21380826e13304cf7b51d7ec2676845119a22fa61"
-    },
-    {
-      "path": "site/assets/js/gravity-aware.js",
-      "sha256": "b38a060c7984e5ae990d1462d97ccffed46226a6b84a67df57ce786f001182c5"
-    },
-    {
-      "path": "site/assets/js/gravity-cloud-vault-v1.js",
-      "sha256": "b57de4dab1b4fe9660f2279b05b41b928ea95128e40d864d5b67675312c8426a"
+      "sha256": "d4db1c34e313874f7ee70cc3be6acc…1624 tokens truncated…b928ea95128e40d864d5b67675312c8426a"
     },
     {
       "path": "site/assets/js/gravity-cookie-choice.js",
