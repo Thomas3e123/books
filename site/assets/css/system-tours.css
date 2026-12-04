@@ -17,6 +17,6 @@
 .system-tour-page .tour-card h3{margin:0 0 7px;font:700 1.25rem/1.3 Georgia,serif}
 .system-tour-page .tour-card p{line-height:1.6}
 .system-tour-page .tour-card .system-tour-video{margin-top:12px}
-.system-tour-page a{color:#654d22;text-underline-offset:3px}
+.system-tour-page main a{color:#654d22;text-underline-offset:3px}
 .system-tour-page .tour-back{display:inline-block;margin-top:20px;color:#fff;font-weight:700}
 @media(max-width:700px){.system-tour-page .tour-grid{grid-template-columns:1fr}.system-tour-feature>.container,.system-tour-feature>.tour-inner,.system-tour-page .tour-wrap{width:min(100% - 24px,1120px)}.system-tour-feature .system-tour-video{border-radius:8px}}
