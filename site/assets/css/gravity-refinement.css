@@ -70,3 +70,52 @@ body:has(header.site-header #site-nav) main :is(.btn, .mini-btn):is(a[href], but
 .gravity-web-manual table { width: 100%; border-collapse: collapse; margin-block: 1rem; }
 .gravity-web-manual th, .gravity-web-manual td { padding: .5rem; text-align: left; vertical-align: top; border-bottom: 1px solid #c9c1b7; overflow-wrap: anywhere; }
 .home-problem-path{background:#f4f0e8;border-block:1px solid #dfd4c1}.home-problem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.home-problem-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px;border:1px solid #d8ccb8;border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(32,29,24,.05)}.home-problem-card h3{margin:0;font:700 1.35rem/1.2 Georgia,"Times New Roman",serif;color:#24211d}.home-problem-card p{margin:0 0 5px;color:#5d554a;line-height:1.5}.home-problem-card .btn{margin-top:auto}.home-problem-method{max-width:850px;margin:22px auto 0;color:#4e473d;text-align:center;font-weight:600;line-height:1.6}.home-catalog{padding-block:34px}.home-catalog .section-head{margin-bottom:16px}.home-catalog-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid #d9d0c1;border-bottom:1px solid #d9d0c1;padding:14px 0}.home-catalog-links a{padding:8px 10px;color:#665332;font-weight:700;text-align:center;text-decoration:underline;text-underline-offset:3px}.home-catalog-links a:hover,.home-catalog-links a:focus{color:#312617}.home-catalog-links a:focus-visible{outline:3px solid #9a7842;outline-offset:3px}@media(max-width:700px){.home-problem-grid{grid-template-columns:1fr}.home-catalog-links{grid-template-columns:repeat(2,minmax(0,1fr))}.home-problem-card{padding:19px}}
+
+
+/* Cross-page visual polish: responsive navigation, readable access notes, and a non-obstructive guide. */
+@media (max-width: 1400px) {
+  header.site-header .menu-toggle { display: inline-flex; }
+  header.site-header #site-nav {
+    position: absolute; left: 20px; right: 20px; top: calc(100% + 10px);
+    display: none; flex-direction: column; align-items: stretch; gap: 4px;
+    max-height: calc(100vh - 120px); overflow-y: auto; padding: 14px;
+    border: 1px solid rgba(201, 151, 43, .36); border-radius: 16px;
+    background: #07111f; box-shadow: 0 20px 48px rgba(0, 0, 0, .36); z-index: 80;
+  }
+  header.site-header #site-nav.open { display: flex; }
+  header.site-header #site-nav a { width: 100%; white-space: normal; line-height: 1.35; padding: 10px 12px; border-radius: 9px; }
+  header.site-header #site-nav a:hover, header.site-header #site-nav a:focus-visible { background: rgba(255, 255, 255, .08); }
+}
+@media (max-width: 1400px) {
+  header.site-header:not([data-menu-ready]) .header-inner { flex-wrap: wrap; }
+  header.site-header:not([data-menu-ready]) .menu-toggle { display: none; }
+  header.site-header:not([data-menu-ready]) #site-nav {
+    display: flex; position: static; flex: 1 1 100%; flex-flow: row nowrap; gap: .75rem;
+    min-width: 0; max-width: 100%; overflow-x: auto; padding: .5rem;
+  }
+  header.site-header:not([data-menu-ready]) #site-nav a { flex: none; width: auto; }
+}
+@media (min-width: 1401px) {
+  header.site-header .header-inner { gap: 16px; }
+  header.site-header #site-nav {
+    flex: 1 1 auto; min-width: 0; max-width: none; flex-wrap: nowrap;
+    justify-content: flex-end; gap: clamp(9px, .85vw, 14px);
+    font-size: clamp(.76rem, .78vw, .9rem);
+  }
+  header.site-header #site-nav a { white-space: nowrap; }
+}
+.gravity-guide-root { z-index: 120; }
+.gravity-guide-launcher { min-width: 0; max-width: calc(100vw - 32px); padding: 10px 14px; box-shadow: 0 10px 28px rgba(32, 29, 24, .16); }
+.gg-launcher-title { font-size: 15px; }
+.gg-launcher-subtitle { font-size: 11px; }
+.gravity-guide-root.gg-avoid-overlap .gravity-guide-launcher { visibility: hidden; pointer-events: none; }
+.page-hero .gravity-download-trust, .hero .gravity-download-trust, .section.dark .gravity-download-trust, .systems-hero .gravity-download-trust,
+.page-hero .gravity-download-trust strong, .hero .gravity-download-trust strong, .section.dark .gravity-download-trust strong, .systems-hero .gravity-download-trust strong {
+  color: #f4ecdf !important;
+}
+.page-hero .trust-price, .hero .trust-price, .section.dark .trust-price, .systems-hero .trust-price { color: #f0d285 !important; }
+@media (max-width: 640px) {
+  .gravity-guide-launcher { width: auto; }
+  .gravity-guide-root { left: auto; right: 10px; bottom: 10px; }
+  .gg-launcher-title { font-size: 14px; }
+}
