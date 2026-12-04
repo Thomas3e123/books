@@ -1798,7 +1798,7 @@
     },
     {
       "path": "site/assets/js/site.js",
-      "sha256": "20a84363dab9289776014d30589e783bbda05d58c26ff7fad83c20c83684e58d"
+      "sha256": "c15389c58e558dc6e167e8f4ad33346c89c3f58aa6bb8c27fd7b382e36062cbe"
     },
     {
       "path": "site/assets/js/testing-room.js",
@@ -2138,7 +2138,7 @@
     },
     {
       "path": "site/free-resources.html",
-      "sha256": "aad6582c1d33767edd1711ceaf5242158548f545daf98b4e90ad7627ff1e6ac8"
+      "sha256": "0d329ebe526b2732871e62ba95b56ff9b6aefef3f466f20c4802af22067f2c50"
     },
     {
       "path": "site/gravity-assist.html",
@@ -2330,7 +2330,7 @@
     },
     {
       "path": "site/operating-systems.html",
-      "sha256": "35e1051522fe994666aa0dd7ec301d5b1478b31c60a673bad30c19b812df40fe"
+      "sha256": "d347da0aff643f2668824037f8861ca15529dbee55580911152c6726e1f7aee8"
     },
     {
       "path": "site/owner-gm-governance-agreement-pack.html",
