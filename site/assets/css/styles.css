@@ -2964,6 +2964,12 @@ body {
   }
 }
 
+/* Keep the complete public menu on one line on common laptop-width screens. */
+@media (min-width: 1181px) and (max-width: 1400px) {
+  header.site-header .header-inner { gap: 16px; }
+  header.site-header #site-nav { column-gap: 10px; }
+}
+
 /* Gravity workspace Knowledge Center overview: balanced layout. */
 #gravity-customer-machines .knowledge-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
