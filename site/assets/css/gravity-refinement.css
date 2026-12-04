@@ -119,3 +119,6 @@ body:has(header.site-header #site-nav) main :is(.btn, .mini-btn):is(a[href], but
   .gravity-guide-root { left: auto; right: 10px; bottom: 10px; }
   .gg-launcher-title { font-size: 14px; }
 }
+
+/* The offer is stated once above the catalog; remove the repeated promotional block from every file link. */
+#choose .system-card .gravity-download-trust { display: none !important; }
