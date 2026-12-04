@@ -2426,11 +2426,11 @@
     },
     {
       "path": "site/restaurant-employee-schedule-publishing-guide.html",
-      "sha256": "5b972cd1d87cad64b12deade60acecdd5ae5aa188c6a326a659d1f29870f7813"
+      "sha256": "1fc4d05b5537e278a8402c2175f7bb25954a32e4a6a17ecce3e6fc9927fec245"
     },
     {
       "path": "site/restaurant-employee-training-acknowledgment-qualification-guide.html",
-      "sha256": "1867ea39001f2d14b8b36ed5bd5983162f64e51546d165a9fd994b553d17b387"
+      "sha256": "240ab2c3e79915d2fe40bd0a46b2c6622f3b4573d3ee44d0a7241f78a5bc22fb"
     },
     {
       "path": "site/restaurant-employee-training-checklist.html",
@@ -2474,11 +2474,11 @@
     },
     {
       "path": "site/restaurant-inventory-barcode-local-purchasing-guide.html",
-      "sha256": "e6068c7fcfa8fafcec503ceaf7e1760b798439e400694238b9b98cb3838899f1"
+      "sha256": "9d95723be117ee48419090f511a68bcc9e215ac1e936c485106796b79c5c71d8"
     },
     {
       "path": "site/restaurant-inventory-count-variance-backup-guide.html",
-      "sha256": "998950fd6454a32286e02e86b094f4ccaa5e0e603dfe35c00a62e6e9377a262c"
+      "sha256": "c381aa6d1ec307bd926134c17f5ae7a9922d8f9730ca2775308e05d9eddd100d"
     },
     {
       "path": "site/restaurant-inventory-par-worksheet.html",
@@ -2486,7 +2486,7 @@
     },
     {
       "path": "site/restaurant-inventory-setup-workflow-guide.html",
-      "sha256": "dcec3e48d15f4cca4305562171b29d7910568105606998593223334ebaa758b2"
+      "sha256": "01d03a4d8b09f71a538406a9fa7b486d92600fdbe6609a7cfbfd492d06dc9c45"
     },
     {
       "path": "site/restaurant-inventory-waste-control.html",
@@ -2546,7 +2546,7 @@
     },
     {
       "path": "site/restaurant-operational-poster-qr-guide.html",
-      "sha256": "325d8708b1e2a225e65094d850655c614acf8dba49ca63b56e5db52b102aac12"
+      "sha256": "8076957a486e260375ddf3f83b91bf5179094e235678c1a0113e866fd6f8c338"
     },
     {
       "path": "site/restaurant-portion-control-food-cost.html",
@@ -2574,7 +2574,7 @@
     },
     {
       "path": "site/restaurant-schedule-validation-conflict-overtime-guide.html",
-      "sha256": "6b1822ded4d3c66cdd380379572c8ba6796cc1a643b5a823b4ed45ef5c52963e"
+      "sha256": "1870c6c0ca26f43754ccec663784eb524463e6492a9ae2804bbb31989ecdf073"
     },
     {
       "path": "site/restaurant-server-side-work-checklist.html",
@@ -2594,7 +2594,7 @@
     },
     {
       "path": "site/restaurant-sop-revision-control-guide.html",
-      "sha256": "a70a04715953a8e140b83996063a12d6473c00c292c497b8af98aa3dac39eb9d"
+      "sha256": "f267b431c97ad5fe86223138f41dee6882fbcfd7283e2d8b8f905649528380da"
     },
     {
       "path": "site/restaurant-sop-station-operations-builder.html",
@@ -2606,7 +2606,7 @@
     },
     {
       "path": "site/restaurant-sop-training-retraining-guide.html",
-      "sha256": "8246747d36c9fa508ec8fbe4f4a6e6025871d404ed16282bc76175d959e3c4fd"
+      "sha256": "aa12e762627aef77c37597d9efb5cb31aafbc2d7dd6d624edae55c75603aac23"
     },
     {
       "path": "site/restaurant-staff-scheduling-guide.html",
