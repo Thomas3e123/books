@@ -44,7 +44,7 @@ for (const p of pages) {
 // Protect the previously repaired navigation and download-host links.
 // Controlled staging QA deployment requested on 2026-10-23; production remains untouched.
 const navPages = [
-  'index.html','start-here.html','books.html','contact.html','gravity-assist.html','register.html',
+  'start-here.html','books.html','contact.html','gravity-assist.html','register.html',
   'windows-programs.html','gravity-sop-foundry.html','gravity-shift-lab.html',
   'gravity-inventory-center.html','gravity-work-study-lab.html'
 ];
@@ -58,6 +58,12 @@ for (const file of navPages) {
     assert(count === 1, 'Expected exactly one ' + route + ' link on ' + file + ', found ' + count);
   }
   assert(!body.includes('https://gravity-leadership-system.netlify.app/assets/downloads/windows/manuals/current/'), 'Windows manual links must be relative on ' + file);
+}
+
+// The homepage uses a problem-led entry layout instead of the full global menu.
+// Keep its Windows and Testing Room actions available without requiring them in that menu.
+for (const route of ['/windows-programs','/testing-room']) {
+  assert(homepage.includes('href="' + route + '"'), 'Missing homepage action for ' + route);
 }
 
 // Verify local book/Windows downloads resolve on the packaged staging site.
