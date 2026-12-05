@@ -44,7 +44,7 @@ jobs:
           const assessmentCount=n(start,'id="gravity-ai-assessment-title"');
           assert(assessmentCount<=1,'Assessment section must be unique');
           const internalAssessment=fs.readFileSync('docs/gravity-ai-mode-conversation-operational-audit-2026-10-27.md','utf8');
-          assert(internalAssessment.includes('research / product QA backlog — **not published**'),'Internal assessment publication status changed');
+          assert(internalAssessment.includes('research / product QA backlog — **not published, no settings or existing customer data changed**'),'Internal assessment publication status changed');
           assert(internalAssessment.includes('do not republish it wholesale'),'Internal AI conversation handling changed');
           const publicFiles=fs.readdirSync('build/gravity-production',{recursive:true});
           assert(!publicFiles.some(file=>file.endsWith('gravity-ai-mode-conversation-operational-audit-2026-10-27.md')),'Unpublished internal assessment must never enter the public package');
