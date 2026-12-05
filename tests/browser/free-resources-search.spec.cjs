@@ -47,7 +47,7 @@ test('resource category shortcuts take visitors straight to the right catalog se
  const destinations=[
   ['15 Operating Systems','#all-operating-systems'],
   ['Books & Workbooks','#completed-book-downloads'],
-  ['Guides & Downloads','#complete-book-list'],
+  ['Guides & Downloads','#guides-and-downloads'],
   ['Improvement Plans','#free-improvement-plans']
  ];
  for(const [label,href] of destinations){
@@ -58,4 +58,7 @@ test('resource category shortcuts take visitors straight to the right catalog se
  await nav.getByRole('link',{name:'Books & Workbooks'}).click();
  await expect(page).toHaveURL(/#completed-book-downloads$/);
  await expect(page.locator('#completed-book-downloads')).toBeVisible();
+ await nav.getByRole('link',{name:'Guides & Downloads'}).click();
+ await expect(page).toHaveURL(/#guides-and-downloads$/);
+ await expect(page.locator('#guides-and-downloads')).toBeVisible();
 });

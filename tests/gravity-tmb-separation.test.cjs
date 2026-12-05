@@ -69,9 +69,9 @@ test('New Inventory Windows builds reject publisher-site links in packaged app H
 
 test('Windows page removes stale October downloads and directs ordinary work to Gravity Assist',()=>{
  const html=read('site/windows-programs.html');
- assert.ok(html.includes('Windows download advisory — November 2026'));
+ assert.ok(html.includes('Windows download advisory'));
  assert.ok(html.includes('Older October Windows downloads have been removed from this page'));
- assert.ok(html.includes('current November previews below are optional unsigned test builds'));
+ assert.ok(html.includes('The previews below are the latest available optional unsigned test builds'));
  assert.ok(!html.includes('releases/download/windows-beta-2026-10-13/'));
  assert.ok(html.includes('href="/gravity-assist"'));
  assert.ok(html.includes('https://gravityleadershipsystem.com/windows-programs'));
