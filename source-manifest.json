@@ -354,7 +354,7 @@
     },
     {
       "path": "site/assets/css/gravity-refinement.css",
-      "sha256": "b532ab174a53334eed7f6285f9b7b4ad1947ad9a27e8014c296f93b696a2c635"
+      "sha256": "992ffdd78749e3602b609efb0d9d1f1721379653d5b87ef4578f92236365ffc2"
     },
     {
       "path": "site/assets/css/gravity-report-reading.css",
@@ -2138,7 +2138,7 @@
     },
     {
       "path": "site/free-resources.html",
-      "sha256": "0d329ebe526b2732871e62ba95b56ff9b6aefef3f466f20c4802af22067f2c50"
+      "sha256": "1bb1e734697186fc9ed6df1eb6e1a3830302e83271100d4ffa6287ceb4b0a6ef"
     },
     {
       "path": "site/gravity-assist.html",

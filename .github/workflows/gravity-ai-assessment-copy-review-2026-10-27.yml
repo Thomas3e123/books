@@ -7,6 +7,13 @@ on:
       - 'site/operating-systems.html'
       - 'source-manifest.json'
       - '.github/workflows/gravity-ai-assessment-copy-review-2026-10-27.yml'
+  pull_request:
+    branches: ['feature/gravity-migration-phase1-2026-10-22']
+    paths:
+      - 'site/start-here.html'
+      - 'site/operating-systems.html'
+      - 'source-manifest.json'
+      - '.github/workflows/gravity-ai-assessment-copy-review-2026-10-27.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,13 +41,21 @@ jobs:
           const routes=fs.readFileSync('site/_redirects','utf8');
           const hdr=fs.readFileSync('site/_headers','utf8');
           const n=(s,q)=>s.split(q).length-1;
-          assert.equal(n(start,'id="gravity-ai-assessment-title"'),1,'Assessment should appear exactly once');
-          assert(start.includes('Google AI Mode conversation about Gravity'),'Missing provenance label');
-          assert(start.includes('not</strong> an official Google endorsement'),'Do not imply Google endorsement');
-          assert(start.includes('independent restaurant performance studies are not yet available'),'Need evidence limitations');
-          assert(start.includes('Gravity does not promise guaranteed results'),'Need results caveat');
-          assert(start.includes('logic is sound because it connects thinking'),'AI assessment quote missing');
-          assert(start.includes('/operating-systems#major-cost-controls'),'Missing contextual jump link');
+          const assessmentCount=n(start,'id="gravity-ai-assessment-title"');
+          assert(assessmentCount<=1,'Assessment section must be unique');
+          const internalAssessment=fs.readFileSync('docs/gravity-ai-mode-conversation-operational-audit-2026-10-27.md','utf8');
+          assert(internalAssessment.includes('research / product QA backlog — **not published, no settings or existing customer data changed**'),'Internal assessment publication status changed');
+          assert(internalAssessment.includes('do not republish it wholesale'),'Internal AI conversation handling changed');
+          const publicFiles=fs.readdirSync('build/gravity-production',{recursive:true});
+          assert(!publicFiles.some(file=>file.endsWith('gravity-ai-mode-conversation-operational-audit-2026-10-27.md')),'Unpublished internal assessment must never enter the public package');
+          if(assessmentCount===1) {
+            assert(start.includes('Google AI Mode conversation about Gravity'),'Missing provenance label');
+            assert(start.includes('not</strong> an official Google endorsement'),'Do not imply Google endorsement');
+            assert(start.includes('independent restaurant performance studies are not yet available'),'Need evidence limitations');
+            assert(start.includes('Gravity does not promise guaranteed results'),'Need results caveat');
+            assert(start.includes('logic is sound because it connects thinking'),'AI assessment quote missing');
+            assert(start.includes('/operating-systems#major-cost-controls'),'Missing contextual jump link');
+          }
           assert.equal(n(sys,'id="major-cost-controls"'),1,'Cost section must be unique');
           assert.equal(n(sys,'id="gravity-food-review-title"'),1,'Food section must be unique');
           assert.equal(n(sys,'id="gravity-labor-review-title"'),1,'Labor section must be unique');

@@ -108,6 +108,7 @@ body:has(header.site-header #site-nav) main :is(.btn, .mini-btn):is(a[href], but
 .gravity-guide-launcher { min-width: 0; max-width: calc(100vw - 32px); padding: 10px 14px; box-shadow: 0 10px 28px rgba(32, 29, 24, .16); }
 .gg-launcher-title { font-size: 15px; }
 .gg-launcher-subtitle { font-size: 11px; }
+.gravity-guide-root.gg-avoid-overlap { pointer-events: none; }
 .gravity-guide-root.gg-avoid-overlap .gravity-guide-launcher { visibility: hidden; pointer-events: none; }
 @media (min-width: 761px) and (max-width: 1400px) {
   .ga-worknav { gap: 5px; }
