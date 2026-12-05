@@ -222,7 +222,7 @@
     },
     {
       "path": "site/_redirects",
-      "sha256": "8ae1559d426c4236eb34a255d7a195ffae2a0aee404cd95eb0caf23f237b8b29"
+      "sha256": "2281e78ab5c9c7019186974549af811f010196be435c3fa417fdeb6106211994"
     },
     {
       "path": "site/404.html",
@@ -2578,7 +2578,7 @@
     },
     {
       "path": "site/pilot-room.html",
-      "sha256": "123223e437e32509739cb0f7a3ac1ff5f57ce16738207aa38879931ea08d2aec"
+      "sha256": "1fc596748312d7c6b16af9d5456cc5c0b08f431f21d830e47ea7715886fa4143"
     },
     {
       "path": "site/privacy.html",
