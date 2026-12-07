@@ -2125,6 +2125,10 @@
       "sha256": "7355d8976e07fe8f3266b5e12b75e48c73eb76f87521e96313159aed5b91e7bd"
     },
     {
+      "path": "site/control-room/index.html",
+      "sha256": "0a32768758d14a1d7d87970831852e7167f2b02ea8c2fa8311c17a6fa1b8b083"
+    },
+    {
       "path": "site/cookies.html",
       "sha256": "bb9d6f980fbb1397805b0b7ccdeba07493d0492e0cf8c983104850df4d214fe3"
     },
@@ -3043,10 +3047,6 @@
     {
       "path": "package-lock.json",
       "sha256": "0decbfce82bdc637061d2d188c67b2a4d30035668e9ff8e61f8d5b20aa52f12e"
-    },
-    {
-      "path": "site/control-room/index.html",
-      "sha256": "0a32768758d14a1d7d87970831852e7167f2b02ea8c2fa8311c17a6fa1b8b083"
     }
   ]
 }
