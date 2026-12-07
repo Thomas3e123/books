@@ -1510,7 +1510,7 @@
     },
     {
       "path": "site/assets/js/gravity-quick-tools.js",
-      "sha256": "3f702538dec3df54f3d4fba97618b4802cebe94115c8853ec6727e1ca48a9ed7"
+      "sha256": "93516c9360bafdd10c7acb862f226fb5f05106f68ca1c8dbdea3f58d2e2ffd39"
     },
     {
       "path": "site/assets/js/gravity-report-reading.js",
@@ -2146,7 +2146,7 @@
     },
     {
       "path": "site/gravity-aware.html",
-      "sha256": "21da065120f6b1f44b43ebbadc26771e2580b241bcd1baecf18347f7ecd31034"
+      "sha256": "05fef5b5245292b5819064d5e25dcc2893fcc7009bdc96fa32a836a2c86b732e"
     },
     {
       "path": "site/gravity-cloud-vault.html",
@@ -2310,7 +2310,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "7086b242371a53f5028f23c18f0d43c6b9943eb77328061fe49c1d4abd6bfe04"
+      "sha256": "0a7803eaec84ecfefc4021320ca77addf2f898e2883446ebc92c003f821d42e1"
     },
     {
       "path": "site/installation-improvement.html",
@@ -2438,7 +2438,7 @@
     },
     {
       "path": "site/releases.html",
-      "sha256": "0dba7b1ca682154c96dbc25c1ef24987b8b6deeafce0838d09d62bea8f96d89e"
+      "sha256": "44ad53fcfc4fcf292ed05f381517ac9bb18a436ea90263d03849b13a2f718edb"
     },
     {
       "path": "site/restaurant-ai-prompt-search.html",
