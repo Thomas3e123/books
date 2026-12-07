@@ -8,7 +8,7 @@ test('Homepage routes visitors through the problem-first path',async({page})=>{
   const cards=page.locator('#problem-path .home-problem-card');
   await expect(cards).toHaveCount(4);
   await expect(cards.nth(0).locator('a')).toHaveAttribute('href','/operating-systems#implementation-verification');
-  await expect(cards.nth(1).locator('a')).toHaveAttribute('href','/operating-systems#food-cost-inventory');
+  await expect(cards.nth(1).locator('a')).toHaveAttribute('href','/gravity-aware?tool=food#gravity-quick-tools');
   await expect(cards.nth(2).locator('a')).toHaveAttribute('href','/operating-systems#labor-workforce');
   await expect(cards.nth(3).locator('a')).toHaveAttribute('href','/operating-systems#training-certification');
 });
