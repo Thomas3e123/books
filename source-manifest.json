@@ -3043,6 +3043,10 @@
     {
       "path": "package-lock.json",
       "sha256": "0decbfce82bdc637061d2d188c67b2a4d30035668e9ff8e61f8d5b20aa52f12e"
+    },
+    {
+      "path": "site/control-room/index.html",
+      "sha256": "0a32768758d14a1d7d87970831852e7167f2b02ea8c2fa8311c17a6fa1b8b083"
     }
   ]
 }
