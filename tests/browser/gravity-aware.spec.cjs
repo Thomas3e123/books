@@ -8,7 +8,7 @@ test('Homepage routes visitors through the problem-first path',async({page})=>{
   const cards=page.locator('#problem-path .home-problem-card');
   await expect(cards).toHaveCount(4);
   await expect(cards.nth(0).locator('a')).toHaveAttribute('href','/operating-systems#implementation-verification');
-  await expect(cards.nth(1).locator('a')).toHaveAttribute('href','/operating-systems#food-cost-inventory');
+  await expect(cards.nth(1).locator('a')).toHaveAttribute('href','/gravity-aware?tool=food#gravity-quick-tools');
   await expect(cards.nth(2).locator('a')).toHaveAttribute('href','/operating-systems#labor-workforce');
   await expect(cards.nth(3).locator('a')).toHaveAttribute('href','/operating-systems#training-certification');
 });
@@ -30,7 +30,7 @@ test('Assessment analytics tracks actions without collecting individual answers'
   for(const item of events)expect(item.params).toEqual({assessment_type:'systems'});
 });
 for(const [key,label] of [['systems','Five-question system check'],['food','Food-Cost Leak Finder'],['sop','Which SOP First?'],['plan','30-Day Install Plan']]){
-test(label+' generates results and can switch tools',async({page})=>{await page.goto('/gravity-aware#gravity-quick-tools');await page.locator('[data-gravity-tool="'+key+'"]').click();const box=page.locator('#gravity-quick-workspace');await expect(box).toBeVisible();await expect(box.locator('h3').first()).toBeVisible();await box.getByRole('button',{name:'Generate next steps'}).click();await expect(box.locator('#gravity-quick-result')).toContainText('Answer each question');for(const select of await box.locator('select').all())await select.selectOption('1');await box.getByRole('button',{name:'Generate next steps'}).click();await expect(box.locator('#gravity-quick-result')).toContainText('Priority:');await expect(box.locator('#gravity-quick-result a')).toHaveAttribute('href',/^\//);await page.locator('[data-gravity-tool="systems"]').click();await expect(box.locator('select')).toHaveCount(5);});
+test(label+' generates results and can switch tools',async({page})=>{await page.goto('/gravity-aware#gravity-quick-tools');await page.locator('[data-gravity-tool="'+key+'"]').click();const box=page.locator('#gravity-quick-workspace');await expect(box).toBeVisible();await expect(box.locator('h3').first()).toBeVisible();await box.getByRole('button',{name:'Generate next steps'}).click();await expect(box.locator('#gravity-quick-result')).toContainText('Answer each question');for(const select of await box.locator('select').all())await select.selectOption('1');await box.getByRole('button',{name:'Generate next steps'}).click();await expect(box.locator('#gravity-quick-result')).toContainText('Priority:');await expect(box.locator('#gravity-quick-result a').first()).toHaveAttribute('href',/^\//);if(key==='food')await expect(box.getByRole('link',{name:'Open the full Food Cost & Inventory system'})).toHaveAttribute('href','/operating-systems#food-cost-inventory');await page.locator('[data-gravity-tool="systems"]').click();await expect(box.locator('select')).toHaveCount(5);});
 }
 test('20-question assessment remains on page',async({page})=>{await page.goto('/gravity-aware');await expect(page.locator('#aware-form .aware-question')).toHaveCount(20);});
 test('No Muse links on homepage or Gravity Aware',async({page})=>{for(const url of ['/','/gravity-aware']){await page.goto(url);await expect(page.locator('a[href*="muse.ai"]')).toHaveCount(0);}});

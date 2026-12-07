@@ -1,13 +1,27 @@
 const {test,expect}=require('@playwright/test');
 
-test('Homepage problem choices open their matching operating-system sections',async({page})=>{
+test('Homepage and first visit guide open the Leak Finder before the full system',async({page})=>{
+  const flow='/gravity-aware?tool=food#gravity-quick-tools';
+  const welcomeLink=page.locator('[data-welcome-path="food-cost"]');
+  await page.goto('/');
+  await page.getByRole('link',{name:'New here? See how Gravity works'}).click();
+  await expect(welcomeLink).toHaveAttribute('href',flow);
+  await welcomeLink.click();
+  await expect(page.locator('#gravity-quick-title')).toHaveText('Food-Cost Leak Finder');
   await page.goto('/');
   await page.getByRole('link',{name:'Choose the problem to work on'}).click();
   await expect(page).toHaveURL(/#problem-path$/);
-  const foodCost=page.locator('#problem-path a[href="/operating-systems#food-cost-inventory"]');
-  await expect(foodCost).toBeVisible();
+  const foodCost=page.locator('#problem-path').getByRole('link',{name:'Start the Food-Cost Leak Finder'});
+  await expect(foodCost).toHaveAttribute('href',flow);
   await foodCost.click();
-  await expect(page).toHaveURL(/\/operating-systems#food-cost-inventory$/);
+  await expect(page.locator('#gravity-quick-title')).toHaveText('Food-Cost Leak Finder');
+  const selects=page.locator('#gravity-quick-form select');
+  expect(await selects.count()).toBeGreaterThan(0);
+  for(const option of ['0','2']){
+    for(const select of await selects.all())await select.selectOption(option);
+    await page.getByRole('button',{name:'Generate next steps'}).click();
+    await expect(page.getByRole('link',{name:'Open the full Food Cost & Inventory system'})).toHaveAttribute('href','/operating-systems#food-cost-inventory');
+  }
 });
 
 test('Five-question audit requires all answers, without pretending incomplete evidence is a diagnosis',async({page})=>{

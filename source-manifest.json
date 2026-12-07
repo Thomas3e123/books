@@ -10,7 +10,7 @@
     },
     {
       "path": "site/_redirects",
-      "sha256": "2281e78ab5c9c7019186974549af811f010196be435c3fa417fdeb6106211994"
+      "sha256": "566a66ebf5734d7df84a4a5919a1ed24dbfd905355798584edf9685ef4e15317"
     },
     {
       "path": "site/about.html",
@@ -1510,7 +1510,7 @@
     },
     {
       "path": "site/assets/js/gravity-quick-tools.js",
-      "sha256": "3f702538dec3df54f3d4fba97618b4802cebe94115c8853ec6727e1ca48a9ed7"
+      "sha256": "93516c9360bafdd10c7acb862f226fb5f05106f68ca1c8dbdea3f58d2e2ffd39"
     },
     {
       "path": "site/assets/js/gravity-report-reading.js",
@@ -2146,7 +2146,7 @@
     },
     {
       "path": "site/gravity-aware.html",
-      "sha256": "21da065120f6b1f44b43ebbadc26771e2580b241bcd1baecf18347f7ecd31034"
+      "sha256": "05fef5b5245292b5819064d5e25dcc2893fcc7009bdc96fa32a836a2c86b732e"
     },
     {
       "path": "site/gravity-cloud-vault.html",
@@ -2310,7 +2310,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "7086b242371a53f5028f23c18f0d43c6b9943eb77328061fe49c1d4abd6bfe04"
+      "sha256": "0a7803eaec84ecfefc4021320ca77addf2f898e2883446ebc92c003f821d42e1"
     },
     {
       "path": "site/installation-improvement.html",
@@ -2354,15 +2354,59 @@
     },
     {
       "path": "site/pilot-room-protocols.json",
-      "sha256": "bcfec97331b494da2d65b722ab29903417a54f717faafa66350c04c5b9ba6e69"
+      "sha256": "282020e83dac24d485f41a8ede201bcd5d800fb12e650e8fc80950d84ad2e3c0"
+    },
+    {
+      "path": "site/pilot-room-tool-process-test-protocols.html",
+      "sha256": "3467068d1b7019e62c2e2ef788b1c72f118c877546aed80e12690e298e6c3ad2"
     },
     {
       "path": "site/pilot-room-tool-process-test-protocols.md",
-      "sha256": "5c3e0e4a4dce7bcb359d3b40029b774550433ba373c91627419bc748a1bd8949"
+      "sha256": "658634ac0614c2adbc32d441ea9050c6166ae402b7f005d8a25abcc27d07eff9"
     },
     {
       "path": "site/pilot-room.html",
-      "sha256": "1fc596748312d7c6b16af9d5456cc5c0b08f431f21d830e47ea7715886fa4143"
+      "sha256": "f3803f5aeabfdde0b19258d1ea30c114b887260de6a33610453e704ad2c4a727"
+    },
+    {
+      "path": "site/pilot-systems/assets/css/styles.css",
+      "sha256": "0e7dd54589b1e61206b69387129fc9c9b197b155a4dc9446a042a811d1b0a003"
+    },
+    {
+      "path": "site/pilot-systems/assets/data/system17-forms.json",
+      "sha256": "7848f35fbaf6bfc3bafb8910d659564372b5f8d713ab72ecb2479cca1187e0f9"
+    },
+    {
+      "path": "site/pilot-systems/assets/data/systems-16-19.json",
+      "sha256": "844dccc5780500ae4249b2518845632ef8fd2b0e16c90a9330f6982b7c792529"
+    },
+    {
+      "path": "site/pilot-systems/assets/js/pilot-practice.js",
+      "sha256": "19f74dc5e3cec3245b66baadb9a73cc6b0960ad4b316f0202f9ca8f3c3d4b435"
+    },
+    {
+      "path": "site/pilot-systems/assets/js/system-workrooms.js",
+      "sha256": "55980b13f50ab72f70d71124c9aba250917e62832ba166c605b6cde2a3869abd"
+    },
+    {
+      "path": "site/pilot-systems/assets/js/system17.js",
+      "sha256": "f2de36eef1968350429e44fbb6ebb1e2388d31f0604d253ac1acf6147295e599"
+    },
+    {
+      "path": "site/pilot-systems/system-16.html",
+      "sha256": "3c46dff6d60ec87a584f4ffa0b6671b1d09fc9ff53bb518691b2328302109018"
+    },
+    {
+      "path": "site/pilot-systems/system-17.html",
+      "sha256": "02f98617058e49ca860aa00f18eb3a53e97a775729349a4f2e263a41b5be2a07"
+    },
+    {
+      "path": "site/pilot-systems/system-18.html",
+      "sha256": "2bd1fb2ac4790a136525610a8752a892f7abe8fd291e5b967f9f3942eb931c1a"
+    },
+    {
+      "path": "site/pilot-systems/system-19.html",
+      "sha256": "f191469dbcb9824da8c9d1e4a38c8458ee850dc2f7ce4e6d86bb3aa69a6bd8fe"
     },
     {
       "path": "site/privacy.html",
@@ -2394,7 +2438,7 @@
     },
     {
       "path": "site/releases.html",
-      "sha256": "0dba7b1ca682154c96dbc25c1ef24987b8b6deeafce0838d09d62bea8f96d89e"
+      "sha256": "44ad53fcfc4fcf292ed05f381517ac9bb18a436ea90263d03849b13a2f718edb"
     },
     {
       "path": "site/restaurant-ai-prompt-search.html",

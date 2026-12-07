@@ -23,7 +23,7 @@ test('visitors can navigate when the menu script is unavailable', async ({ page 
   await expect(page).toHaveURL(/\/gravity-assist$/);
 });
 
-test('fresh homepage shows the headline and five-question check with the cookie choice present', async ({page}) => {
+test('fresh homepage shows the headline and problem choices with the cookie choice present', async ({page}) => {
   await page.goto('/');
   if (!await page.locator('.gravity-cookie-choice').count()) {
     await page.addStyleTag({url:'/assets/css/gravity-cookie-choice.css'});
@@ -36,5 +36,5 @@ test('fresh homepage shows the headline and five-question check with the cookie 
   await expect(action).toBeInViewport({ratio:1});
   await action.tap();
   await expect(page.locator('#problem-path .home-problem-card')).toHaveCount(4);
-  await expect(page.locator('#problem-path a[href="/operating-systems#food-cost-inventory"]')).toBeVisible();
+  await expect(page.locator('#problem-path a[href="/gravity-aware?tool=food#gravity-quick-tools"]')).toBeVisible();
 });

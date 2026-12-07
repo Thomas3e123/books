@@ -8,7 +8,9 @@ const branch=process.env.BRANCH||'';
 const isPreview=context==='deploy-preview'||(context==='branch-deploy'&&/^audit\//.test(branch));
 const optedIn=process.env.GRAVITY_ENABLE_PREVIEW_BUILD==='1';
 const facilitiesPilotReview=process.env.REVIEW_ID==='233';
-if(isPreview&&!optedIn&&!facilitiesPilotReview){
+// Allow only this review build while the four Pilot Room previews are verified.
+const systemsPilotReview=context==='deploy-preview'&&process.env.REVIEW_ID==='255'&&process.env.SITE_ID==='fa5d39a0-bef9-4ff1-9c28-57d585d741d7';
+if(isPreview&&!optedIn&&!facilitiesPilotReview&&!systemsPilotReview){
   console.log('Gravity: skipping automatic Netlify preview build; GitHub CI remains active.');
   process.exit(0);
 }

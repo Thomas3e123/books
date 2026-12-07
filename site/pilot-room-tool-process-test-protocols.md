@@ -1,6 +1,6 @@
 # Gravity Tool and Process Test Protocols
 
-Version 1.8 · 27 guides · 160 individual checks
+Version 1.9 · 31 guides · 166 individual checks
 
 This catalog is limited to tools and processes linked from Gravity’s public pages at the time it was prepared. If a listed link no longer opens, record the failing URL and mark that case Blocked. Use fictional restaurant data. For every case, record Pass, Fail, Blocked, Not tested, or Not applicable. If the expected result is unclear, mark Blocked or Not tested and describe what needs clarification. Do not enter private employee, guest, payroll, payment, or exact financial records. Analytics and conversion checks require a manager with access to the live analytics account and production diagnostics.
 
@@ -806,3 +806,73 @@ This catalog is limited to tools and processes linked from Gravity’s public pa
 **Action:** Report effort and gaps
 **Procedure:** Record approximate time, confusing language, a missing practical tool, repeated entry, or a step that would create manager work.
 **Expected:** The report makes it clear what the tester completed and what would make the workflow easier, without requesting sensitive records.
+
+## Systems 16–19 pilot workrooms and draft reviews
+
+### System 16: Daily Operations & Shift Control (Controlled pilot candidate)
+
+**Purpose:** Record a fictional close-to-open prep issue in the practice workroom.
+
+**Starting page:** [Open System 16 preview](/pilot-systems/system-16.html)
+
+**Sample setup:** Cedar Street Café is fictional. The closing lead finds six prep portions left; backup prep is due from the opening lead by 10:30 tomorrow.
+
+#### S16-01 — Draft and save one handoff practice record
+
+**Do this:** Search for GRV-DO24. Choose Draft record. Enter the fictional facts, open issue, accountable owner, due date, and receiving owner. Include 10:30 in the notes. Save the development record.
+
+**Expected:** The open issue, owner, and deadline are clear. The record is not an operating authorization, notification, or Manager Log entry.
+
+#### S16-02 — Reopen the record
+
+**Do this:** Reload the same tab and reopen the saved record. Report whether an incoming lead could act without a separate explanation.
+
+**Expected:** The saved fields are retained in this tab. No cross-manager acceptance is implied.
+
+### System 17: Menu, Recipe & Product Quality Control (Prototype)
+
+**Purpose:** Try one provisional product-trial form with fictional data.
+
+**Starting page:** [Open System 17 preview](/pilot-systems/system-17.html)
+
+**Sample setup:** Use fictional item CAF-01, Café Sample Sandwich, a mock trial source v0.1, and a fictional owner role.
+
+#### S17-01 — Complete a trial-result draft
+
+**Do this:** Search for Structured Product Trial Result. Start a draft and enter the sample product key, name, source, and owner, plus one observed result. Save.
+
+**Expected:** The record saves as a prototype and does not change a menu, approve a product, or notify anyone.
+
+#### S17-02 — Reopen and review the evidence
+
+**Do this:** Reload the same tab, open the record, and check whether the observed result is clearly separated from any decision.
+
+**Expected:** The trial evidence is still visible and the draft does not imply approval.
+
+### System 18: Restaurant Technology, POS & Data Control (Draft review only)
+
+**Purpose:** Review the proposed technology and POS controls for a single scenario.
+
+**Starting page:** [Open System 18 preview](/pilot-systems/system-18.html)
+
+**Sample setup:** Imagine a fictional restaurant loses access to its POS during lunch. Do not connect any system or enter credentials.
+
+#### S18-01 — Review outage and fallback coverage
+
+**Do this:** Find Service Outage & Manual-Procedure Handoff. Report one missing step, owner, or piece of evidence that would make the proposed control more usable.
+
+**Expected:** The participant can identify the proposed owner and evidence. No incident is recorded in a real system and no payments are processed.
+
+### System 19: New Food Business Opening & Launch (Draft review only)
+
+**Purpose:** Review the proposed kickoff and opening milestones.
+
+**Starting page:** [Open System 19 preview](/pilot-systems/system-19.html)
+
+**Sample setup:** Imagine a café preparing a fictional soft opening. Do not make real permit, compliance, or opening decisions from this draft.
+
+#### S19-01 — Review soft-opening readiness
+
+**Do this:** Find Soft-Opening Control. Report one missing milestone, owner, or proof item that would make the checklist more useful.
+
+**Expected:** The participant can identify the proposed owner and evidence without mistaking the draft for authorization to open.
