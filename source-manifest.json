@@ -2125,6 +2125,10 @@
       "sha256": "7355d8976e07fe8f3266b5e12b75e48c73eb76f87521e96313159aed5b91e7bd"
     },
     {
+      "path": "site/control-room/index.html",
+      "sha256": "c2767498d52106ab5601a41da14afb02dfbef80ebf5c036c16ea95efa003613b"
+    },
+    {
       "path": "site/cookies.html",
       "sha256": "bb9d6f980fbb1397805b0b7ccdeba07493d0492e0cf8c983104850df4d214fe3"
     },
@@ -2845,12 +2849,20 @@
       "sha256": "e79747ea6549c6eeca578b24c3f5cbf3273b659dbc0587bd74bed18683b68f74"
     },
     {
+      "path": "functions/gravity-control-room/index.mjs",
+      "sha256": "d469b4b5e3de179673de1c29580df7b3a840e01ce19cd94480f9890a48c0dbd7"
+    },
+    {
       "path": "functions/gravity-guide/gravity-guide.mjs",
       "sha256": "e4f9cc986a414ac1cc91942792fc29c4e1e028e40e430d93061226947979b511"
     },
     {
       "path": "functions/gravity-guide/guide-core.mjs",
       "sha256": "bef75c2d81ec354dd9ced414c4bb38de1c5b22b2159eb7385259299af8659cff"
+    },
+    {
+      "path": "functions/gravity-report-brevo.mjs",
+      "sha256": "7c4d5730ef481226261e2456e67c7477ea0130c1e3407a2830cda1c6b742ec90"
     },
     {
       "path": "functions/gravity-report/articles.json",
@@ -2887,10 +2899,6 @@
     {
       "path": "functions/gravity-report/issues-31-36.json",
       "sha256": "ed7ed7baf08ce6e28daf0234ffd78eeb12d25d66fa731ad0cec5cb725c3b063f"
-    },
-    {
-      "path": "functions/gravity-report-brevo.mjs",
-      "sha256": "7c4d5730ef481226261e2456e67c7477ea0130c1e3407a2830cda1c6b742ec90"
     },
     {
       "path": "functions/gravity-tts/core.cjs",
@@ -3025,6 +3033,10 @@
       "sha256": "b6e07983b047337dc0abc59bd323e174b86dd6324be55ceb94ee3e30b89f1933"
     },
     {
+      "path": "netlify/database/migrations/20261208090000_gravity_control_room.sql",
+      "sha256": "35644be0f509423a9814574d53a72dc462171bcf6779e7dd3a0c11a5c2db99f6"
+    },
+    {
       "path": "netlify/edge-functions/home-welcome-description.js",
       "sha256": "dbc3e879c678644b5a7a389d6e3544449513388e683cfb70a0d04fcaa56557d9"
     },
@@ -3043,10 +3055,6 @@
     {
       "path": "package-lock.json",
       "sha256": "0decbfce82bdc637061d2d188c67b2a4d30035668e9ff8e61f8d5b20aa52f12e"
-    },
-    {
-      "path": "site/control-room/index.html",
-      "sha256": "0a32768758d14a1d7d87970831852e7167f2b02ea8c2fa8311c17a6fa1b8b083"
     }
   ]
 }
