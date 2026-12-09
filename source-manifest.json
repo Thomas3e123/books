@@ -2850,7 +2850,7 @@
     },
     {
       "path": "functions/gravity-control-room/index.mjs",
-      "sha256": "92d19a16b56c3dd8a161b49a6148dbe2c3999c8bf3a68545f2fca0c15984d551"
+      "sha256": "e012a483d7625547c6349ddca23c9e8b46d580cc2bc3c5f7fb4eed245e988a8b"
     },
     {
       "path": "functions/gravity-guide/gravity-guide.mjs",

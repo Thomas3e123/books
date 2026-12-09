@@ -88,33 +88,56 @@ export default async function handler(request, context) {
 
   try {
     const db = getDatabase();
-    const rows = await db.sql`WITH saved AS (
-      INSERT INTO gravity_control_room_state (owner_id, revision, envelope, envelope_bytes, updated_at)
-      SELECT ${OWNER_ID}, 1, ${envelopeText}::jsonb, ${envelopeBytes}, NOW()
-      WHERE ${expectedRevision}=0
-      ON CONFLICT (owner_id) DO UPDATE SET
-        revision=gravity_control_room_state.revision+1,
-        envelope=EXCLUDED.envelope,
-        envelope_bytes=EXCLUDED.envelope_bytes,
-        updated_at=NOW()
-      WHERE gravity_control_room_state.revision=${expectedRevision}
-      RETURNING owner_id, revision, envelope, envelope_bytes, updated_at
-    )
-    INSERT INTO gravity_control_room_snapshots (owner_id, revision, envelope, envelope_bytes, created_at)
-    SELECT owner_id, revision, envelope, envelope_bytes, updated_at FROM saved
-    RETURNING revision, created_at`;
-    if (!rows[0]) {
-      const currentRows = await db.sql`SELECT revision, envelope, updated_at FROM gravity_control_room_state WHERE owner_id=${OWNER_ID} LIMIT 1`;
-      const current = currentRows[0];
+    const client = await db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [OWNER_ID]);
+      const currentResult = await client.query(
+        'SELECT revision, envelope, updated_at FROM gravity_control_room_state WHERE owner_id=$1 FOR UPDATE',
+        [OWNER_ID],
+      );
+      const current = currentResult.rows[0];
+      const currentRevision = current ? Number(current.revision) : 0;
+      if (currentRevision !== expectedRevision) {
+        await client.query('COMMIT');
+        return reply({
+          ok: false,
+          error: 'A newer archive version exists. The page will merge non-conflicting changes before retrying.',
+          currentRevision,
+          currentEnvelope: current?.envelope ?? null,
+          updatedAt: current?.updated_at ? new Date(current.updated_at).toISOString() : null,
+        }, 409);
+      }
+
+      const nextRevision = currentRevision + 1;
+      const saved = await client.query(
+        `INSERT INTO gravity_control_room_state (owner_id, revision, envelope, envelope_bytes, updated_at)
+         VALUES ($1, $2, $3::jsonb, $4, NOW())
+         ON CONFLICT (owner_id) DO UPDATE SET
+           revision=EXCLUDED.revision,
+           envelope=EXCLUDED.envelope,
+           envelope_bytes=EXCLUDED.envelope_bytes,
+           updated_at=EXCLUDED.updated_at
+         RETURNING revision, updated_at`,
+        [OWNER_ID, nextRevision, envelopeText, envelopeBytes],
+      );
+      await client.query(
+        `INSERT INTO gravity_control_room_snapshots (owner_id, revision, envelope, envelope_bytes, created_at)
+         VALUES ($1, $2, $3::jsonb, $4, $5)`,
+        [OWNER_ID, nextRevision, envelopeText, envelopeBytes, saved.rows[0].updated_at],
+      );
+      await client.query('COMMIT');
       return reply({
-        ok: false,
-        error: 'A newer archive version exists. The page will merge non-conflicting changes before retrying.',
-        currentRevision: current ? Number(current.revision) : 0,
-        currentEnvelope: current?.envelope ?? null,
-        updatedAt: current?.updated_at ? new Date(current.updated_at).toISOString() : null,
-      }, 409);
+        ok: true,
+        revision: Number(saved.rows[0].revision),
+        updatedAt: new Date(saved.rows[0].updated_at).toISOString(),
+      });
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally {
+      client.release();
     }
-    return reply({ ok: true, revision: Number(rows[0].revision), updatedAt: new Date(rows[0].created_at).toISOString() });
   } catch (error) {
     console.error('Gravity Control Room save failed:', error?.message || 'unknown error');
     return fail('The secure archive could not be saved. Keep this page open and retry.', 503);
