@@ -103,7 +103,17 @@ export default async function handler(request, context) {
     INSERT INTO gravity_control_room_snapshots (owner_id, revision, envelope, envelope_bytes, created_at)
     SELECT owner_id, revision, envelope, envelope_bytes, updated_at FROM saved
     RETURNING revision, created_at`;
-    if (!rows[0]) return fail('A newer archive version exists. Reload before saving.', 409);
+    if (!rows[0]) {
+      const currentRows = await db.sql`SELECT revision, envelope, updated_at FROM gravity_control_room_state WHERE owner_id=${OWNER_ID} LIMIT 1`;
+      const current = currentRows[0];
+      return reply({
+        ok: false,
+        error: 'A newer archive version exists. The page will merge non-conflicting changes before retrying.',
+        currentRevision: current ? Number(current.revision) : 0,
+        currentEnvelope: current?.envelope ?? null,
+        updatedAt: current?.updated_at ? new Date(current.updated_at).toISOString() : null,
+      }, 409);
+    }
     return reply({ ok: true, revision: Number(rows[0].revision), updatedAt: new Date(rows[0].created_at).toISOString() });
   } catch (error) {
     console.error('Gravity Control Room save failed:', error?.message || 'unknown error');

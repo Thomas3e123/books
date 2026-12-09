@@ -2126,7 +2126,7 @@
     },
     {
       "path": "site/control-room/index.html",
-      "sha256": "b988af8ccdb2963fb098b020c7d86d603c2693a10faae2118da009fed38d19e6"
+      "sha256": "48ca02597426bcab74a7246893548602a9ee83600a5fe4ab4d9c1d2450227de1"
     },
     {
       "path": "site/cookies.html",
@@ -2850,7 +2850,7 @@
     },
     {
       "path": "functions/gravity-control-room/index.mjs",
-      "sha256": "d469b4b5e3de179673de1c29580df7b3a840e01ce19cd94480f9890a48c0dbd7"
+      "sha256": "92d19a16b56c3dd8a161b49a6148dbe2c3999c8bf3a68545f2fca0c15984d551"
     },
     {
       "path": "functions/gravity-guide/gravity-guide.mjs",
@@ -2859,10 +2859,6 @@
     {
       "path": "functions/gravity-guide/guide-core.mjs",
       "sha256": "bef75c2d81ec354dd9ced414c4bb38de1c5b22b2159eb7385259299af8659cff"
-    },
-    {
-      "path": "functions/gravity-report-brevo.mjs",
-      "sha256": "7c4d5730ef481226261e2456e67c7477ea0130c1e3407a2830cda1c6b742ec90"
     },
     {
       "path": "functions/gravity-report/articles.json",
@@ -2899,6 +2895,10 @@
     {
       "path": "functions/gravity-report/issues-31-36.json",
       "sha256": "ed7ed7baf08ce6e28daf0234ffd78eeb12d25d66fa731ad0cec5cb725c3b063f"
+    },
+    {
+      "path": "functions/gravity-report-brevo.mjs",
+      "sha256": "7c4d5730ef481226261e2456e67c7477ea0130c1e3407a2830cda1c6b742ec90"
     },
     {
       "path": "functions/gravity-tts/core.cjs",
