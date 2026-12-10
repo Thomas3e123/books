@@ -24,6 +24,18 @@ test('Homepage and first visit guide open the Leak Finder before the full system
   }
 });
 
+test('Visitors unsure where to start can open the systems check below the four homepage choices',async({page})=>{
+  await page.goto('/');
+  const choices=page.locator('#problem-path');
+  await expect(choices.locator('.home-problem-card')).toHaveCount(4);
+  const shortcut=choices.getByRole('link',{name:'Take the five-question check'});
+  await expect(shortcut).toBeVisible();
+  await expect(shortcut).toHaveAttribute('href','/gravity-aware?tool=systems#gravity-quick-tools');
+  await shortcut.click();
+  await expect(page.locator('#gravity-quick-title')).toHaveText('Five-question system check');
+  await expect(page.locator('#gravity-quick-form select')).toHaveCount(5);
+});
+
 test('Five-question audit requires all answers, without pretending incomplete evidence is a diagnosis',async({page})=>{
   await page.goto('/gravity-aware?tool=systems#gravity-quick-tools');
   await page.getByRole('button',{name:'Generate next steps'}).click();
