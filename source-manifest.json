@@ -6,7 +6,7 @@
     },
     {
       "path": "site/_headers",
-      "sha256": "816fba9d0d966a52337864292896d7a1372abd3514192ade5adbf117d0f886fa"
+      "sha256": "436132965010cdce573dc67c151b3c7d9da2c9acdd9495294de1adc272c34948"
     },
     {
       "path": "site/_redirects",
@@ -1469,6 +1469,14 @@
       "sha256": "b57de4dab1b4fe9660f2279b05b41b928ea95128e40d864d5b67675312c8426a"
     },
     {
+      "path": "site/assets/js/gravity-control-room-auth-v1.js",
+      "sha256": "a6d037137b95a9275eb6626020b40cf0f92b292d51a5a87af569dd3d791b0d0a"
+    },
+    {
+      "path": "site/assets/js/gravity-control-room-v1.js",
+      "sha256": "038a7f425e7c4c6ac3c4df25327f0e535b97341051a31c8b73d2afd53f355bf0"
+    },
+    {
       "path": "site/assets/js/gravity-cookie-choice.js",
       "sha256": "f86dd15d2983e7b5aacd01d34405cde41ca8e1eebf65c885e3d328b45135ae96"
     },
@@ -2126,7 +2134,7 @@
     },
     {
       "path": "site/control-room/index.html",
-      "sha256": "d57b5eaf5705b2218ea6f65c26657cc73b981afff1b3f201733a8d31aaf19eaf"
+      "sha256": "7cacfc2cacb3a7656cc882819cdff7cc583f0987e93b05448a74141fcb3e910c"
     },
     {
       "path": "site/cookies.html",
@@ -2849,6 +2857,10 @@
       "sha256": "e79747ea6549c6eeca578b24c3f5cbf3273b659dbc0587bd74bed18683b68f74"
     },
     {
+      "path": "functions/gravity-control-room/index.mjs",
+      "sha256": "d77aa22cd98653b18b93c653dd3adf85e88a375d130a2245c4c761b9b1108bce"
+    },
+    {
       "path": "functions/gravity-guide/gravity-guide.mjs",
       "sha256": "e4f9cc986a414ac1cc91942792fc29c4e1e028e40e430d93061226947979b511"
     },
@@ -3027,6 +3039,10 @@
     {
       "path": "netlify/database/migrations/20261127035500_delete_owner_test_pilot_records.sql",
       "sha256": "b6e07983b047337dc0abc59bd323e174b86dd6324be55ceb94ee3e30b89f1933"
+    },
+    {
+      "path": "netlify/database/migrations/20261209100000_gravity_control_room_owner_archive.sql",
+      "sha256": "34686779f126c0149a2161f7dab4bec92671c27da4185f02ff03946800f24cdf"
     },
     {
       "path": "netlify/edge-functions/home-welcome-description.js",
