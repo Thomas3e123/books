@@ -6,7 +6,7 @@
     },
     {
       "path": "site/_headers",
-      "sha256": "816fba9d0d966a52337864292896d7a1372abd3514192ade5adbf117d0f886fa"
+      "sha256": "436132965010cdce573dc67c151b3c7d9da2c9acdd9495294de1adc272c34948"
     },
     {
       "path": "site/_redirects",
@@ -1469,6 +1469,22 @@
       "sha256": "b57de4dab1b4fe9660f2279b05b41b928ea95128e40d864d5b67675312c8426a"
     },
     {
+      "path": "site/assets/js/gravity-control-room-auth-v1.js",
+      "sha256": "a6d037137b95a9275eb6626020b40cf0f92b292d51a5a87af569dd3d791b0d0a"
+    },
+    {
+      "path": "site/assets/js/gravity-control-room-comms-v1.js",
+      "sha256": "c4ddbf3369698081e727bcd080e45222f96668acd8fea00224b39ec10e19ae83"
+    },
+    {
+      "path": "site/assets/js/gravity-control-room-email-v1.js",
+      "sha256": "f12edba9bcbaa3640d1bc6748691cde62f7a1bf685f436bc48e339663200b063"
+    },
+    {
+      "path": "site/assets/js/gravity-control-room-v1.js",
+      "sha256": "00491a77bc6460f7f1ea5fd77c5df164ce93adf8f19ce0b0e1fd3d9ca5dc03ae"
+    },
+    {
       "path": "site/assets/js/gravity-cookie-choice.js",
       "sha256": "f86dd15d2983e7b5aacd01d34405cde41ca8e1eebf65c885e3d328b45135ae96"
     },
@@ -1989,6 +2005,14 @@
       "sha256": "9b8a4e964edc572090e6dc409f9686af6b6619690d5b85dfe080e4eca2395d6c"
     },
     {
+      "path": "site/assets/vendor/twilio-voice-sdk-2.19.1/LICENSE.md",
+      "sha256": "f9fc33ee30f1bcaf4c6147221f085c0ce44d2be6030c7b6a03085dd9c2c874a1"
+    },
+    {
+      "path": "site/assets/vendor/twilio-voice-sdk-2.19.1/twilio.min.js",
+      "sha256": "cfbc0d69e774cc5ab8d8be694defcbc1df7b7fca88afc24cbfaf397cdcde7e1f"
+    },
+    {
       "path": "site/assets/video/gravity-full-overview.mp4",
       "sha256": "a7a0d5eef57ba9feca465769f83743d8b589c692683a75d8d9f77b5bc8fe925e"
     },
@@ -2126,7 +2150,7 @@
     },
     {
       "path": "site/control-room/index.html",
-      "sha256": "d57b5eaf5705b2218ea6f65c26657cc73b981afff1b3f201733a8d31aaf19eaf"
+      "sha256": "f8a20e1ebbae0540405f525c9a517659da4826f26f2051cbe87670af609c72b0"
     },
     {
       "path": "site/cookies.html",
@@ -2849,6 +2873,22 @@
       "sha256": "e79747ea6549c6eeca578b24c3f5cbf3273b659dbc0587bd74bed18683b68f74"
     },
     {
+      "path": "functions/gravity-control-room/index.mjs",
+      "sha256": "d77aa22cd98653b18b93c653dd3adf85e88a375d130a2245c4c761b9b1108bce"
+    },
+    {
+      "path": "functions/gravity-control-room-email/index.mjs",
+      "sha256": "f12fa0320c1345389ba9954e1d77b9add69c3edba6deb5317b5b70ba3692881d"
+    },
+    {
+      "path": "functions/gravity-control-room-twilio/index.mjs",
+      "sha256": "fc80928f5b35256cc2fb31c75cf387964fc496474725a04778ee1e3bbaff6cc1"
+    },
+    {
+      "path": "functions/gravity-control-room-twilio-webhook/index.mjs",
+      "sha256": "eeb202b4078c77cc39d3ad53e32cfa659b16c4d9861e463c48c78022d0957b38"
+    },
+    {
       "path": "functions/gravity-guide/gravity-guide.mjs",
       "sha256": "e4f9cc986a414ac1cc91942792fc29c4e1e028e40e430d93061226947979b511"
     },
@@ -3029,12 +3069,32 @@
       "sha256": "b6e07983b047337dc0abc59bd323e174b86dd6324be55ceb94ee3e30b89f1933"
     },
     {
+      "path": "netlify/database/migrations/20261209100000_gravity_control_room_owner_archive.sql",
+      "sha256": "34686779f126c0149a2161f7dab4bec92671c27da4185f02ff03946800f24cdf"
+    },
+    {
+      "path": "netlify/database/migrations/20261211060000_gravity_control_room_twilio_events.sql",
+      "sha256": "3557dc92a89ec4b024ec29722774d618f23b1b5a7483f74a8e3d9d147bcbc8a2"
+    },
+    {
+      "path": "netlify/database/migrations/20261211090000_gravity_control_room_email_sends.sql",
+      "sha256": "f87d447a8a40bc08f7e71de186317afefca46e4cb0dda148c3cc6ee769c5b97d"
+    },
+    {
+      "path": "netlify/edge-functions/control-room-headers.js",
+      "sha256": "375fd2135ab06c64b91fd060635e2f7ef70362837c294b51b23ee3e96af8364e"
+    },
+    {
       "path": "netlify/edge-functions/home-welcome-description.js",
       "sha256": "dbc3e879c678644b5a7a389d6e3544449513388e683cfb70a0d04fcaa56557d9"
     },
     {
       "path": "netlify/edge-functions/report-index.js",
       "sha256": "46d8d690970dfc5d6f89b3b51be69581c4ba1632aa9814243b099e5ae1ec8fd0"
+    },
+    {
+      "path": "netlify/lib/gravity-control-room-twilio.mjs",
+      "sha256": "ee6c894155999a9f03fb688ab27ba0e715e33471fbdc33ea1e630ad7173accbd"
     },
     {
       "path": "netlify.toml",
