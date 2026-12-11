@@ -2322,7 +2322,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "0a7803eaec84ecfefc4021320ca77addf2f898e2883446ebc92c003f821d42e1"
+      "sha256": "0899cb508c693369e5203b1b7dd46f533ec2fcefb2665d15a36b1aab40e2aa14"
     },
     {
       "path": "site/installation-improvement.html",
@@ -2510,7 +2510,7 @@
     },
     {
       "path": "site/restaurant-food-cost-calculator.html",
-      "sha256": "6be10b3cad914693e26cb08f117819dd4453591307e4c7c21acd2cb95cbfb55f"
+      "sha256": "980336d833fd5ac00b81d2d5c8f0f3ecf065099b91d994473363355bffdfd9c5"
     },
     {
       "path": "site/restaurant-food-cost-control.html",
