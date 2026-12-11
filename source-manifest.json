@@ -1477,8 +1477,12 @@
       "sha256": "c4ddbf3369698081e727bcd080e45222f96668acd8fea00224b39ec10e19ae83"
     },
     {
+      "path": "site/assets/js/gravity-control-room-email-v1.js",
+      "sha256": "f12edba9bcbaa3640d1bc6748691cde62f7a1bf685f436bc48e339663200b063"
+    },
+    {
       "path": "site/assets/js/gravity-control-room-v1.js",
-      "sha256": "e4c6847429f447edd84fc5262f466783c0e1b9861453d32ac88ff610946cab62"
+      "sha256": "00491a77bc6460f7f1ea5fd77c5df164ce93adf8f19ce0b0e1fd3d9ca5dc03ae"
     },
     {
       "path": "site/assets/js/gravity-cookie-choice.js",
@@ -2146,7 +2150,7 @@
     },
     {
       "path": "site/control-room/index.html",
-      "sha256": "47dc8d5542dfb8c228221679977d7b8e3c7970395b4bbe026dc293725167a57b"
+      "sha256": "548a1f8b0af8e71fca73c31d1d15a7e4fa0c615fa0be978b27a3b954206d4971"
     },
     {
       "path": "site/cookies.html",
@@ -2873,6 +2877,10 @@
       "sha256": "d77aa22cd98653b18b93c653dd3adf85e88a375d130a2245c4c761b9b1108bce"
     },
     {
+      "path": "functions/gravity-control-room-email/index.mjs",
+      "sha256": "f12fa0320c1345389ba9954e1d77b9add69c3edba6deb5317b5b70ba3692881d"
+    },
+    {
       "path": "functions/gravity-control-room-twilio/index.mjs",
       "sha256": "fc80928f5b35256cc2fb31c75cf387964fc496474725a04778ee1e3bbaff6cc1"
     },
@@ -3067,6 +3075,10 @@
     {
       "path": "netlify/database/migrations/20261211060000_gravity_control_room_twilio_events.sql",
       "sha256": "3557dc92a89ec4b024ec29722774d618f23b1b5a7483f74a8e3d9d147bcbc8a2"
+    },
+    {
+      "path": "netlify/database/migrations/20261211090000_gravity_control_room_email_sends.sql",
+      "sha256": "f87d447a8a40bc08f7e71de186317afefca46e4cb0dda148c3cc6ee769c5b97d"
     },
     {
       "path": "netlify/edge-functions/control-room-headers.js",
