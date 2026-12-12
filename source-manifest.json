@@ -1482,7 +1482,7 @@
     },
     {
       "path": "site/assets/js/gravity-control-room-v1.js",
-      "sha256": "00491a77bc6460f7f1ea5fd77c5df164ce93adf8f19ce0b0e1fd3d9ca5dc03ae"
+      "sha256": "2ec8acac01f6c90076a4ed6a9333c81aa07f386f6875d0fc2b030ea896fa3f1d"
     },
     {
       "path": "site/assets/js/gravity-cookie-choice.js",
@@ -2150,7 +2150,7 @@
     },
     {
       "path": "site/control-room/index.html",
-      "sha256": "f8a20e1ebbae0540405f525c9a517659da4826f26f2051cbe87670af609c72b0"
+      "sha256": "6b0188baeac219f3866c6639b7569740e8f542f74180fe26dd4c20db9dda5492"
     },
     {
       "path": "site/cookies.html",
