@@ -2474,7 +2474,7 @@
     },
     {
       "path": "site/restaurant-closing-checklist.html",
-      "sha256": "54f5e13ba393c84eb7ea6b2c0f8a77d10f1aca45ccf6b7ae488fba0f5b5be2e0"
+      "sha256": "760dd98fa66a6db836ef31fe3184135eed7e4fe4b2e282cc76d0395dae6cee1d"
     },
     {
       "path": "site/restaurant-corrective-action-record.html",
@@ -2486,7 +2486,7 @@
     },
     {
       "path": "site/restaurant-employee-onboarding-checklist.html",
-      "sha256": "de63ebeeaa559430e1cd34845484222a682ecbb9319f8f5437bdffa9d211d127"
+      "sha256": "c66f2bf7b50484316596d9ea84fa40eeaad09a0c114cc560898e3823feededbe"
     },
     {
       "path": "site/restaurant-employee-schedule-publishing-guide.html",
@@ -2550,7 +2550,7 @@
     },
     {
       "path": "site/restaurant-inventory-setup-workflow-guide.html",
-      "sha256": "78f19bcf609262434334708b6fb61ccef4d7ca6a33d8b48dd3a17d63132ca1de"
+      "sha256": "5291185a9451967ab765542e89a2e32d69e92b73b2b78b935209564bd638f07b"
     },
     {
       "path": "site/restaurant-inventory-waste-control.html",
@@ -2590,7 +2590,7 @@
     },
     {
       "path": "site/restaurant-manager-checklist.html",
-      "sha256": "9c1c81d015dc72ffcad3d985dc2defbaa8cafd6e26c45ec6cae78a81df717478"
+      "sha256": "a1f166dc67ee093d2d36de63e63978c0d3a2c8df89e1bb7a1e38ce5347f62920"
     },
     {
       "path": "site/restaurant-manager-interview-questions.html",
@@ -2606,7 +2606,7 @@
     },
     {
       "path": "site/restaurant-opening-checklist.html",
-      "sha256": "64412edee37290d4041e9579b84fa560fd57d7755fcebf89be536291777663b1"
+      "sha256": "fc00525f8e43d0aa28aa8dd9dcccb32401f2714bf5425d23e8cca3a1f0d62ae5"
     },
     {
       "path": "site/restaurant-operational-poster-qr-guide.html",
@@ -2646,11 +2646,11 @@
     },
     {
       "path": "site/restaurant-server-training-checklist.html",
-      "sha256": "6f5adaa89f4d7e58ea69f3f034d515efc8c3ca4316e5ea89ec0c1fc89f7356dc"
+      "sha256": "ba626f4f0b41958ef60bc59e400971dd97ca1e1c2a6c93ea110d0ba7fe2b2b52"
     },
     {
       "path": "site/restaurant-shift-handoff-checklist.html",
-      "sha256": "60f83acccb3511fbf2f47ced15251847aefff286641058415ace8f745d7e6ba4"
+      "sha256": "6dc30722f1b0eb1051b62b6e0c7115bcd188dc116c9120874db49c24e4411752"
     },
     {
       "path": "site/restaurant-shift-manager-checklist.html",
@@ -2674,7 +2674,7 @@
     },
     {
       "path": "site/restaurant-staff-scheduling-guide.html",
-      "sha256": "52264fe01cfcfa803630891273092a93718991af318b2a1f74b448b2516e3217"
+      "sha256": "e934b6d88bcc425e56732a68fbac9385373346a909f879e5ad12ae29c864fe33"
     },
     {
       "path": "site/restaurant-station-training-checklist.html",
@@ -2682,7 +2682,7 @@
     },
     {
       "path": "site/restaurant-training-matrix-guide.html",
-      "sha256": "e624a0b75721b4735295330b19f2402254e68f0977e0d49f94c94ce167488373"
+      "sha256": "1b473451eee8f6976122784dd0fd363a0ea37131be262491eb929646c0fd24a1"
     },
     {
       "path": "site/restaurant-training-sign-off-checklist.html",
@@ -2718,7 +2718,7 @@
     },
     {
       "path": "site/sitemap.xml",
-      "sha256": "8344020302a56c72cd5b9e8d11a637546528cd7eefe0215dc1cd52d444e2ea9d"
+      "sha256": "c90b5c6fbfd5d0b327a62585f2431394f753e8e0abd429abc0cd24b75e260987"
     },
     {
       "path": "site/standards-intelligence-manual.html",
@@ -2750,7 +2750,7 @@
     },
     {
       "path": "site/system-workspaces/grv-f/index.html",
-      "sha256": "e6f237bc59575e43e1284c702edea0f52681490470e3a3dc8548e94eb10a9c17"
+      "sha256": "72f055c83449e0aae31f33eed9ba4037b126288bac409197fc14130be7dd4f9e"
     },
     {
       "path": "site/system-workspaces/grv-fs/index.html",

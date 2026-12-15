@@ -78,6 +78,10 @@ jobs:
           }
           NODE
 
+          # Google previously discovered a bogus URL in the offline export code.
+          workspace=build/gravity-production-candidate/system-workspaces/grv-f/index.html
+          grep -Fq 'handoff.textContent=source' "$workspace"
+          if grep -Fiq '"/script>"' "$workspace"; then exit 1; fi
           node scripts/audit-gravity-launch-links.cjs --strict
           node - <<'NODE'
           const fs=require('fs'),path=require('path');
