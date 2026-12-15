@@ -151,6 +151,9 @@ jobs:
           # project. Absolute functions outside this root produced a deployed 502:
           # ERR_MODULE_NOT_FOUND @netlify/database.
           cp -a functions "$release_dir/functions"
+          mkdir -p "$release_dir/netlify/edge-functions"
+          cp netlify/edge-functions/library-gate.js "$release_dir/netlify/edge-functions/"
+          node scripts/library-members.mjs "$release_dir/functions/library-access.mjs"
           cp -a handbook "$release_dir/handbook"
           cp package.json package-lock.json source-manifest.json "$release_dir/"
           mkdir -p "$release_dir/netlify/database"
@@ -211,6 +214,10 @@ jobs:
         run: |
           set -euo pipefail
           base=https://gravityleadershipsystem.com
+          curl -fsSL --retry 4 "$base/results" -o /tmp/results-live.html
+          grep -Fq 'Operator quotes' /tmp/results-live.html
+          curl -fsSL --retry 4 "$base/assets/samples/gravity-sample-pack.zip" -o /tmp/sample.zip
+          unzip -tq /tmp/sample.zip
           # Verify both current public PDFs against the reviewed release.
           for pdf in assets/customer-resources/current/Gravity_System_Overview_v1.8_2026-10-10.pdf assets/samples/the-complete-gravity-system-one-page-ad.pdf; do
             curl -fsSL --retry 4 --max-time 30 "$base/$pdf" -o /tmp/gravity-public-copy.pdf

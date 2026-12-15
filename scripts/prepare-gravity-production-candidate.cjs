@@ -33,7 +33,7 @@ function walk(dir){
   const addRoutes=nav=>{
     if(!/href=["']\/start-here["']/i.test(nav))nav=nav.replace(/(<nav\b[^>]*>)/i,'$1<a href="/start-here">Start Here</a>');
     if(!nav.includes('report-section-nav')&&!/href=["']\/pricing["']/i.test(nav))nav=nav.replace(/<\/nav>/i,'<a href="/pricing">Pricing</a></nav>');
-    if(!/href=["']\/register["']/i.test(nav))nav=nav.replace(/<\/nav>/i,'<a href="/register">Register</a></nav>');
+    if(!nav.includes('report-section-nav')&&!/href=["']\/register["']/i.test(nav))nav=nav.replace(/<\/nav>/i,'<a href="/register">Register</a></nav>');
     return nav;
   };
   const mainNav=/<nav\b(?=[^>]*\bid=["']site-nav["'])[^>]*>[\s\S]*?<\/nav>/gi;
@@ -60,7 +60,7 @@ function walk(dir){
   for(const previewOrigin of stagingOrigins)html=html.split(previewOrigin).join(publicOrigin);
   // Preserve Gravity publisher attribution and the original TMB website where intentional.
   if(/gravity-migration-preview-notice|GRAVITY MIGRATION PREVIEW — NOT LIVE FOR CUSTOMERS/.test(html))throw Error('Preview warning remained: '+full);
-  fs.writeFileSync(full,html);pages++;
+  fs.writeFileSync(full,require('./gravity-library-copy.cjs')(html,relative));pages++;
  }
 }
 walk(destination);

@@ -174,7 +174,7 @@ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
   s=s.replace(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi,'');
   s=s.replace(/<head\b[^>]*>/i,m=>m+'\n<meta name="robots" content="'+(privatePage.test(rel)?'noindex,nofollow':'index,follow,max-image-preview:large')+'">');pages++;
  }
- fs.writeFileSync(p,s);
+ fs.writeFileSync(p,require('./gravity-library-copy.cjs')(s,rel));
 }}
 walk(out);
 writeProductionSitemaps();

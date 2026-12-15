@@ -2,7 +2,7 @@
   "files": [
     {
       "path": "site/404.html",
-      "sha256": "be55ebe260bff3f0651e6d7d14d1a32f35160ea5179c43b6f9eed5a1a00953be"
+      "sha256": "6373a185ad95623f2ee7b30436feb6730e14e68777e8e8a1b3e86a01cd57759c"
     },
     {
       "path": "site/_headers",
@@ -10,7 +10,7 @@
     },
     {
       "path": "site/_redirects",
-      "sha256": "a5f93cb91351016f9387343c625eab939801515655bc51e9ca7832fe4c5e6915"
+      "sha256": "b246cb05b2b7af7b29efbef6f82793090b8af507aa859a807b8696cb7b25e8e9"
     },
     {
       "path": "site/about.html",
@@ -1486,11 +1486,11 @@
     },
     {
       "path": "site/assets/js/gravity-guide-ai.js",
-      "sha256": "0146614d1d3d5808d80cb58cbac10ac7d78dbbc98b9e8f28917baa61492d1e9b"
+      "sha256": "9010022a4935c1c061d73f783c240286bd141768692d7b2e2ef58b845ddceef2"
     },
     {
       "path": "site/assets/js/gravity-guide-registry.js",
-      "sha256": "50dbc5b55d5549f3489f474226cffdfd8919d641d27496e0f133938f0927bc15"
+      "sha256": "fba9f1b3ae1aab0432e4dc26517b39b23f742b3e672a842f1786583333225934"
     },
     {
       "path": "site/assets/js/gravity-identity-client.js",
@@ -1534,7 +1534,7 @@
     },
     {
       "path": "site/assets/js/gravity-support-request.js",
-      "sha256": "94020b0a8afdbbab45aca4d4366be7b9b4619fa0f7cd916f8106d483e36fcafb"
+      "sha256": "4c923004443c3c0df3028cc1b390072cbb7e3dece9c7cd6fcab922f2f933ef0f"
     },
     {
       "path": "site/assets/js/gravity-work-study-action-expert-v21.js",
@@ -1785,6 +1785,10 @@
       "sha256": "f6ed634c7326740aa54c88549f7ea6b9b7ff1076136ba9ad183d36cd3488d9ce"
     },
     {
+      "path": "site/assets/js/library-return.js",
+      "sha256": "0872195ea7edd929ccde3b34ed6695864d7e52cc67df60ffb23b2a64f1cbab6b"
+    },
+    {
       "path": "site/assets/js/page-search.js",
       "sha256": "c8eaa0983f8a9c6a89327bc7982c773c1f16a21bbef47fef672ebc0dced80874"
     },
@@ -1798,7 +1802,7 @@
     },
     {
       "path": "site/assets/js/site.js",
-      "sha256": "91d9c799bd87e40d27bd00aea2b22604e273b775393ad1cf21f0d4f767ef4fbc"
+      "sha256": "5f39121da542406a46603a1326413d2b69bc776d696c018c8bac897e3b1a7433"
     },
     {
       "path": "site/assets/js/testing-room.js",
@@ -1867,6 +1871,10 @@
     {
       "path": "site/assets/reader/systems-of-service.txt",
       "sha256": "050ff6607ddc361cab0c0756474725c352bf7f6a70612edd288605f3c40b7aa0"
+    },
+    {
+      "path": "site/assets/samples/gravity-sample-pack.zip",
+      "sha256": "592090d5789d1e9b884f046efd8f7659bc1e9ff2e5b851ada8106aaf1cd6b66c"
     },
     {
       "path": "site/assets/samples/the-complete-gravity-system-one-page-ad.pdf",
@@ -2114,15 +2122,15 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "f9b6ac24948a1e81272d374c01c15d7fcd6e88efd3e758b631e67a004bd49d0b"
+      "sha256": "05a1aa8a0d91f5caaf59069d3f1848a9549a3838ed137725ba1dfdacb981632f"
     },
     {
       "path": "site/books.html",
-      "sha256": "6fe48d5601f812acdedd48d09e5bcecb8b5d5665b9931b89cdd0ebc0a7cdbad4"
+      "sha256": "5721e035742e3a2389d0b05bc327d0fa2b635aaeafb8f5aa0483f5ce64b38ec4"
     },
     {
       "path": "site/contact.html",
-      "sha256": "7355d8976e07fe8f3266b5e12b75e48c73eb76f87521e96313159aed5b91e7bd"
+      "sha256": "eb6a81923fd21e3bdf0fadfe70263e3e06bdeeec2b8a18bf5969f0b0d6b823d1"
     },
     {
       "path": "site/control-room/index.html",
@@ -2134,7 +2142,7 @@
     },
     {
       "path": "site/customer-resources.html",
-      "sha256": "985148b1a7395df6b7919531e2fc8b30f512acfb9424d0923a57320ddd9ed8e7"
+      "sha256": "ddae9c236574d513ab341f7265ac12f0b7325069278d4b116295116b310fc4c8"
     },
     {
       "path": "site/facilities-house-pilot.html",
@@ -2142,7 +2150,7 @@
     },
     {
       "path": "site/free-resources.html",
-      "sha256": "a06c38ef61d3baa20a8bb90f4538b7717c11bd82cd38ddebd42be62186339092"
+      "sha256": "1de4772eff025342f1e39de6d004e7c3fbc7e90b090bee10c0075f4ca795a61d"
     },
     {
       "path": "site/gravity-assist.html",
@@ -2190,7 +2198,7 @@
     },
     {
       "path": "site/gravity-inventory-center.html",
-      "sha256": "dbf1913f5de0ce97de2848d5fe5470791933b3133efccd682112e61848e6a934"
+      "sha256": "d06ec24b7c60174ffc90e8f90b75212822ff0a6fa07c4cbe8cb873dec2b9e68d"
     },
     {
       "path": "site/gravity-numbers-lab.html",
@@ -2210,7 +2218,7 @@
     },
     {
       "path": "site/gravity-report-guests.html",
-      "sha256": "9453dcba09fa14cb4007dfb0598fbf6e365c4a661b3e274380907205ecb4f8de"
+      "sha256": "67a701b3d7cbafc55b641e8676839591ea8b2c4bf96b4dab0a58e3e5197e36f6"
     },
     {
       "path": "site/gravity-report-thanks.html",
@@ -2218,7 +2226,7 @@
     },
     {
       "path": "site/gravity-report.html",
-      "sha256": "e8634fd47110a602b1baa5505f1340c2c6771b79b8d9abc66010ed7aaf1600bc"
+      "sha256": "754337b3a2ba070e4327ed3b0486bdbdf4d7e1afa0dc5424615ed682e0ae5909"
     },
     {
       "path": "site/gravity-shift-lab-sw.js",
@@ -2226,7 +2234,7 @@
     },
     {
       "path": "site/gravity-shift-lab.html",
-      "sha256": "e26b9e5c145abdb4a2e9187ddc695af19fec5bf39d7cd43be6cb9be4024407ff"
+      "sha256": "872f6c5e4ac5984f62c2238b4f4b6c0d12d9d2b9a0d0c7509537748422c7e91c"
     },
     {
       "path": "site/gravity-shift-lab.webmanifest",
@@ -2238,7 +2246,7 @@
     },
     {
       "path": "site/gravity-sop-foundry.html",
-      "sha256": "9ed765bcdfd5ef663cbdf8da44ff2844648dcc602d75b86eb43c0f58f6863a84"
+      "sha256": "5f7e55f1b199fe181fd9f6c03be04a8ae84c0ca28ab56ff4496ee3d082771927"
     },
     {
       "path": "site/gravity-sop-library-set.html",
@@ -2270,7 +2278,7 @@
     },
     {
       "path": "site/gravity-system-field-guide.html",
-      "sha256": "0063e8e2fcc6e7c8c5f00f37576c7a099ef231ca640e261bea7d7431e99b8011"
+      "sha256": "98acf9e50b10133dcf4fcd561df7b073d2045de5e647f5030774f6b5f645e2ff"
     },
     {
       "path": "site/gravity-vs-7shifts-and-restaurantowner.html",
@@ -2302,7 +2310,7 @@
     },
     {
       "path": "site/help-center.html",
-      "sha256": "7217d9f8c900268ae29cd0fb6f615c5ca0495d2d83a3364984dbb61c5a840966"
+      "sha256": "2030328dfcd3a1f76ec7de7ba91609e77718dd0ae3826deed810993ba61daffc"
     },
     {
       "path": "site/hiring-interviewing-employee-retention-tracker.html",
@@ -2314,7 +2322,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "aecd95510454206652b05ae43b54e021c7fc55cf322b2fd75007e434daad38cd"
+      "sha256": "123aac71ebb26a037624aa1f3ec86cce59d0b38afb2be189d6ed5cd78ad375dd"
     },
     {
       "path": "site/installation-improvement.html",
@@ -2334,7 +2342,7 @@
     },
     {
       "path": "site/operating-systems.html",
-      "sha256": "d347da0aff643f2668824037f8861ca15529dbee55580911152c6726e1f7aee8"
+      "sha256": "2f9b28b06b192911c2e304b57ba9b9435fca6200af21e4af354f7a5750e19bf4"
     },
     {
       "path": "site/owner-gm-governance-agreement-pack.html",
@@ -2414,11 +2422,11 @@
     },
     {
       "path": "site/pricing.html",
-      "sha256": "88c1161a5be26fa0798cde3a1ee1e5a0f300c29a030710e5ece33c5236231924"
+      "sha256": "169c67d84e6039b03af0e0764d1e0c41593740d9b9c4725348ea2d2024cfce1b"
     },
     {
       "path": "site/privacy.html",
-      "sha256": "fec2bb8ac2e1172b8b6c6b24ee5befd0988fd030ea4a5d5c78185d61173ddd60"
+      "sha256": "0a16e7b34c239786dfaca323714b6766045f3db69a239b957569c375d83cf470"
     },
     {
       "path": "site/qr-code-generator.html",
@@ -2430,11 +2438,11 @@
     },
     {
       "path": "site/refund.html",
-      "sha256": "fdf572846b5415322925cb5159bd25daf9ff609e79711ff907b8c2ae0f76671e"
+      "sha256": "77e80215378929af1678ad49880e55e20266fa11e1618e7a11d09471e324c950"
     },
     {
       "path": "site/register.html",
-      "sha256": "9c4e5a24a8d5ad69c07e30c65b0f7c39c7a74d7f31cd4a2ae232aa928d28c289"
+      "sha256": "2f6d41014d0451ed5358765a518995b66b7992dd746dca9159b1b7c6f50e4af4"
     },
     {
       "path": "site/registration-thanks.html",
@@ -2446,11 +2454,11 @@
     },
     {
       "path": "site/releases.html",
-      "sha256": "44ad53fcfc4fcf292ed05f381517ac9bb18a436ea90263d03849b13a2f718edb"
+      "sha256": "41b400f45f6e20dd8edd3a3cf2c27bf8f15101e8496b3c8ded6b5db7f9ecbfff"
     },
     {
       "path": "site/restaurant-ai-prompt-search.html",
-      "sha256": "3aa5b82f24b94503636f40eba6a3ba8c93e1d72f97e808960b64b4a830242393"
+      "sha256": "046a832bc6d212b2799df3dc55df67def2a739ef9e6557a16bce05a71f08ea10"
     },
     {
       "path": "site/restaurant-bar-beverage-inventory-ordering.html",
@@ -2689,6 +2697,10 @@
       "sha256": "cb6593e63744cac51c0c0594e14794010d036d997f8b2dd26dfd58ae916f2ffd"
     },
     {
+      "path": "site/results.html",
+      "sha256": "c75a796f05a201cf71eb8586afe1c2babe0c4328ba725faba729cc37e1a14a28"
+    },
+    {
       "path": "site/review-thanks.html",
       "sha256": "ed809d78cbe1206ad08afbfa2a496bfbb2fc3fb875353f8c35a029354a7d40e3"
     },
@@ -2706,7 +2718,7 @@
     },
     {
       "path": "site/sitemap.xml",
-      "sha256": "c4875f2d44665779081119e18f8ecdb6f09b1bbf9606aea825bd28593cc415e7"
+      "sha256": "8344020302a56c72cd5b9e8d11a637546528cd7eefe0215dc1cd52d444e2ea9d"
     },
     {
       "path": "site/standards-intelligence-manual.html",
@@ -2722,11 +2734,11 @@
     },
     {
       "path": "site/start-here.html",
-      "sha256": "11fd3493a72b61f0e1bcbee769c388767f45450ffbb347d10ea3ca264862c833"
+      "sha256": "4b6619a383cab59b9fb33944b0536efa0c50ec6990b360f92340485b40b3c159"
     },
     {
       "path": "site/support.html",
-      "sha256": "a30bf68ac2b943720aa85f981ba89835296311a0abaaa5a44485edb39a6dc7fd"
+      "sha256": "09328580ee979c7aba7e36cf3d93da00b8207c4abb98e8616948bcbd88393c14"
     },
     {
       "path": "site/system-tours.html",
@@ -2810,7 +2822,7 @@
     },
     {
       "path": "site/terms.html",
-      "sha256": "711433d080752953d610f2f7a9196ad22591ac018c0a9f20146d55124a1bc796"
+      "sha256": "198ee5d790c04cbea315415d0893aef416b255c8d23a73a19a3e8a4f1702a9aa"
     },
     {
       "path": "site/testing-room-manager.html",
@@ -2827,6 +2839,10 @@
     {
       "path": "site/toolkit.html",
       "sha256": "609191bd31a5c5dcdd5338dc9e5de23f3380dab07e5a25a2fe78e7265e49309f"
+    },
+    {
+      "path": "site/walkthrough.html",
+      "sha256": "5047aa561619022350af6cb209f2c14b3c6ecdb3b64eb6661a567ed7e374a8f2"
     },
     {
       "path": "site/windows-programs.html",
@@ -2874,7 +2890,7 @@
     },
     {
       "path": "functions/gravity-report/index.mjs",
-      "sha256": "e25e9ec9584de268a3acf3687b89b795b3405d4264aba05a48329b5628517e9a"
+      "sha256": "1ad82e61f09937ddd3502363e89555ac12c3ab56df8efbcf351c81deea74fa4b"
     },
     {
       "path": "functions/gravity-report/issues-11-15.json",
@@ -2919,6 +2935,10 @@
     {
       "path": "functions/identity.mjs",
       "sha256": "28b0fd83c554fee253f71843c03d03c32003146169fbbc3aa552f88fc410e429"
+    },
+    {
+      "path": "functions/library-access.mjs",
+      "sha256": "d3a8c176c05ea55f83d2ec31c2c26bc632806ec11d6db227623d9acc20e5249f"
     },
     {
       "path": "functions/pilot-room/index.mjs",
@@ -3035,6 +3055,10 @@
     {
       "path": "netlify/edge-functions/home-welcome-description.js",
       "sha256": "dbc3e879c678644b5a7a389d6e3544449513388e683cfb70a0d04fcaa56557d9"
+    },
+    {
+      "path": "netlify/edge-functions/library-gate.js",
+      "sha256": "9c616c9b3f4c964d4ddb10b695d77a817737fccdb4a953a473e286643b6c90b5"
     },
     {
       "path": "netlify/edge-functions/report-index.js",

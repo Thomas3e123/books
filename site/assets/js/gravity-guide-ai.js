@@ -52,7 +52,7 @@ const direct=[
   [/gravity[ -]?assist|work room|self-service/i,'Open Gravity Assist','/gravity-assist'],
   [/book reader|read.*book|digital book/i,'Open Gravity Book Reader','/book-reader'],
   [/books|workbooks/i,'Open Books','/books'],
-  [/resource center|customer resources|downloads?/i,'Open the Resource Center','/customer-resources'],
+  [/resource center|customer resources|downloads?/i,'Open the Customer Portal','/customer-resources'],
   [/start here|where.*start|getting started/i,'Open Start Here','/start-here'],
   [/help center|knowledge center|support/i,'Open Help','/help']
 ];

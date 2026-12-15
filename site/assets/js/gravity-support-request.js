@@ -84,7 +84,7 @@
       // independently verify staff routing, a notification or an SLA.
       accepted = true;
       status.textContent = 'The website returned a successful submission response. Your reference is ' +
-        acceptedReference + '. Save it for follow-up. This is not a Control Room case number, proof of delivery to a support person, or a guaranteed response time. To report a separate problem, reopen this page.';
+        acceptedReference + '. Save it for follow-up. This reference identifies your request. I reply within two business days. To report a separate problem, reopen this page.';
       offerEmailFollowUp(acceptedReference);
       try { window.sessionStorage.setItem(LAST_REF, acceptedReference); } catch (_) {}
       if (typeof window.gravityAnalyticsEvent === 'function') {

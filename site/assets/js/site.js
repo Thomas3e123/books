@@ -24,6 +24,7 @@
     ['/pricing', 'Pricing'],
     ['/register', 'Register']
   ];
+  if (/^\/gravity-report(?:[./-]|$)/.test(location.pathname)) primaryMenu=primaryMenu.filter(function(entry){return !['/pricing','/register'].includes(entry[0])});
   var publicSiteHeader = nav && nav.id === 'site-nav' ? nav.closest('header.site-header') : null;
   function makePublicLink(item) {
     var link = document.createElement('a');
@@ -168,7 +169,7 @@
     if (p.indexOf('register') >= 0 || p.indexOf('registration-thanks') >= 0) return 'Registration';
     if (p.indexOf('operating-system') >= 0 || p.indexOf('sales-intelligence') >= 0) return 'Operating Systems';
     if (p.indexOf('free-resources') >= 0 || p.indexOf('improvement-plans') >= 0) return 'Free Resources';
-    if (p.indexOf('customer-resources') >= 0) return 'Customer Resources';
+    if (p.indexOf('customer-resources') >= 0) return 'Customer Portal';
     if (p.indexOf('review') >= 0) return 'Reviews';
     if (p.indexOf('toolkit') >= 0) return 'Toolkit';
     if (p.indexOf('book') >= 0) return 'Books';
@@ -486,6 +487,12 @@
   // Founding Year registration gate for downloadable digital products.
   var REG_ACCESS_KEY = 'gravity_founding_year_download_access_v1';
   var PENDING_DOWNLOAD_KEY = 'gravity_pending_download_v1';
+  // Refresh old local registration flags before accessing completed downloads.
+  if (storageGet(REG_ACCESS_KEY)==='registered' && !/^\/gravity-report/.test(location.pathname)) {
+    fetch('/api/library/session',{cache:'no-store'}).then(function(r){
+      if(r.status===401)try{localStorage.removeItem(REG_ACCESS_KEY)}catch(_){}
+    }).catch(function(){});
+  }
   // Accept current and future official Gravity Windows releases without opening
   // the handoff to arbitrary third-party URLs or other GitHub repositories.
   function isOfficialWindowsBetaDownload(url) {
@@ -529,6 +536,16 @@
           window.clearTimeout(timeout);
         }
         if (!response.ok) throw new Error('Registration was not accepted (' + response.status + ').');
+        var access = await fetch('/api/library/register', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(Object.fromEntries(['email','first_name','role','primary_need','founding_year_feedback_expectation','bot-field'].map(function(k){return [k,payload.get(k)]})))
+        });
+        if (!access.ok || !(await access.json()).ok) {
+          notice.textContent='Your form was accepted but library access was not confirmed. Contact the Help Center before submitting again.';
+          registrationForm.dataset.submitting='accepted_without_storage';
+          if(submit)submit.textContent='Registration received';
+          return;
+        }
         // A 2xx response confirms only the form endpoint's response. It does
         // not prove delivery of a notification or staff review.
         if (!storageSet(REG_ACCESS_KEY, 'registered')) {
@@ -625,6 +642,8 @@
     // and release downloads gated, but let visitors save their own tool output.
     if (/^(blob:|data:)/i.test(raw)) return false;
     if (a.hasAttribute('data-no-registration-gate')) return false;
+    var pathname = new URL(a.href,location.href).pathname;
+    if (/^\/assets\/(samples|system-previews)\//.test(pathname) || /^\/assets\/downloads\/gravity-field-sheet-/.test(pathname) || /^\/gravity-report(?:\/|$)/.test(pathname)) return false;
     var clean = raw.split('#')[0].split('?')[0].toLowerCase();
     return a.hasAttribute('download') || /\.(pdf|zip|docx|xlsx|pptx|txt|csv)$/i.test(clean);
   }
@@ -669,7 +688,7 @@
   // Registration page context for users arriving from a download button.
   if (registrationForm && queryValue('download') === '1') {
     var heading = document.querySelector('.register-hero h1');
-    if (heading) heading.textContent = 'Register Once. Then Continue Your $0 Download.';
+    if (heading) heading.textContent = 'Register or sign in to continue your download.';
   }
 
 })();
@@ -804,7 +823,7 @@
     var t = textOf(status);
     var help = '';
     if (/In Development/i.test(t)) help = 'This item is still being built, refined, or prepared for print/retail. If a current digital download is shown, that digital edition remains available during Founding Year Access.';
-    else if (/Founding Year Access/i.test(t)) help = 'This completed digital resource is $0 through October 1, 2027. Registration is required for download, but no credit card, subscription, or automatic billing is required.';
+    else if (/Founding Year Access/i.test(t)) help = 'This completed digital resource is $0 through October 1, 2027. Registration is required for the completed library, but no credit card, subscription, or automatic billing is required.';
     if (!help) return;
     status.appendChild(document.createTextNode(' '));
     status.appendChild(makeTip(help));

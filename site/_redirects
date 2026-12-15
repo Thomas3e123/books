@@ -1,3 +1,9 @@
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_350_PROMPTS_2026-11-03.docx /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.docx 301!
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_350_PROMPTS_2026-11-03.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf 301!
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_325_PROMPTS_2026-10-20.docx /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.docx 301!
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_325_PROMPTS_2026-10-20.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf 301!
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_215_PROMPTS_2026-09-16.docx /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.docx 301!
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_215_PROMPTS_2026-09-16.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf 301!
 /gravity-report-guests /gravity-report-guests.html 200
 /gravity-report /gravity-report.html 200
 /gravity-report-thanks /gravity-report-thanks.html 200
@@ -120,8 +126,8 @@
 ## Legacy download aliases — canonical current files retained, duplicate bytes removed
 /assets/downloads/restaurant-managers-toolkit-book-2-labor-control-scheduling-planner-371-pages.pdf /assets/downloads/labor-control-scheduling-planner-gravity-elite-v2-2026-09-12-371-interior-372-digital-pages.pdf 301
 /assets/downloads/labor-control-scheduling-planner-gravity-elite-v2-2026-09-12-371-interior-pages.pdf /assets/downloads/labor-control-scheduling-planner-gravity-elite-v2-2026-09-12-371-interior-372-digital-pages.pdf 301
-/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_UPDATED_2026-09-05.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_215_PROMPTS_2026-09-16.pdf 301!
-/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_UPDATED_2026-09-05.docx /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_215_PROMPTS_2026-09-16.docx 301!
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_UPDATED_2026-09-05.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf 301!
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_UPDATED_2026-09-05.docx /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.docx 301!
 /assets/downloads/quiet-gravity-gravity-system-elite-pass-3-308-pages.pdf /assets/downloads/quiet-gravity-gravity-elite-2026-09-11-155-pages.pdf 301
 /assets/downloads/the-owners-chair-elite-pass-212-pages.pdf /assets/downloads/the-owners-chair-gravity-elite-2026-09-11-212-pages.pdf 301
 /assets/downloads/restaurant-managers-toolkit-book-3-sop-station-operations-builder-254-pages.pdf /assets/downloads/restaurant-sop-station-operations-builder-gravity-elite-v3-2026-09-13-258-pages.pdf 301
@@ -164,10 +170,14 @@
 /gravity-shift-lab                      /gravity-shift-lab.html                 200
 /shift-lab                              /gravity-shift-lab                      301
 
-/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_189_PROMPTS_2026-09-13.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_215_PROMPTS_2026-09-16.pdf 301!
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_189_PROMPTS_2026-09-13.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf 301!
 /assets/customer-resources/master/The_Gravity_System_Customer_Overview_Booklet_v1.4_2026-09-15.pdf /assets/customer-resources/current/Gravity_System_Overview_v1.8_2026-10-10.pdf 301!
-/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_189_PROMPTS_2026-09-13.docx /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_215_PROMPTS_2026-09-16.docx 301!
+/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_189_PROMPTS_2026-09-13.docx /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.docx 301!
 
+/results /results.html 200
+/walkthrough /walkthrough.html 200
+/customer-portal /customer-resources 301!
+/resource-center /customer-resources 301!
 /register                                /register.html                             200
 /registration-thanks                     /registration-thanks.html                  200
 
