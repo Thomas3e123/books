@@ -107,7 +107,7 @@ jobs:
             if(!/<meta[^>]*name=["']robots["'][^>]*noindex/.test(html))throw Error('Private screen exposed in search '+file);
           }
           const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
-          if(!home.includes('gravity-has-a-new-home'))throw Error('October 27 new-home homepage announcement missing');
+          if(!home.includes('For restaurant owners and managers turning recurring problems')||!home.includes('Start free — no card'))throw Error('Current homepage audience or access action missing');
           const report=fs.readFileSync('functions/gravity-report/index.mjs','utf8');
           if(!report.includes('gravity-has-a-new-home'))throw Error('Special editorial route unavailable');
           console.log('PUBLIC_CANDIDATE_PASS: fresh Gravity source, current tools, public indexable pages, private screens noindex, canonical sitemap');
