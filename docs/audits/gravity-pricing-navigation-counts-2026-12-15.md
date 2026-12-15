@@ -1,5 +1,9 @@
 # Gravity pricing, navigation and count update
 
+## Final corrections following the initial audit
+
+The two PDFs listed below were subsequently corrected and verified after permission to update them. The overview on page 6 and the ad in both locations now say 400. The downloadable historical workbook editions remain unchanged. The cover gallery label in `site/free-resources.html` now identifies selected covers from the 15-book catalog. The pricing page follows Support on future pricing and lists 15 books. The release workflow verifies both pages and both PDF copies.
+
 ## Verified counts
 
 - 400 AI prompts. The current search index contains 400 distinct numbered entries, 1–400.

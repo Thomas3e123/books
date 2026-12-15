@@ -218,6 +218,9 @@ jobs:
           done
           curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "$base/pricing" -o /tmp/gravity-pricing-live.html
           grep -Fq 'Register for download access' /tmp/gravity-pricing-live.html
+          grep -Fq 'Future pricing has not yet been established' /tmp/gravity-pricing-live.html
+          curl -fsSL --retry 4 --max-time 30 "$base/free-resources" -o /tmp/gravity-resources-live.html
+          grep -Fq 'Selected covers from the Gravity collection of 15 digital books and workbooks' /tmp/gravity-resources-live.html
           test "$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/ask-gravity")" = "301 $base/intelligence-ai"
           for page in / /pricing /books /support /start-here; do
             curl -fsSL --retry 5 --retry-all-errors "$base$page" -o /tmp/gravity-nav-live.html
