@@ -24,7 +24,7 @@
 
 ## Discovery
 
-Register joins the main navigation. Report articles and the Report index link to Start Here, Pricing and Register. /subscribe points to /gravity-report#subscribe. The existing register sitemap entry remains and pilot-room was added. Listing a page does not override indexing directives. Eleven additional system links supplement the four problem cards.
+Register joins the main navigation. Report articles and the Report index link to Start Here and Register. The owner confirmed that The Gravity Report will always be free, so its section menu omits Pricing. The main site keeps its separate resource pricing page. /subscribe points to /gravity-report#subscribe. The existing register sitemap entry remains and pilot-room was added. Listing a page does not override indexing directives. Eleven additional system links supplement the four problem cards.
 
 ## Registration review
 

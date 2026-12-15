@@ -2218,7 +2218,7 @@
     },
     {
       "path": "site/gravity-report.html",
-      "sha256": "36badb77fbee99ea9148806cbd6d614377f88cc5343fff6ed494d9bc8229ae01"
+      "sha256": "e8634fd47110a602b1baa5505f1340c2c6771b79b8d9abc66010ed7aaf1600bc"
     },
     {
       "path": "site/gravity-shift-lab-sw.js",
@@ -2874,7 +2874,7 @@
     },
     {
       "path": "functions/gravity-report/index.mjs",
-      "sha256": "21bfcfb5ecf5669279afd9240fbba7d592236e1f5990fb44d404fb45b59fbbc9"
+      "sha256": "696bdb0b63382411468784451d543c84929c4a5529755d98f7bda01fc03e9cca"
     },
     {
       "path": "functions/gravity-report/issues-11-15.json",

@@ -226,7 +226,9 @@ jobs:
             curl -fsSL --retry 5 --retry-all-errors "$base$page" -o /tmp/gravity-nav-live.html
             node -e 'const s=require("fs").readFileSync("/tmp/gravity-nav-live.html","utf8");const n=s.match(/<nav\b[^>]*id="site-nav"[^>]*>[\s\S]*?<\/nav>/i)?.[0]||"";if(!n.includes("/start-here")||!n.includes("/pricing"))throw Error("Live navigation incomplete")'
           done
-          echo 'GRAVITY_PRICING_AND_REDIRECT_LIVE_PASS'
+          curl -fsSL --retry 4 "$base/gravity-report" -o /tmp/gravity-report-free.html
+          grep -Fq 'will always be free' /tmp/gravity-report-free.html
+          echo 'GRAVITY_PRICING_AND_REDIRECT_LIVE_PASS
 
           # If this is missing, the Netlify CDN is not serving our verified _headers.
           release_hdr=$(curl --fail --silent --show-error --location --max-time 25 -I "$base/")

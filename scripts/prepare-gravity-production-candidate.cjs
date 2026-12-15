@@ -32,7 +32,7 @@ function walk(dir){
   // current released catalog, including pages built from older source headers.
   const addRoutes=nav=>{
     if(!/href=["']\/start-here["']/i.test(nav))nav=nav.replace(/(<nav\b[^>]*>)/i,'$1<a href="/start-here">Start Here</a>');
-    if(!/href=["']\/pricing["']/i.test(nav))nav=nav.replace(/<\/nav>/i,'<a href="/pricing">Pricing</a></nav>');
+    if(!nav.includes('report-section-nav')&&!/href=["']\/pricing["']/i.test(nav))nav=nav.replace(/<\/nav>/i,'<a href="/pricing">Pricing</a></nav>');
     if(!/href=["']\/register["']/i.test(nav))nav=nav.replace(/<\/nav>/i,'<a href="/register">Register</a></nav>');
     return nav;
   };
