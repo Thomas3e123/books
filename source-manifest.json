@@ -2874,7 +2874,7 @@
     },
     {
       "path": "functions/gravity-report/index.mjs",
-      "sha256": "696bdb0b63382411468784451d543c84929c4a5529755d98f7bda01fc03e9cca"
+      "sha256": "e25e9ec9584de268a3acf3687b89b795b3405d4264aba05a48329b5628517e9a"
     },
     {
       "path": "functions/gravity-report/issues-11-15.json",
