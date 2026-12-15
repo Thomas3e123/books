@@ -10,7 +10,7 @@
     },
     {
       "path": "site/_redirects",
-      "sha256": "c2dd5f39296fe7d292284fa0bbd3b19932a555966407ade685a5030906dd97a7"
+      "sha256": "dcb4761123f6ca5765b2d261ad6568d51ea4db31d86bf993843ddd71f51ae770"
     },
     {
       "path": "site/about.html",
@@ -2314,7 +2314,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "0899cb508c693369e5203b1b7dd46f533ec2fcefb2665d15a36b1aab40e2aa14"
+      "sha256": "09689b3865e047948e2160e7e7e3fa843096923a7ff878bae114bfc4f951a674"
     },
     {
       "path": "site/installation-improvement.html",
@@ -2411,6 +2411,10 @@
     {
       "path": "site/pilot-systems/system-19.html",
       "sha256": "f191469dbcb9824da8c9d1e4a38c8458ee850dc2f7ce4e6d86bb3aa69a6bd8fe"
+    },
+    {
+      "path": "site/pricing.html",
+      "sha256": "4c35226863f21b150d869e501db411ec21519221fa622b7b7790d62628c0f779"
     },
     {
       "path": "site/privacy.html",

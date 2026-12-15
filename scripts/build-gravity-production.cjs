@@ -25,6 +25,13 @@ if(fs.existsSync(promptIndex)){
  const prompts=JSON.parse(fs.readFileSync(promptIndex,'utf8'));
  if(!Array.isArray(prompts)||prompts.length!==400)throw Error('Current AI workbook index must contain 400 prompts');
 }
+const bookCatalog=path.join(source,'assets/reader/catalog.json');
+if(fs.existsSync(bookCatalog)){
+ const books=JSON.parse(fs.readFileSync(bookCatalog,'utf8')).books;
+ if(!Array.isArray(books)||books.length!==15||new Set(books.map(b=>b.id)).size!==15)
+   throw Error('Current Book Reader catalog must contain 15 unique books and workbooks');
+}
+
 const CURRENT_COPY_FIXES=[
  ['The Restaurant AI Prompts & Systems Workbook currently contains 250 prompts','The Restaurant AI Prompts & Systems Workbook currently contains 400 prompts'],
  ['The Restaurant AI Prompts & Systems Workbook currently contains 325 prompts','The Restaurant AI Prompts & Systems Workbook currently contains 400 prompts'],
@@ -56,12 +63,14 @@ function normalizeCurrentCopy(html){
 // Publish the compact public menu in the initial HTML, including on nested URLs.
 const publicMenu = [
     ['/', 'Home'],
+    ['/start-here', 'Start Here'],
     ['/#problem-path', 'Choose a Problem'],
     ['/operating-systems', 'Operating Systems'],
     ['/gravity-assist', 'Gravity Assist'],
     ['/gravity-report', 'The Gravity Report'],
     ['/help-center', 'Help'],
-    ['/#browse-catalog', 'Browse Catalog']
+    ['/#browse-catalog', 'Browse Catalog'],
+    ['/pricing', 'Pricing']
   ];
 function labelPublicNavigation(html, rel) {
  const route = '/' + rel.replace(/(?:^|\/)index\.html$/, '').replace(/\.html$/, '');
@@ -71,6 +80,7 @@ function labelPublicNavigation(html, rel) {
  }).join('');
  if (!/\bid=["']site-nav["']/.test(html)) return html;
  html = html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, footer => {
+  if (!footer.includes('gravity-catalog-facts')) footer = footer.replace('</footer>', '<p class="gravity-catalog-facts">15 digital books and workbooks · 400 AI prompts</p></footer>');
   footer = footer.replace(/(<a\b[^>]*href=["']\/privacy["'][^>]*>[\s\S]*?<\/a>)/i, '$1 <a href="/cookies#analytics-settings">Cookie settings</a>');
   if (/href=["']\/pilot-room["']/.test(footer)) return footer;
   return footer.replace(/(<a\b[^>]*href=["']\/help-center["'][^>]*>[\s\S]*?<\/a>)/i, '$1 <a href="/pilot-room">Pilot Room</a>');

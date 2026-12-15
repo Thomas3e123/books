@@ -194,6 +194,10 @@
 /assets/samples/gravity-restaurant-sop-library-volume-2-sample.pdf /gravity-sop-library-volume-2 301!
 /favicon.ico /assets/images/gravity-system-mark.svg 301!
 
+# Founding Year pricing and legacy Ask Gravity route
+/pricing /pricing.html 200
+/ask-gravity /intelligence-ai 301!
+
 /*                                     /404.html                                  404
 
 
