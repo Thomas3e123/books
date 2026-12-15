@@ -67,6 +67,8 @@ jobs:
           const fs=require('node:fs'),path=require('node:path');
           const root='build/gravity-production-candidate';
           if(!fs.readFileSync(path.join(root,'pricing.html'),'utf8').includes('Register for download access'))throw Error('Pricing CTA missing');
+          const menu=fs.readFileSync(path.join(root,'assets/js/site.js'),'utf8').split('var primaryMenu = [')[1].split('];')[0];
+          if(!menu.includes("'/pricing'")||!menu.includes("'/start-here'")) throw Error('Browser navigation incomplete');
           const redirects=fs.readFileSync(path.join(root,'_redirects'),'utf8');
           if(!/^\/ask-gravity\s+\/intelligence-ai\s+301!/m.test(redirects)||!/^\/pricing\s+\/pricing.html\s+200/m.test(redirects))throw Error('Pricing or redirect rule missing');
           for(const page of ['index.html','pricing.html','books.html','support.html','start-here.html']){

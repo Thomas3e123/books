@@ -7,6 +7,13 @@
 - The current facts file already records 400 and 15. The production footer now displays these figures consistently. No PDF was edited.
 
 
+## Rendered menu follow-up
+
+- `site/assets/js/site.js` restores Start Here and Pricing when the browser reconstructs the menu.
+- `site/free-resources.html` corrects 13 to 15 and links to the Reader catalog.
+- `tests/browser/public-navigation-edge.spec.cjs` checks both links in the nine-item menu.
+- The candidate builder versions the menu script to avoid stale browser copies. The release workflow checks both browser links.
+
 ## Source files changed
 
 - `site/pricing.html` — Founding Year pricing page and registration link.

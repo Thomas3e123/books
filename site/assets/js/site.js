@@ -14,12 +14,14 @@
   // manager screens, and their own internal controls are intentionally excluded.
   var primaryMenu = [
     ['/', 'Home'],
+    ['/start-here', 'Start Here'],
     ['/#problem-path', 'Choose a Problem'],
     ['/operating-systems', 'Operating Systems'],
     ['/gravity-assist', 'Gravity Assist'],
     ['/gravity-report', 'The Gravity Report'],
     ['/help-center', 'Help'],
-    ['/#browse-catalog', 'Browse Catalog']
+    ['/#browse-catalog', 'Browse Catalog'],
+    ['/pricing', 'Pricing']
   ];
   var publicSiteHeader = nav && nav.id === 'site-nav' ? nav.closest('header.site-header') : null;
   function makePublicLink(item) {

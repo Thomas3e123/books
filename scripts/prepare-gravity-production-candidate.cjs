@@ -18,6 +18,7 @@ if(destination===source||source.startsWith(destination+path.sep))throw Error('Un
 fs.mkdirSync(path.dirname(destination),{recursive:true});
 fs.rmSync(destination,{recursive:true,force:true});
 fs.cpSync(source,destination,{recursive:true});
+const menuVersion=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(source,'assets/js/site.js'))).digest('hex').slice(0,16);
 let pages=0;
 function walk(dir){
  for(const item of fs.readdirSync(dir,{withFileTypes:true})){
@@ -25,6 +26,7 @@ function walk(dir){
   if(item.isDirectory()){walk(full);continue}
   if(!full.endsWith('.html'))continue;
   let html=fs.readFileSync(full,'utf8');
+  html=html.replace(/(\bsrc=["']\/?assets\/js\/site\.js)(?:\?v=[^"']*)?(?=["'])/gi,'$1?v='+menuVersion);
   // Keep the live candidate's navigation and catalog facts in sync with the
   // current released catalog, including pages built from older source headers.
   const addRoutes=nav=>{

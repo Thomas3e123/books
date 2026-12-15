@@ -1798,7 +1798,7 @@
     },
     {
       "path": "site/assets/js/site.js",
-      "sha256": "c15389c58e558dc6e167e8f4ad33346c89c3f58aa6bb8c27fd7b382e36062cbe"
+      "sha256": "a5ba3c5ff3f64dbf449b666434a1ab86e86b3c70078869ade7d8cf642d32a854"
     },
     {
       "path": "site/assets/js/testing-room.js",
@@ -2142,7 +2142,7 @@
     },
     {
       "path": "site/free-resources.html",
-      "sha256": "3cec9696ef8bd0f3f67e9ae5b04b3ce5ef5cf99c5247a80864af16c48e87aeeb"
+      "sha256": "4431bc90b4eaf182f9938dd78fbcfd220b12c8c69339bb47fa5572ee8d8b0086"
     },
     {
       "path": "site/gravity-assist.html",
