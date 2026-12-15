@@ -150,7 +150,7 @@ jobs:
           # ERR_MODULE_NOT_FOUND @netlify/database.
           cp -a functions "$release_dir/functions"
           cp -a handbook "$release_dir/handbook"
-          cp package.json package-lock.json "$release_dir/"
+          cp package.json package-lock.json source-manifest.json "$release_dir/"
           mkdir -p "$release_dir/netlify/database"
           cp -a netlify/database/migrations "$release_dir/netlify/database/"
           # Real installation, not a symlink outside the deployment root.
