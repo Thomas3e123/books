@@ -211,6 +211,11 @@ jobs:
         run: |
           set -euo pipefail
           base=https://gravityleadershipsystem.com
+          # Verify both current public PDFs against the reviewed release.
+          for pdf in assets/customer-resources/current/Gravity_System_Overview_v1.8_2026-10-10.pdf assets/samples/the-complete-gravity-system-one-page-ad.pdf; do
+            curl -fsSL --retry 4 --max-time 30 "$base/$pdf" -o /tmp/gravity-public-copy.pdf
+            cmp "site/$pdf" /tmp/gravity-public-copy.pdf
+          done
           curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "$base/pricing" -o /tmp/gravity-pricing-live.html
           grep -Fq 'Register for download access' /tmp/gravity-pricing-live.html
           test "$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/ask-gravity")" = "301 $base/intelligence-ai"
