@@ -197,6 +197,7 @@
 # Founding Year pricing and legacy Ask Gravity route
 /pricing /pricing.html 200
 /ask-gravity /intelligence-ai 301!
+/subscribe /gravity-report#subscribe 301!
 
 /*                                     /404.html                                  404
 

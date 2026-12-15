@@ -21,7 +21,8 @@
     ['/gravity-report', 'The Gravity Report'],
     ['/help-center', 'Help'],
     ['/#browse-catalog', 'Browse Catalog'],
-    ['/pricing', 'Pricing']
+    ['/pricing', 'Pricing'],
+    ['/register', 'Register']
   ];
   var publicSiteHeader = nav && nav.id === 'site-nav' ? nav.closest('header.site-header') : null;
   function makePublicLink(item) {

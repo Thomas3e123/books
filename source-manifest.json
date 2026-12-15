@@ -10,7 +10,7 @@
     },
     {
       "path": "site/_redirects",
-      "sha256": "dcb4761123f6ca5765b2d261ad6568d51ea4db31d86bf993843ddd71f51ae770"
+      "sha256": "a5f93cb91351016f9387343c625eab939801515655bc51e9ca7832fe4c5e6915"
     },
     {
       "path": "site/about.html",
@@ -1798,7 +1798,7 @@
     },
     {
       "path": "site/assets/js/site.js",
-      "sha256": "a5ba3c5ff3f64dbf449b666434a1ab86e86b3c70078869ade7d8cf642d32a854"
+      "sha256": "91d9c799bd87e40d27bd00aea2b22604e273b775393ad1cf21f0d4f767ef4fbc"
     },
     {
       "path": "site/assets/js/testing-room.js",
@@ -2118,7 +2118,7 @@
     },
     {
       "path": "site/books.html",
-      "sha256": "a58949b2b01703e53b7cf305645d4ca3df3bfbf7794d95760b9d935ec7cbd008"
+      "sha256": "6fe48d5601f812acdedd48d09e5bcecb8b5d5665b9931b89cdd0ebc0a7cdbad4"
     },
     {
       "path": "site/contact.html",
@@ -2142,7 +2142,7 @@
     },
     {
       "path": "site/free-resources.html",
-      "sha256": "9db6f02f3afdabd6286713bf63f63ff8b937341f298267c7d17e31893ce3283b"
+      "sha256": "a06c38ef61d3baa20a8bb90f4538b7717c11bd82cd38ddebd42be62186339092"
     },
     {
       "path": "site/gravity-assist.html",
@@ -2218,7 +2218,7 @@
     },
     {
       "path": "site/gravity-report.html",
-      "sha256": "b84eb9237217e32538b96881af4f4f31d7a83043ccc1dbfc3b69bcce90406b9e"
+      "sha256": "36badb77fbee99ea9148806cbd6d614377f88cc5343fff6ed494d9bc8229ae01"
     },
     {
       "path": "site/gravity-shift-lab-sw.js",
@@ -2270,7 +2270,7 @@
     },
     {
       "path": "site/gravity-system-field-guide.html",
-      "sha256": "1126d1e7f989561548173667c330e8174084be2760cada000d007446343203a0"
+      "sha256": "0063e8e2fcc6e7c8c5f00f37576c7a099ef231ca640e261bea7d7431e99b8011"
     },
     {
       "path": "site/gravity-vs-7shifts-and-restaurantowner.html",
@@ -2302,7 +2302,7 @@
     },
     {
       "path": "site/help-center.html",
-      "sha256": "4907fb5787efa86f5a9ec53a150a8cd8d038daa9f5c60d7384d025c43f0d5ee6"
+      "sha256": "7217d9f8c900268ae29cd0fb6f615c5ca0495d2d83a3364984dbb61c5a840966"
     },
     {
       "path": "site/hiring-interviewing-employee-retention-tracker.html",
@@ -2314,7 +2314,7 @@
     },
     {
       "path": "site/index.html",
-      "sha256": "09689b3865e047948e2160e7e7e3fa843096923a7ff878bae114bfc4f951a674"
+      "sha256": "aecd95510454206652b05ae43b54e021c7fc55cf322b2fd75007e434daad38cd"
     },
     {
       "path": "site/installation-improvement.html",
@@ -2326,7 +2326,7 @@
     },
     {
       "path": "site/knowledge-center.html",
-      "sha256": "85781af78b5d0ef17572decb2290a2db0e6539bc66b76552a89edcb26b5dad51"
+      "sha256": "5e0993c187f0bc7aa1a053ffee4338044f3728b9947e4e760dc7db1c875b63e5"
     },
     {
       "path": "site/manager-readiness-leadership-development.html",
@@ -2454,11 +2454,11 @@
     },
     {
       "path": "site/restaurant-bar-beverage-inventory-ordering.html",
-      "sha256": "d7ce001928f99c9972837879c206f45c20117aafe07ba543f2ed565603be4725"
+      "sha256": "3247890b6f30d7874e252a840c0465dea753e0c1418b25a665bff982d357b626"
     },
     {
       "path": "site/restaurant-bar-beverage-pour-cost-control.html",
-      "sha256": "b26336febe4889e6ffaba135e581f34d3b5e77b8d05d4b4d710e44fa30920d29"
+      "sha256": "e6e5fb6230a04744bb9b1aabe9baeefc9ba162313b812daf53cd4a6a3db686f0"
     },
     {
       "path": "site/restaurant-cleaning-checklist.html",
@@ -2706,7 +2706,7 @@
     },
     {
       "path": "site/sitemap.xml",
-      "sha256": "1ec1d6bc13c4931efd378076682d7aabb6e9eaf77c594abb23589a2206006c98"
+      "sha256": "c4875f2d44665779081119e18f8ecdb6f09b1bbf9606aea825bd28593cc415e7"
     },
     {
       "path": "site/standards-intelligence-manual.html",
@@ -2794,7 +2794,7 @@
     },
     {
       "path": "site/system-workspaces/index.html",
-      "sha256": "8f8755debc820145120ea1868befb33a23071b8bdb91da0dc8afe90206de7f8e"
+      "sha256": "074d517d8bd3fc7b09a81a3ed3c7d15d58ecca5018d61e1715edb9033ccbcf18"
     },
     {
       "path": "site/system-workspaces/workspace-engine.js",
@@ -2874,7 +2874,7 @@
     },
     {
       "path": "functions/gravity-report/index.mjs",
-      "sha256": "683bc835b0896181199b3b6b0389900d2f2779746756f340c1037c7d04604187"
+      "sha256": "21bfcfb5ecf5669279afd9240fbba7d592236e1f5990fb44d404fb45b59fbbc9"
     },
     {
       "path": "functions/gravity-report/issues-11-15.json",

@@ -70,7 +70,8 @@ const publicMenu = [
     ['/gravity-report', 'The Gravity Report'],
     ['/help-center', 'Help'],
     ['/#browse-catalog', 'Browse Catalog'],
-    ['/pricing', 'Pricing']
+    ['/pricing', 'Pricing'],
+    ['/register', 'Register']
   ];
 function labelPublicNavigation(html, rel) {
  const route = '/' + rel.replace(/(?:^|\/)index\.html$/, '').replace(/\.html$/, '');
@@ -127,7 +128,7 @@ function validateArticleMetadata(html,rel){
   }
  }
 }
-const publicUrls = new Set();
+const publicUrls = new Set([origin+'/register',origin+'/pilot-room']);
 function recordPublicPage(html, file) {
  if (file === 'gravity-report.html' || privatePage.test(file) || file.includes('/')) return;
  const route = file === 'index.html' ? '/' : '/' + file.replace(/\.html$/, '');
@@ -152,7 +153,7 @@ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
  let s=fs.readFileSync(p,'utf8').replaceAll('https://gravity-leadership-system.netlify.app',origin).replaceAll('https://gravity-migration--gravity-leadership-system.netlify.app',origin);
  if(e.name.endsWith('.html')){
   const rel=path.relative(out,p).split(path.sep).join('/');
-  s=labelPublicNavigation(normalizeCurrentCopy(s),rel);
+  s=require('./gravity-guide-next.cjs')(labelPublicNavigation(normalizeCurrentCopy(s),rel),rel);
   if (/src=["'][^"']*assets\/js\/(?:site|product-analytics)\.js[?"']/.test(s)) {
    s=s.replace(/<head\b[^>]*>/i, head => head + '<script defer src="/assets/js/gravity-cookie-choice.js"></script><link rel="stylesheet" href="/assets/css/gravity-cookie-choice.css">');
   }

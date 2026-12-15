@@ -27,11 +27,13 @@ function walk(dir){
   if(!full.endsWith('.html'))continue;
   let html=fs.readFileSync(full,'utf8');
   html=html.replace(/(\bsrc=["']\/?assets\/js\/site\.js)(?:\?v=[^"']*)?(?=["'])/gi,'$1?v='+menuVersion);
+  html=require('./gravity-guide-next.cjs')(html,path.relative(destination,full).split(path.sep).join('/'));
   // Keep the live candidate's navigation and catalog facts in sync with the
   // current released catalog, including pages built from older source headers.
   const addRoutes=nav=>{
     if(!/href=["']\/start-here["']/i.test(nav))nav=nav.replace(/(<nav\b[^>]*>)/i,'$1<a href="/start-here">Start Here</a>');
     if(!/href=["']\/pricing["']/i.test(nav))nav=nav.replace(/<\/nav>/i,'<a href="/pricing">Pricing</a></nav>');
+    if(!/href=["']\/register["']/i.test(nav))nav=nav.replace(/<\/nav>/i,'<a href="/register">Register</a></nav>');
     return nav;
   };
   const mainNav=/<nav\b(?=[^>]*\bid=["']site-nav["'])[^>]*>[\s\S]*?<\/nav>/gi;

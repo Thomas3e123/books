@@ -74,7 +74,7 @@ jobs:
           for(const page of ['index.html','pricing.html','books.html','support.html','start-here.html']){
             const html=fs.readFileSync(path.join(root,page),'utf8');
             const nav=html.match(/<nav\b[^>]*id="site-nav"[^>]*>[\s\S]*?<\/nav>/i)?.[0]||'';
-            if(!nav.includes('/start-here')||!nav.includes('/pricing'))throw Error('Navigation incomplete: '+page);
+            if(!nav.includes('/start-here')||!nav.includes('/pricing')||!nav.includes('/register'))throw Error('Navigation incomplete: '+page);
           }
           NODE
 
