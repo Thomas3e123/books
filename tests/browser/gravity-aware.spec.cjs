@@ -1,7 +1,8 @@
+const {acceptLibraryRegistration}=require('./library-fixture.cjs');
 const {test,expect}=require('@playwright/test');
 test('Homepage routes visitors through the problem-first path',async({page})=>{
   await page.goto('/');
-  const link=page.getByRole('link',{name:'Choose the problem to work on'});
+  const link=page.getByRole('link',{name:'Choose your problem',exact:true});
   await expect(link).toHaveAttribute('href','#problem-path');
   await link.click();
   await expect(page).toHaveURL(/#problem-path$/);
@@ -36,6 +37,7 @@ test('20-question assessment remains on page',async({page})=>{await page.goto('/
 test('No Muse links on homepage or Gravity Aware',async({page})=>{for(const url of ['/','/gravity-aware']){await page.goto(url);await expect(page.locator('a[href*="muse.ai"]')).toHaveCount(0);}});
 
 test('Successful download registration counts once and keeps marketing consent separate',async({page})=>{
+  await acceptLibraryRegistration(page);
   await page.route('http://127.0.0.1:8765/',route=>{
     if(route.request().method()==='POST')return route.fulfill({status:200,contentType:'text/plain',body:'Accepted'});
     return route.continue();

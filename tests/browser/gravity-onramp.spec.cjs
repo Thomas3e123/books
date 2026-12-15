@@ -9,7 +9,7 @@ test('Homepage and first visit guide open the Leak Finder before the full system
   await welcomeLink.click();
   await expect(page.locator('#gravity-quick-title')).toHaveText('Food-Cost Leak Finder');
   await page.goto('/');
-  await page.getByRole('link',{name:'Choose the problem to work on'}).click();
+  await page.getByRole('link',{name:'Choose your problem',exact:true}).click();
   await expect(page).toHaveURL(/#problem-path$/);
   const foodCost=page.locator('#problem-path').getByRole('link',{name:'Start the Food-Cost Leak Finder'});
   await expect(foodCost).toHaveAttribute('href',flow);

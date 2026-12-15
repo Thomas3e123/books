@@ -82,6 +82,9 @@ jobs:
           workspace=build/gravity-production-candidate/system-workspaces/grv-f/index.html
           grep -Fq 'handoff.textContent=source' "$workspace"
           if grep -Fiq '"/script>"' "$workspace"; then exit 1; fi
+          grep -Fq 'libraryConfirmed = access.ok' build/gravity-production-candidate/assets/js/site.js
+          library_hash=$(sha256sum build/gravity-production-candidate/assets/js/site.js | cut -c1-16)
+          grep -Fq "site.js?v=$library_hash" build/gravity-production-candidate/register.html
           node scripts/audit-gravity-launch-links.cjs --strict
           node - <<'NODE'
           const fs=require('fs'),path=require('path');

@@ -72,7 +72,7 @@ test('Success requires an HTTP success, sends structured fields, saves reference
   const ref=body.get('case_reference');
   expect(ref).toMatch(/^GRV-SUP-\d{8}-[A-F0-9]{16}$/);
   await expect(page.locator('#support-submission-status')).toContainText(ref);
-  await expect(page.locator('#support-submission-status')).toContainText('not a Control Room case number');
+  await expect(page.locator('#support-submission-status')).toContainText('This reference identifies your request. I reply within two business days.');
   const followUp=page.locator('#support-submission-status a');
   await expect(followUp).toHaveText('Follow up by email with this reference');
   await expect(followUp).toHaveAttribute('href',new RegExp('^mailto:thomas\\.butler@gravityleadershipsystem\\.com\\?subject='));

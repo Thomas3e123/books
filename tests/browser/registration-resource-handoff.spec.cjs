@@ -1,6 +1,8 @@
+const {acceptLibraryRegistration}=require('./library-fixture.cjs');
 const {test,expect}=require('@playwright/test');
 
 test('New registration leads to the live Free Resources library, not unfinished fulfillment',async({page})=>{
+  await acceptLibraryRegistration(page);
   await page.route('http://127.0.0.1:8765/',route=>{
     if(route.request().method()==='POST')return route.fulfill({status:200,contentType:'text/plain',body:'Accepted'});
     return route.continue();
@@ -47,6 +49,7 @@ test('Visiting registration confirmation directly does not invent registration',
 
 test('Accepted registration can open all 15 books immediately on the same phone or browser',async({page})=>{
   // Simulate an accepted Netlify form POST; never create a real customer record.
+  await acceptLibraryRegistration(page);
   await page.route('http://127.0.0.1:8765/',route=>{
     if(route.request().method()==='POST')return route.fulfill({status:200,contentType:'text/plain',body:'Accepted'});
     return route.continue();

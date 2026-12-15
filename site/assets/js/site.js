@@ -536,11 +536,24 @@
           window.clearTimeout(timeout);
         }
         if (!response.ok) throw new Error('Registration was not accepted (' + response.status + ').');
-        var access = await fetch('/api/library/register', {
-          method:'POST', headers:{'Content-Type':'application/json'},
-          body:JSON.stringify(Object.fromEntries(['email','first_name','role','primary_need','founding_year_feedback_expectation','bot-field'].map(function(k){return [k,payload.get(k)]})))
-        });
-        if (!access.ok || !(await access.json()).ok) {
+        // The form is already accepted. A failed library request must never
+        // invite a second form submission or grant unconfirmed access.
+        var libraryConfirmed = false;
+        var libraryController = new AbortController();
+        var libraryTimeout = window.setTimeout(function () { libraryController.abort(); }, 20000);
+        try {
+          var access = await fetch('/api/library/register', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            signal:libraryController.signal,
+            body:JSON.stringify(Object.fromEntries(['email','first_name','role','primary_need','founding_year_feedback_expectation','bot-field'].map(function(k){return [k,payload.get(k)]})))
+          });
+          libraryConfirmed = access.ok && (await access.json()).ok === true;
+        } catch (_) {
+          libraryConfirmed = false;
+        } finally {
+          window.clearTimeout(libraryTimeout);
+        }
+        if (!libraryConfirmed) {
           notice.textContent='Your form was accepted but library access was not confirmed. Contact the Help Center before submitting again.';
           registrationForm.dataset.submitting='accepted_without_storage';
           if(submit)submit.textContent='Registration received';
