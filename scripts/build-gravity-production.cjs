@@ -157,6 +157,7 @@ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
   if (/src=["'][^"']*assets\/js\/(?:site|product-analytics)\.js[?"']/.test(s)) {
    s=s.replace(/<head\b[^>]*>/i, head => head + '<script defer src="/assets/js/gravity-cookie-choice.js"></script><link rel="stylesheet" href="/assets/css/gravity-cookie-choice.css">');
   }
+  s=require('./gravity-library-copy.cjs')(s,rel);
   validateArticleMetadata(s,rel);
   recordPublicPage(s,rel);
   // Rewrite every *local* HTML JavaScript or stylesheet URL to its content hash.
@@ -174,7 +175,7 @@ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
   s=s.replace(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi,'');
   s=s.replace(/<head\b[^>]*>/i,m=>m+'\n<meta name="robots" content="'+(privatePage.test(rel)?'noindex,nofollow':'index,follow,max-image-preview:large')+'">');pages++;
  }
- fs.writeFileSync(p,require('./gravity-library-copy.cjs')(s,rel));
+ fs.writeFileSync(p,s);
 }}
 walk(out);
 writeProductionSitemaps();

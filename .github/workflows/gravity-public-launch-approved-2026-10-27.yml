@@ -218,6 +218,13 @@ jobs:
           grep -Fq 'Operator quotes' /tmp/results-live.html
           curl -fsSL --retry 4 "$base/assets/samples/gravity-sample-pack.zip" -o /tmp/sample.zip
           unzip -tq /tmp/sample.zip
+          for path in /assets/customer-resources/current/Gravity_Start_Here_v2.6_2026-10-10.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf; do
+            redirect="$(curl -sS --retry 3 -o /dev/null -w '%{http_code} %{redirect_url}' "$base$path")"
+            [[ "$redirect" == "302 $base/register?download=1"* ]] || { echo "Library redirect missing for $path"; exit 1; }
+          done
+          curl -fsSL --retry 3 "$base/site-pages.xml" -o /tmp/gravity-library-map.xml
+          grep -Fq '/pilot-room</loc>' /tmp/gravity-library-map.xml
+          grep -Fq '/register</loc>' /tmp/gravity-library-map.xml
           # Verify both current public PDFs against the reviewed release.
           for pdf in assets/customer-resources/current/Gravity_System_Overview_v1.8_2026-10-10.pdf assets/samples/the-complete-gravity-system-one-page-ad.pdf; do
             curl -fsSL --retry 4 --max-time 30 "$base/$pdf" -o /tmp/gravity-public-copy.pdf

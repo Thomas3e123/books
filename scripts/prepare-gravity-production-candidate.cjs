@@ -64,6 +64,8 @@ function walk(dir){
  }
 }
 walk(destination);
+// Preserve the alternate build's public page sitemap on isolated CLI releases.
+fs.copyFileSync(path.join(destination,'sitemap.xml'),path.join(destination,'site-pages.xml'));
 const {ensureMenus,auditMenus}=require('./gravity-navigation-consistency.cjs');
 const menuReport=ensureMenus(destination);
 auditMenus(destination);

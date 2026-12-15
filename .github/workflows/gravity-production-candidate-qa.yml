@@ -110,7 +110,7 @@ jobs:
             exit 0
           fi
           export NETLIFY_AUTH_TOKEN="$token"
-          npx --yes netlify-cli@26 deploy --site fa5d39a0-bef9-4ff1-9c28-57d585d741d7 --dir build/gravity-release-review --functions functions --context deploy-preview --alias gravity-release-review --message "GRAVITY RELEASE REVIEW ONLY / NOINDEX / NOT PRODUCTION" --json > /tmp/gravity-release-review.json
+          npx --yes netlify-cli@26 deploy --no-build --site fa5d39a0-bef9-4ff1-9c28-57d585d741d7 --dir build/gravity-release-review --functions functions --context deploy-preview --alias gravity-release-review --message "GRAVITY RELEASE REVIEW ONLY / NOINDEX / NOT PRODUCTION" --json > /tmp/gravity-release-review.json
           node -e 'const v=require("/tmp/gravity-release-review.json");console.log(JSON.stringify({url:v.deploy_url||v.url,id:v.deploy_id},null,2))'
       - name: Validate public review alias without publishing
         shell: bash

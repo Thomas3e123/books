@@ -93,9 +93,14 @@ Paths below keep their original addresses except for the workbook updates. The s
 - Registration · `/assets/free-resources/packages/current/GRV-SF_SYSTEM_RELEASE_1.3_2026-08-22.zip`
 - Registration · `/assets/free-resources/packages/current/GRV-T_SYSTEM_RELEASE_1.1_2026-08-22.zip`
 
+## Verification notes
+
+The production release recognized two existing registrations. Live anonymous checks returned a registration redirect for the full workbook and Start Here guide, a public Field Sheet and a six-file ZIP. The callback, session and single-use link were tested with a simulated database and mail transport. No live sign-in email was sent. The preview alias requires authentication for separate staging tests.
+
 ## Files in this release
 
 - `.github/workflows/gravity-public-launch-approved-2026-10-27.yml`
+- `.github/workflows/gravity-production-candidate-qa.yml`
 - `docs/audits/gravity-full-prompt-dec15.md`
 - `functions/gravity-report/index.mjs`
 - `functions/library-access.mjs`
