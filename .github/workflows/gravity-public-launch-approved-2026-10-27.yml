@@ -212,6 +212,10 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "$base/pricing" -o /tmp/gravity-pricing-live.html
           grep -Fq 'Register for download access' /tmp/gravity-pricing-live.html
           test "$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/ask-gravity")" = "301 $base/intelligence-ai"
+          for page in / /pricing /books /support /start-here; do
+            curl -fsSL --retry 5 --retry-all-errors "$base$page" -o /tmp/gravity-nav-live.html
+            node -e 'const s=require("fs").readFileSync("/tmp/gravity-nav-live.html","utf8");const n=s.match(/<nav\b[^>]*id="site-nav"[^>]*>[\s\S]*?<\/nav>/i)?.[0]||"";if(!n.includes("/start-here")||!n.includes("/pricing"))throw Error("Live navigation incomplete")'
+          done
           echo 'GRAVITY_PRICING_AND_REDIRECT_LIVE_PASS'
 
           # If this is missing, the Netlify CDN is not serving our verified _headers.

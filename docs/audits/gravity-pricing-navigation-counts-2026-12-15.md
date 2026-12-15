@@ -17,6 +17,7 @@
 - `scripts/prepare-gravity-production-candidate.cjs` — adds links and current footer counts to the release candidate.
 - `scripts/gravity-navigation-consistency.cjs` — adds Pricing to the fallback site menu.
 - `.github/workflows/gravity-public-launch-approved-2026-10-27.yml` — checks the pricing page, redirect and navigation before release and verifies live routes after release.
+- `scripts/verify-gravity-preview.cjs` — audits the generated candidate menus.
 - `source-manifest.json` — regenerated with node scripts/update-manifest.cjs.
 - `docs/audits/gravity-pricing-navigation-counts-2026-12-15.md` — this report.
 
