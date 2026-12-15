@@ -216,6 +216,7 @@ jobs:
           base=https://gravityleadershipsystem.com
           curl -fsSL --retry 4 "$base/results" -o /tmp/results-live.html
           grep -Fq 'Operator quotes' /tmp/results-live.html
+          grep -Fq 'more than 36 years of restaurant experience' /tmp/results-live.html
           curl -fsSL --retry 4 "$base/assets/samples/gravity-sample-pack.zip" -o /tmp/sample.zip
           unzip -tq /tmp/sample.zip
           for path in /assets/customer-resources/current/Gravity_Start_Here_v2.6_2026-10-10.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf; do
