@@ -11,7 +11,7 @@ const LINKS=[
   ['Home','/'],['Start Here','/start-here'],['Gravity Assist','/gravity-assist'],
   ['15 Systems','/operating-systems'],['Books','/books'],
   ['Windows Programs','/windows-programs'],['Testing Room','/testing-room'],
-  ['Employee Access','/e'],['Knowledge Center','/knowledge-center'],['Contact','/contact']
+  ['Employee Access','/e'],['Knowledge Center','/knowledge-center'],['Contact','/contact'],['Pricing','/pricing']
 ];
 const css=`<style id="gravity-site-menu-access-css">
 #gravity-site-menu-access{display:flex;justify-content:flex-end;align-items:center;padding:7px 13px;background:#102832;color:#fff;border-bottom:2px solid #bd9643;box-sizing:border-box;position:relative;isolation:isolate;z-index:50;min-height:48px;width:100%;font:600 14px/1.35 system-ui,sans-serif}

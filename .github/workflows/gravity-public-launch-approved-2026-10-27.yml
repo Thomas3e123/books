@@ -63,6 +63,19 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/prepare-gravity-production-candidate.cjs
+          node - <<'NODE'
+          const fs=require('node:fs'),path=require('node:path');
+          const root='build/gravity-production-candidate';
+          if(!fs.readFileSync(path.join(root,'pricing.html'),'utf8').includes('Register for download access'))throw Error('Pricing CTA missing');
+          const redirects=fs.readFileSync(path.join(root,'_redirects'),'utf8');
+          if(!/^\/ask-gravity\s+\/intelligence-ai\s+301!/m.test(redirects)||!/^\/pricing\s+\/pricing.html\s+200/m.test(redirects))throw Error('Pricing or redirect rule missing');
+          for(const page of ['index.html','pricing.html','books.html','support.html','start-here.html']){
+            const html=fs.readFileSync(path.join(root,page),'utf8');
+            const nav=html.match(/<nav\b[^>]*id="site-nav"[^>]*>[\s\S]*?<\/nav>/i)?.[0]||'';
+            if(!nav.includes('/start-here')||!nav.includes('/pricing'))throw Error('Navigation incomplete: '+page);
+          }
+          NODE
+
           node scripts/audit-gravity-launch-links.cjs --strict
           node - <<'NODE'
           const fs=require('fs'),path=require('path');
@@ -196,6 +209,11 @@ jobs:
         run: |
           set -euo pipefail
           base=https://gravityleadershipsystem.com
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 "$base/pricing" -o /tmp/gravity-pricing-live.html
+          grep -Fq 'Register for download access' /tmp/gravity-pricing-live.html
+          test "$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/ask-gravity")" = "301 $base/intelligence-ai"
+          echo 'GRAVITY_PRICING_AND_REDIRECT_LIVE_PASS'
+
           # If this is missing, the Netlify CDN is not serving our verified _headers.
           release_hdr=$(curl --fail --silent --show-error --location --max-time 25 -I "$base/")
           echo "$release_hdr" | tr -d '\r' | grep -qi '^x-gravity-public-build: canonical-20261027' || { echo 'CDN DID NOT PROCESS EXPECTED PUBLIC HEADER ARTIFACT';exit 1; }

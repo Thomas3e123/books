@@ -6,12 +6,17 @@
 - 15 digital books and workbooks. The Book Reader catalog contains 15 unique entries with existing PDF and text files. The three SOP volumes count separately.
 - The current facts file already records 400 and 15. The production footer now displays these figures consistently. No PDF was edited.
 
+
 ## Source files changed
 
-- `site/pricing.html` — new Founding Year pricing page and registration link.
+- `site/pricing.html` — Founding Year pricing page and registration link.
 - `site/_redirects` — /pricing route and permanent /ask-gravity redirect.
 - `site/index.html` — audience, offer, primary action and navigation.
+- `site/sitemap.xml` — added pricing URL.
 - `scripts/build-gravity-production.cjs` — shared production navigation, footer counts and catalog validation.
+- `scripts/prepare-gravity-production-candidate.cjs` — adds links and current footer counts to the release candidate.
+- `scripts/gravity-navigation-consistency.cjs` — adds Pricing to the fallback site menu.
+- `.github/workflows/gravity-public-launch-approved-2026-10-27.yml` — checks the pricing page, redirect and navigation before release and verifies live routes after release.
 - `source-manifest.json` — regenerated with node scripts/update-manifest.cjs.
 - `docs/audits/gravity-pricing-navigation-counts-2026-12-15.md` — this report.
 
@@ -21,20 +26,51 @@
 - `site/assets/samples/the-complete-gravity-system-one-page-ad.pdf` advertises 350 prompts.
 - The 350-prompt workbook is a historical edition. Its count remains unchanged.
 
-## Production output affected
+## Release candidate navigation
 
-The shared production build inserts Start Here and Pricing into every main site navigation and adds the current counts to the footer where a footer exists. Standalone applications without the main site navigation are unchanged. The following generated HTML files receive the shared navigation update.
+The release candidate adds Start Here and Pricing to the main navigation, utility menus and editorial section navigation. The current counts are 15 digital books and workbooks and 400 AI prompts. The following generated HTML files contain a navigation update or verified links. Footer counts are included where the source has the main site navigation and a footer.
 
 - `404.html` — footer count included
 - `about.html` — footer count included
+- `apps/inventory-center/index.html`
+- `apps/sop-foundry/access.html`
+- `apps/sop-foundry/assistant.html`
+- `apps/sop-foundry/desktop-settings.html`
+- `apps/sop-foundry/employee-access.html`
+- `apps/sop-foundry/employee-app.html`
+- `apps/sop-foundry/employee-connection.html`
+- `apps/sop-foundry/help.html`
+- `apps/sop-foundry/history.html`
+- `apps/sop-foundry/import-export.html`
+- `apps/sop-foundry/manager-inbox.html`
+- `apps/sop-foundry/poster-studio.html`
+- `apps/sop-foundry/room-settings.html`
+- `apps/sop-foundry/signal-interpretation-map.html`
+- `apps/sop-foundry/signals.html`
+- `apps/sop-foundry/staff-message.html`
+- `apps/sop-foundry/staff-posters.html`
+- `apps/sop-foundry/staff-recipes.html`
+- `apps/sop-foundry/staff-sops.html`
+- `apps/sop-foundry/training-records.html`
+- `apps/sop-foundry/training.html`
+- `apps/sop-foundry/workroom.html`
+- `assets/downloads/GRAVITY_RECIPE_WORKS_OFFLINE_2026-09-19.html`
+- `assets/downloads/windows/manuals/current/Gravity_Inventory_Center_Windows_User_Manual.html`
+- `assets/downloads/windows/manuals/current/Gravity_SOP_Foundry_Windows_User_Manual.html`
+- `assets/downloads/windows/manuals/current/Gravity_Shift_Lab_Windows_User_Manual.html`
+- `assets/downloads/windows/manuals/current/Gravity_Work_Study_Lab_Windows_User_Manual.html`
+- `assets/system-previews/grv-fm-offline-workspace.html`
 - `book-reader.html` — footer count included
 - `books.html` — footer count included
 - `contact.html` — footer count included
+- `control-room/index.html`
 - `cookies.html` — footer count included
 - `customer-resources.html` — footer count included
+- `facilities-house-pilot.html`
 - `free-resources.html` — footer count included
 - `gravity-assist.html` — footer count included
 - `gravity-aware.html` — footer count included
+- `gravity-cloud-vault.html`
 - `gravity-document-studio.html` — footer count included
 - `gravity-forms-personalizer.html` — footer count included
 - `gravity-fulfillment-center.html` — footer count included
@@ -44,20 +80,28 @@ The shared production build inserts Start Here and Pricing into every main site 
 - `gravity-numbers-lab.html` — footer count included
 - `gravity-quick-tools.html` — footer count included
 - `gravity-recipe-works.html` — footer count included
+- `gravity-report-confirmed.html`
 - `gravity-report-guests.html` — footer count included
 - `gravity-report-thanks.html` — footer count included
+- `gravity-report.html`
 - `gravity-shift-lab.html` — footer count included
 - `gravity-signals-manager-guide.html` — footer count included
 - `gravity-sop-foundry.html` — footer count included
 - `gravity-sop-library-set.html` — footer count included
+- `gravity-sop-library-volume-1-web.html`
 - `gravity-sop-library-volume-1.html` — footer count included
+- `gravity-sop-library-volume-2-web.html`
 - `gravity-sop-library-volume-2.html` — footer count included
+- `gravity-sop-library-volume-3-web.html`
 - `gravity-sop-library-volume-3.html` — footer count included
 - `gravity-system-field-guide.html` — footer count included
 - `gravity-vs-7shifts-and-restaurantowner.html` — footer count included
 - `gravity-work-study-lab.html` — footer count included
+- `grv-fm-pm-house/index.html`
 - `guest-relationship-retention-manual.html` — footer count included
 - `guest-service-complaints-recovery-workbook.html` — footer count included
+- `handbook-app-privacy.html`
+- `handbook-creator/index.html`
 - `help-center.html` — footer count included
 - `hiring-interviewing-employee-retention-tracker.html` — footer count included
 - `improvement-plans.html` — footer count included
@@ -69,9 +113,14 @@ The shared production build inserts Start Here and Pricing into every main site 
 - `operating-systems.html` — footer count included
 - `owner-gm-governance-agreement-pack.html` — footer count included
 - `performance-profitability-manual.html` — footer count included
+- `pilot-room-manager.html`
 - `pilot-room-plan.html` — footer count included
 - `pilot-room-tool-process-test-protocols.html` — footer count included
 - `pilot-room.html`
+- `pilot-systems/system-16.html`
+- `pilot-systems/system-17.html`
+- `pilot-systems/system-18.html`
+- `pilot-systems/system-19.html`
 - `pricing.html` — footer count included
 - `privacy.html` — footer count included
 - `qr-code-generator.html` — footer count included
@@ -149,9 +198,25 @@ The shared production build inserts Start Here and Pricing into every main site 
 - `start-here.html` — footer count included
 - `support.html` — footer count included
 - `system-tours.html` — footer count included
+- `system-workspaces/grv-c/index.html`
+- `system-workspaces/grv-f/index.html`
+- `system-workspaces/grv-fs/index.html`
+- `system-workspaces/grv-g/index.html`
+- `system-workspaces/grv-hr/index.html`
+- `system-workspaces/grv-i/index.html`
+- `system-workspaces/grv-iv/index.html`
+- `system-workspaces/grv-lp/index.html`
+- `system-workspaces/grv-m/index.html`
+- `system-workspaces/grv-p/index.html`
+- `system-workspaces/grv-r/index.html`
+- `system-workspaces/grv-rc/index.html`
+- `system-workspaces/grv-sf/index.html`
+- `system-workspaces/grv-t/index.html`
+- `system-workspaces/index.html`
 - `system.html` — footer count included
 - `systems-of-service.html` — footer count included
 - `terms.html` — footer count included
+- `testing-room-manager.html`
 - `testing-room.html`
 - `the-owners-chair.html` — footer count included
 - `toolkit.html` — footer count included
@@ -159,4 +224,4 @@ The shared production build inserts Start Here and Pricing into every main site 
 
 ## Verification
 
-The source manifest and production build passed locally. The generated navigation was checked for /start-here and /pricing on every main-navigation page. The generated redirect rules contain /pricing (200) and /ask-gravity to /intelligence-ai (301). Live deployment verification is recorded separately after publication.
+The source manifest and release candidate build passed locally. All generated navigation blocks were checked for /start-here and /pricing. The generated redirect rules contain /pricing (200) and /ask-gravity to /intelligence-ai (301). Live verification requires the production release to finish.

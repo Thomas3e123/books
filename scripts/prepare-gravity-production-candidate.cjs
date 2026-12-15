@@ -25,6 +25,21 @@ function walk(dir){
   if(item.isDirectory()){walk(full);continue}
   if(!full.endsWith('.html'))continue;
   let html=fs.readFileSync(full,'utf8');
+  // Keep the live candidate's navigation and catalog facts in sync with the
+  // current released catalog, including pages built from older source headers.
+  const addRoutes=nav=>{
+    if(!/href=["']\/start-here["']/i.test(nav))nav=nav.replace(/(<nav\b[^>]*>)/i,'$1<a href="/start-here">Start Here</a>');
+    if(!/href=["']\/pricing["']/i.test(nav))nav=nav.replace(/<\/nav>/i,'<a href="/pricing">Pricing</a></nav>');
+    return nav;
+  };
+  const mainNav=/<nav\b(?=[^>]*\bid=["']site-nav["'])[^>]*>[\s\S]*?<\/nav>/gi;
+  const reportNav=/<nav\b(?=[^>]*\bclass=["'][^"']*\breport-section-nav\b)[^>]*>[\s\S]*?<\/nav>/gi;
+  const hasMain=/<nav\b(?=[^>]*\bid=["']site-nav["'])/i.test(html);
+  const utilityNav=/<nav\b(?=[^>]*\baria-label=["']Gravity website navigation["'])[^>]*>[\s\S]*?<\/nav>/gi;
+  html=html.replace(mainNav,addRoutes).replace(reportNav,addRoutes).replace(utilityNav,addRoutes);
+  if(hasMain)html=html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi,footer=>
+    footer.includes('gravity-catalog-facts')?footer:footer.replace('</footer>','<p class="gravity-catalog-facts">15 digital books and workbooks · 400 AI prompts</p></footer>'));
+
   html=html.replace(/<div id="gravity-migration-preview-notice"[^>]*>[\s\S]*?<\/div>/g,'');
   // Some embedded workrooms also carry styling and a minimizer script for the preview banner.
   html=html.replace(/<style id="gravity-preview-banner-repair">[\s\S]*?<\/style>/g,'');
