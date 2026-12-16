@@ -4,6 +4,10 @@ on:
     branches:
       - 'feature/gravity-migration-phase1-*'
     paths:
+      - 'scripts/run-private-reader-qa.sh'
+      - 'site/book-reader.html'
+      - 'site/assets/js/book-reader.js'
+      - 'site/assets/reader/**'
       - 'scripts/test-gravity-reader-transport-browser.cjs'
       - 'scripts/test-gravity-reader-continuity-browser.cjs'
       - '.github/workflows/gravity-reader-transport-qa.yml'
@@ -19,11 +23,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install browser test runner
-        run: |
-          npm install --no-save --no-package-lock playwright-core@1.56.1
-          which google-chrome
-      - name: Verify playback controls and screen-wake lifecycle using synthetic audio
-        run: |
-          node scripts/test-gravity-reader-transport-browser.cjs
-          node scripts/test-gravity-reader-continuity-browser.cjs
+      - name: Check transport using the local review build
+        run: bash scripts/run-private-reader-qa.sh transport

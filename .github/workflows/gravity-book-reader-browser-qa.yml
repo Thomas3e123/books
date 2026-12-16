@@ -4,6 +4,10 @@ on:
     branches:
       - 'feature/gravity-migration-phase1-*'
     paths:
+      - 'scripts/run-private-reader-qa.sh'
+      - 'site/book-reader.html'
+      - 'site/assets/js/book-reader.js'
+      - 'site/assets/reader/**'
       - 'scripts/test-gravity-book-reader-browser.cjs'
       - '.github/workflows/gravity-book-reader-browser-qa.yml'
   workflow_dispatch:
@@ -18,9 +22,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Confirm browser and install test runner
-        run: |
-          which google-chrome || which chromium
-          npm install --no-save --no-package-lock playwright-core@1.56.1
-      - name: Exercise Book Reader with and without Founding Year access
-        run: node scripts/test-gravity-book-reader-browser.cjs
+      - name: Check browser using the local review build
+        run: bash scripts/run-private-reader-qa.sh browser

@@ -1,9 +1,13 @@
-name: Gravity Book Reader — live staging and release-review QA
+name: Gravity Book Reader — private catalog and public voice health
 on:
   push:
     branches:
       - 'feature/gravity-migration-phase1-*'
     paths:
+      - 'scripts/run-private-reader-qa.sh'
+      - 'site/book-reader.html'
+      - 'site/assets/js/book-reader.js'
+      - 'site/assets/reader/**'
       - 'scripts/test-gravity-book-reader-live.cjs'
       - '.github/workflows/gravity-book-reader-qa.yml'
   workflow_dispatch:
@@ -18,5 +22,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test actual book reader on isolated Gravity deployments
-        run: node scripts/test-gravity-book-reader-live.cjs
+      - name: Check catalog using the local review build
+        run: bash scripts/run-private-reader-qa.sh catalog
