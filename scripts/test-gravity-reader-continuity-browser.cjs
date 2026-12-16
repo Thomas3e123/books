@@ -1,7 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
-const hosts=['https://gravity-migration--gravity-leadership-system.netlify.app','https://gravity-release-review--gravity-leadership-system.netlify.app'];
+const local=process.env.GRAVITY_READER_LOCAL==='1';
+const hosts=local?['http://127.0.0.1:8765']:['https://gravity-migration--gravity-leadership-system.netlify.app','https://gravity-release-review--gravity-leadership-system.netlify.app'];
 function wav(seconds=1.6){
  const rate=16000,n=Math.floor(rate*seconds),buf=Buffer.alloc(44+2*n);
  buf.write('RIFF',0);buf.writeUInt32LE(36+2*n,4);buf.write('WAVEfmt ',8);
@@ -75,7 +76,7 @@ async function checkContinuity(browser,host,continuous){
  await ctx.close();
 }
 (async()=>{
- const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
+ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
  try{
    await checkCatalog(browser,hosts[0]);
    for(const host of hosts)for(const continuous of [true,false])await checkContinuity(browser,host,continuous);

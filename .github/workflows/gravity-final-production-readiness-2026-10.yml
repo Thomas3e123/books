@@ -3,6 +3,9 @@ on:
   push:
     branches: ['feature/gravity-migration-phase1-2026-10-22']
     paths:
+      - 'scripts/check-gravity-private-previews.cjs'
+      - 'scripts/prepare-gravity-private-review.cjs'
+      - 'scripts/test-gravity-*reader*.cjs'
       - '.github/workflows/gravity-final-production-readiness-2026-10.yml'
       - 'functions/gravity-report/**'
       - 'scripts/test-gravity-report.mjs'
@@ -13,7 +16,7 @@ permissions:
 jobs:
   static-release:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -60,66 +63,25 @@ jobs:
             gravity-customer-service-gates.json
           retention-days: 14
 
-  live-preview:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
-      - name: Read-only staging and release-review checks
-        shell: bash
+      - name: Check local review files, preview sign-in and public backend health
         run: |
-          set -euo pipefail
-          for BASE in https://gravity-migration--gravity-leadership-system.netlify.app https://gravity-release-review--gravity-leadership-system.netlify.app; do
-            for URL in / /books /book-reader /register /start-here /windows-programs /gravity-assist /gravity-sop-foundry /gravity-shift-lab /gravity-inventory-center /gravity-work-study-lab /testing-room /apps/sop-foundry/employee-app; do
-              TMP="$(mktemp)"
-              CODE="$(curl --silent --show-error --retry 3 --retry-delay 2 --max-time 25 -L -D "$TMP" -o /dev/null -w '%{http_code}' "$BASE$URL")"
-              if [ "$CODE" != 200 ]; then echo "FAIL HTTP $CODE $BASE$URL"; exit 1; fi
-              if ! grep -qi 'x-robots-tag: noindex, nofollow' "$TMP"; then echo "FAIL noindex $BASE$URL"; exit 1; fi
-              rm -f "$TMP"
-            done
-            echo "RELEASE ALIAS HTTP/NOINDEX PASS $BASE"
-            H="$(curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 25 "$BASE/foundry-hosted/health")"
-            HEALTH="$H" node -e 'const j=JSON.parse(process.env.HEALTH);if(j.ok!==true)process.exit(1)'
-            echo "RELEASE ALIAS HOSTED HEALTH PASS $BASE"
-          done
-      - name: Diagnose live Book Reader asset and hosted backend version (read-only)
-        if: always()
-        shell: bash
-        run: |
-          set +e
-          for BASE in https://gravity-migration--gravity-leadership-system.netlify.app https://gravity-release-review--gravity-leadership-system.netlify.app https://gravity-leadership-system.netlify.app; do
-            echo "GRAVITY_DIAG_BASE $BASE"
-            for PAGE in /book-reader /assets/js/book-reader.js /assets/css/book-reader.css /foundry-hosted/health /gravity-report/articles.json; do
-              TMP="$(mktemp)"
-              RESP="$(mktemp)"
-              HTTP="$(curl -sS -L --max-time 18 -o "$RESP" -D "$TMP" -w '%{http_code}' "$BASE$PAGE")"
-              echo "GRAVITY_DIAG $PAGE HTTP $HTTP; bytes $(wc -c < "$RESP"); alias $BASE"
-              if [ "$PAGE" = "/book-reader" ]; then
-                grep -o 'book-reader.js?v=[^"]*' "$RESP" | head -1 || true
-                if grep -q 'reader-available-books' "$RESP"; then echo "GRAVITY_DIAG 15-book touch picker HTML PRESENT"; else echo "GRAVITY_DIAG 15-book touch picker HTML MISSING"; fi
-              fi
-              if [ "$PAGE" = "/foundry-hosted/health" ] && [ "$HTTP" != "200" ]; then head -c 200 "$RESP"; echo; fi
-              rm -f "$TMP" "$RESP"
-            done
-          done
-      - name: Verify Cedar reader catalog and book-text availability on both aliases
-        run: node scripts/test-gravity-book-reader-live.cjs
-  mobile-reader:
-    runs-on: ubuntu-latest
-    timeout-minutes: 16
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
+          node scripts/prepare-gravity-private-review.cjs
+          node scripts/check-gravity-private-previews.cjs
+
       - name: Install mobile Chromium test tool
         run: |
           which google-chrome
           npm install --no-save --no-package-lock playwright-core@1.56.1
-      - name: Verify registration gate and title chooser in real mobile browser
-        run: node scripts/test-gravity-book-reader-browser.cjs
-      - name: Verify all 15 books, auto-play continuation, pause, EQ, sleep and resume
+      - name: Test local reader, book files, playback and production Cedar health
+        env:
+          GRAVITY_READER_LOCAL: '1'
         run: |
+          set -euo pipefail
+          node scripts/serve-playwright.cjs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8765/book-reader -o /dev/null
+          node scripts/test-gravity-book-reader-live.cjs
+          node scripts/test-gravity-book-reader-browser.cjs
           node scripts/test-gravity-reader-transport-browser.cjs
           node scripts/test-gravity-reader-continuity-browser.cjs

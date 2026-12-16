@@ -2,7 +2,8 @@
 // Read-only, live HTTP smoke test for Gravity Book Reader.
 // This does not register users, modify book progress, download PDFs, or incur TTS usage.
 const assert=require('node:assert/strict');
-const URLS=[
+const local=process.env.GRAVITY_READER_LOCAL==='1';
+const URLS=local?['http://127.0.0.1:8765']:[
   'https://gravity-migration--gravity-leadership-system.netlify.app',
   'https://gravity-release-review--gravity-leadership-system.netlify.app'
 ];
@@ -15,7 +16,7 @@ async function get(base,path,method='GET'){
 }
 async function audit(base){
   const html=await (await get(base,'/book-reader')).text();
-  assert.match(html,/<title>Gravity Book Reader/i,'Reader title missing');
+  assert.match(html,/<title>Gravity (?:Book )?Reader/i,'Reader title missing');
   for(const el of ['reader-gate','reader-app','reader-book','reader-voice','reader-speed','reader-play','reader-stop','reader-prev','reader-next','reader-text','reader-status','site-nav'])
     assert.ok(html.includes('id="'+el+'"'),'Reader control missing: '+el);
   assert.match(html,/assets\/js\/book-reader\.js\?v=/,'Reader script not loaded');
@@ -45,13 +46,13 @@ async function audit(base){
     }
   }));
   assert.deepEqual(issues,[],'Missing or incomplete book text files');
-  const voice=await (await get(base,'/.netlify/functions/gravity-tts')).json();
+  const voice=await (await get(local?'https://gravityleadershipsystem.com':base,'/.netlify/functions/gravity-tts')).json();
   assert.equal(voice.ok,true,'Voice endpoint health failed');
   assert.equal(voice.configured,true,'TTS API key not configured');
   assert.ok(voice.voices.includes('cedar'),'Cedar unavailable');
   const robots=(await get(base,'/robots.txt')).text();
   assert.match(await robots,/Disallow:\s*\//,'Review/staging must remain noindex');
-  console.log(JSON.stringify({base,readerHtml:'PASS',mobileControls:'PASS',catalogCount:catalog.books.length,allBookTexts:'PASS',totalBookCharacters:totalChars,cedarService:'CONFIGURED',noindex:'PASS'}));
+  console.log(JSON.stringify({base,readerHtml:'PASS',mobileControls:'PASS',catalogCount:catalog.books.length,allBookTexts:'PASS',totalBookCharacters:totalChars,cedarService:local?'Production configured':'Preview configured',noindex:'PASS'}));
 }
 (async()=>{
   for(const base of URLS)await audit(base);

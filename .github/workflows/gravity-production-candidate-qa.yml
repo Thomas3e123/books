@@ -74,28 +74,7 @@ jobs:
           console.log('OFFLINE CANDIDATE PASS — public canonical, private-page indexing and assets verified; NOT DEPLOYED');
           NODE
       - name: Prepare noindex review alias from production candidate
-        run: |
-          cp -a build/gravity-production-candidate build/gravity-release-review
-          node - <<'NODE'
-          const fs=require('fs'),path='build/gravity-release-review/_headers';
-          fs.writeFileSync('build/gravity-release-review/robots.txt','User-agent: *'+String.fromCharCode(10)+'Disallow: /'+String.fromCharCode(10));
-          let headers=fs.readFileSync(path,'utf8');
-          const lines=headers.split(String.fromCharCode(10));
-          const i=lines.findIndex(line=>line.trim()==='/*');
-          if(i<0)throw Error('Missing wildcard headers stanza');
-          lines.splice(i+1,0,'  X-Robots-Tag: noindex, nofollow');
-          fs.writeFileSync(path,lines.join(String.fromCharCode(10)));
-          // Review alias must keep navigation on this isolated, non-indexed deployment.
-          const dir='build/gravity-release-review',target='https://gravity-release-review--gravity-leadership-system.netlify.app';
-          function rewrite(folder){for(const item of fs.readdirSync(folder,{withFileTypes:true})){
-            const p=require('path').join(folder,item.name);
-            if(item.isDirectory()){rewrite(p);continue;}
-            if(!/\.(html|xml)$/.test(p))continue;
-            const before=fs.readFileSync(p,'utf8');
-            fs.writeFileSync(p,before.replaceAll('https://gravityleadershipsystem.com',target));
-          }}
-          rewrite(dir);
-          NODE
+        run: node scripts/prepare-gravity-private-review.cjs
       - name: Deploy unpublished review alias (never production)
         shell: bash
         env:
@@ -107,7 +86,7 @@ jobs:
           token="${NETLIFY_AUTH_TOKEN:-${ALT_NETLIFY_TOKEN:-${ALT_NETLIFY_ACCESS_TOKEN:-}}}"
           if [ -z "$token" ]; then
             echo 'Review alias not deployed: Netlify deployment token unavailable.'
-            exit 0
+            exit 1
           fi
           export NETLIFY_AUTH_TOKEN="$token"
           # The first build regenerated package ZIPs in the disposable runner.
@@ -117,29 +96,8 @@ jobs:
           node scripts/verify-source.cjs
           npx --yes netlify-cli@26 deploy --build --site fa5d39a0-bef9-4ff1-9c28-57d585d741d7 --dir build/gravity-release-review --functions functions --context deploy-preview --alias gravity-release-review --message "GRAVITY RELEASE REVIEW ONLY / NOINDEX / NOT PRODUCTION" --json > /tmp/gravity-release-review.json
           node -e 'const v=require("/tmp/gravity-release-review.json");console.log(JSON.stringify({url:v.deploy_url||v.url,id:v.deploy_id},null,2))'
-      - name: Validate public review alias without publishing
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="https://gravity-release-review--gravity-leadership-system.netlify.app"
-          for page in / /books /register /apps/sop-foundry/employee-app /apps/sop-foundry/staff-posters; do
-            headers="$(mktemp)"
-            body="$(mktemp)"
-            curl --fail --silent --show-error --location --retry 3 --retry-delay 2 --dump-header "$headers" --output "$body" "$base$page"
-            grep -qi '^x-robots-tag: noindex, nofollow' "$headers" || { echo "MISSING noindex header: $page"; exit 1; }
-            grep -qi '<html' "$body" || { echo "Invalid HTML: $page"; exit 1; }
-            echo "Review alias HTTP/noindex PASS: $page"
-            rm -f "$headers" "$body"
-          done
-          # Netlify functions may return a transient 502 immediately after a new deploy.
-          # Do not mask a sustained outage: compare the existing migration alias and retry.
-          for alias in "https://gravity-migration--gravity-leadership-system.netlify.app" "$base"; do
-            health_file="$(mktemp)"
-            curl --fail --silent --show-error --retry 5 --retry-delay 3 --retry-all-errors --max-time 20 --output "$health_file" "$alias/foundry-hosted/health"
-            HEALTH_FILE="$health_file" node -e 'const fs=require("fs"),x=JSON.parse(fs.readFileSync(process.env.HEALTH_FILE,"utf8"));if(x.ok!==true)process.exit(1)'
-            echo "Hosted backend health PASS: $alias"
-            rm -f "$health_file"
-          done
+      - name: Verify preview protection, local review files and production backend health
+        run: node scripts/check-gravity-private-previews.cjs
       - name: Retain review-only build
         uses: actions/upload-artifact@v4
         with:

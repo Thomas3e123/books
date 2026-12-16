@@ -1,7 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
-const hosts=['https://gravity-migration--gravity-leadership-system.netlify.app','https://gravity-release-review--gravity-leadership-system.netlify.app'];
+const local=process.env.GRAVITY_READER_LOCAL==='1';
+const hosts=local?['http://127.0.0.1:8765']:['https://gravity-migration--gravity-leadership-system.netlify.app','https://gravity-release-review--gravity-leadership-system.netlify.app'];
 function wav(seconds=18){
  const rate=16000,samples=Math.round(rate*seconds),size=samples*2,buffer=Buffer.alloc(44+size);
  buffer.write('RIFF',0,'ascii');buffer.writeUInt32LE(36+size,4);buffer.write('WAVE',8,'ascii');
@@ -81,5 +82,5 @@ async function check(browser,host){
  console.log('READER TRANSPORT PASS '+JSON.stringify({host,beginning,checkpoint,restored,wakeRequests:awake.requests,wakeReleases:awake.releases,mockedTTSCalls:calls,errors}));
  await ctx.close();
 }
-(async()=>{const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});
  try{for(const host of hosts)await check(browser,host)}finally{await browser.close()}})().catch(e=>{console.error('READER TRANSPORT FAILURE:',e);process.exitCode=1});
