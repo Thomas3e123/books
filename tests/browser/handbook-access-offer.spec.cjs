@@ -52,3 +52,19 @@ test('Handbook editor shows check-access warning when status cannot be verified'
  await expect(page.locator('.founding-banner')).toContainText('Current access offer unavailable');
  await expect(page.locator('#saved')).toContainText('Saved on this device');
 });
+
+test('Approved video walkthrough is on the Handbook page and the editor guide, without autoplay',async({page})=>{
+ await page.goto('/gravity-handbook-creator');
+ const media=page.locator('#handbook-video video');
+ await expect(media).toHaveCount(1);
+ await expect(media).toHaveAttribute('controls','');
+ await expect(media).toHaveAttribute('preload','none');
+ await expect(media).not.toHaveAttribute('autoplay',/.+/);
+ await expect(media.locator('source')).toHaveAttribute('src','/assets/video/pilot/handbook-creator.mp4');
+ await page.goto('/handbook-creator/index.html');
+ const link=page.locator('aside a[href="/gravity-handbook-creator#handbook-video"]');
+ await expect(link).toBeVisible();
+ await expect(link).toHaveAttribute('target','_blank');
+ await page.locator('#help').click();
+ await expect(page.locator('#guide a[href="/gravity-handbook-creator#handbook-video"]')).toBeVisible();
+});
