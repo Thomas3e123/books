@@ -24,7 +24,7 @@ if(context==='production'){
   if(/^[0-9a-f]{7,40}$/i.test(before)&&/^[0-9a-f]{7,40}$/i.test(after)&&before!==after){
     const git=require('node:child_process').spawnSync('git',['diff','--name-only','--no-renames',before,after],{encoding:'utf8',timeout:6000});
     if(git.status===0){
-      const changed=git.stdout.split(/\\r?\\n/).map(s=>s.trim()).filter(Boolean);
+      const changed=git.stdout.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
       if(changed.length>0&&changed.every(file=>file.startsWith('docs/')||file==='README.md'||file==='CHANGELOG.md')){
         console.log('Gravity: skipping production build for documented-only changes ('+changed.length+' paths).');
         process.exit(0);
