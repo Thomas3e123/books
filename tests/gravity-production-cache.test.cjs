@@ -8,6 +8,10 @@ function fixture() {
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'gravity-cache-test-'));
   const write=(rel,text)=>{const dest=path.join(root,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,text);};
   write('scripts/build-gravity-production.cjs',fs.readFileSync(path.resolve(__dirname,'../scripts/build-gravity-production.cjs')));
+  // The production builder loads both helpers beside itself; keep the fixture faithful.
+  for (const helper of ['gravity-guide-next.cjs','gravity-library-copy.cjs']) {
+    write('scripts/'+helper,fs.readFileSync(path.resolve(__dirname,'../scripts',helper)));
+  }
   write('site/_headers','/*\n  Cache-Control: public, max-age=0, must-revalidate\n');
   write('site/assets/js/site.js','window.testVersion=1;\n');
   write('site/assets/css/styles.css','body{color:black}\n');
