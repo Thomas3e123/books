@@ -1,0 +1,49 @@
+# Gravity Master Project Register
+
+Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not treat staged fixes or green automated tests as live customer acceptance.
+
+| # | Project | Status / remaining work |
+| ---: | --- | --- |
+| 1 | Gravity Site Control Room | Private preview; owner-only access, encrypted archive, restore, integrations remain unverified. |
+| 2 | Gravity Customer Service Room | One email alert verified; Twilio calls, recordings, SMS and case archive remain. |
+| 3 | Gravity Website Audit | PR #263 merged and deployed; fresh rendered-page/Edge/mobile acceptance remains. |
+| 4 | Gravity SEO and Search Console | Confirm actual indexing, clicks and canonical corrections. |
+| 5 | Gravity Pilot Program | PR #223 dated readiness register saved; isolated ten-session tests and award fulfillment remain. |
+| 6 | Gravity Backup and Recovery | End-to-end tenant-isolated synthetic restore not yet verified. |
+| 7 | Gravity Systems 16–19 | Four Pilot Room links exist; workflows and System 17 identity unresolved. |
+| 8 | Original 15 Gravity Systems | Validate guided manager workflows, inputs and outputs. |
+| 9 | Employee Handbook Creator | Current free exports and future Square checkout, tutorial need acceptance. |
+| 10 | Gravity Windows Programs | Four candidate CI builds; manuals, hardware and profile-upgrade tests remain; public HOLD #83. |
+| 11 | Gravity Android App | Physical device, signing and upgrade checks remain. |
+| 12 | Gravity Natural Voice | Reader and Guide playback and failure tests remain. |
+| 13 | Ask Gravity and AI Assistants | 13 registry inconsistencies corrected; real live question tests remain. |
+| 14 | Gravity Product Manuals | Rebuild and inspect current Windows DOCX/PDF, QR and hyperlinks. |
+| 15 | Gravity Online Product Editions | Fifteen-source-volume catalog; accessibility, print and downloads need acceptance. |
+| 16 | The River SOP and Recipe Workroom | Finish content, staff access, manager acceptance, production PIN rotation. |
+| 17 | The River Employee Training Center | Ten station workflows, trainer sign-offs and persistence remain. |
+| 18 | The River Weekly Training Packs | Ongoing weekly station cycle; verify certified trainers and SOP details. |
+| 19 | Gravity Report | 36 companion sheets plus announcement mapped, glossary exists; live PDFs need validation. |
+| 20 | Gravity YouTube Channel | Reconcile actual narrated video inventory, sound and publication. |
+| 21 | Gravity Product Tour Videos | Nineteen videos linked on tours page; content/captions/playback not certified. |
+| 22 | Thomas Monroe Books Website | Future paid checkout, digital fulfillment and SEO verification. |
+| 23 | Thomas Monroe Books KDP | Reconcile proof copies and publication listings. |
+| 24 | Gravity Prompt Book | 400 current prompts verified; latest systems and glossary additions remain. |
+| 25 | Gravity Marketing and Traffic Recovery | Verify Search Console and measurable registration-to-usage funnel. |
+
+## Recorded completions
+
+- Gravity PR #263 merged as 4119325578d8700918757c82e256523a5649b34d. Netlify production deploy 6b24336e1b4b6759fb78ec31 READY December 17. Five premerge and five postmerge GitHub CI workflows succeeded.
+- Pilot Room dated readiness document, PR #223, merged as docs-only 75a4811fa9269c3805aa1483a4c680a703f9c883. Historical snapshot does not certify current readiness.
+- Support notification received November 13 in Gmail; issue #40 closed. This does not prove staffed case workflows.
+- Gravity API origin allowlist issue #67 closed on source and CI evidence.
+- Forty principal public source pages and approximately 2,764 local link/asset references checked December 17; no confirmed broken static path after redirect, directory-index and dynamic-template exclusions.
+- Current source catalog: 400 AI prompts, 15 Reader editions, 36 Report articles and companion sheet coverage.
+- Nineteen named tour MP4s exist and are referenced by the published tour page, but accurate captions and actual playback are still unverified.
+
+## Operating controls
+
+Do not publish unverified Windows installers or Control Room private data. Preserve Gravity Founding Year free digital access through October 1, 2027. No speculative charges, real pilot records, or unsafe destructive restore testing. Use one combined deployment when tests are complete.
+
+Primary issue: https://github.com/Thomas3e123/books/issues/37
+Windows gate: https://github.com/Thomas3e123/books/issues/83
+Current repair history: docs/audits/gravity-master-repair-register-2026-11-15.md
