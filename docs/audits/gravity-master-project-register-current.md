@@ -9,11 +9,11 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 | 3 | Gravity Website Audit | PR #263 merged and deployed; fresh rendered-page/Edge/mobile acceptance remains. |
 | 4 | Gravity SEO and Search Console | Confirm actual indexing, clicks and canonical corrections. |
 | 5 | Gravity Pilot Program | PR #223 dated readiness register saved; isolated ten-session tests and award fulfillment remain. |
-| 6 | Gravity Backup and Recovery | End-to-end tenant-isolated synthetic restore not yet verified. |
+| 6 | Gravity Backup and Recovery | PR #267 added passing synthetic account/tenant separation, AES-GCM and wrong-passphrase tests; real multi-device/Identity/DB restore remains. |
 | 7 | Gravity Systems 16–19 | Four Pilot Room links exist; workflows and System 17 identity unresolved. |
 | 8 | Original 15 Gravity Systems | Validate guided manager workflows, inputs and outputs. |
 | 9 | Employee Handbook Creator | Approved 3:02 tutorial linked on live landing/editor/guide by PR #265; real media/caption acceptance and future Square checkout still pending. |
-| 10 | Gravity Windows Programs | Four candidate CI builds; manuals, hardware and profile-upgrade tests remain; public HOLD #83. |
+| 10 | Gravity Windows Programs | PR #268 verifies four newer source versions and stable installer identity; in-place upgrade, manuals, hardware and profile persistence unverified; public HOLD #83. |
 | 11 | Gravity Android App | Physical device, signing and upgrade checks remain. |
 | 12 | Gravity Natural Voice | Reader and Guide playback and failure tests remain. |
 | 13 | Ask Gravity and AI Assistants | 13 registry inconsistencies corrected; real live question tests remain. |
@@ -36,6 +36,9 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 - Gravity PR #265 merged as 787d523f2987034539504618cb1a605d3ca926cf; Netlify production deployment 6b243968844d1b555b71b6c4 READY at 2026-12-17 19:35:39 UTC. Reused exact user-approved 182.47-second Handbook Creator video already in repository; placed controls/no-autoplay player on product landing and video links in editor and built-in guide. Five premerge suites passed, including 284 desktop/mobile browser tests. Live media/caption acceptance remains open under issue #215.
 - Deployed a fail-open docs-only Netlify build gate (PR #265). It skips only provably documentation-only commits when both cached/new Git SHA refs and Git diff are available; otherwise it performs normal production build.
 - Pilot Room dated readiness document, PR #223, merged as docs-only 75a4811fa9269c3805aa1483a4c680a703f9c883. Historical snapshot does not certify current readiness.
+- PR #267 merged as a2945fd7144acf42360cc24c505b60bf16675fab: synthetic Gravity cloud backup, actual browser encryption, Postgres tenant query-scope, and two-restaurant Foundry access tests passed in GitHub CI. No live customer data or database touched; actual cross-device restore remains unverified.
+- PR #268 merged as 61c80e18afc47e05653eeb867cbd4c167a74e794: source-level Windows identity, four advanced versions, NSIS and ZIP target safeguards passed standalone and integrated QA. Netlify production deploy 6b243c99c09714ee554dfa5d READY December 17 19:49:37 UTC. Zero public Windows installers authorized.
+- Gmail operational alert triage on December 17: two failure notifications refer to early PR #263 cache-test fixture revisions; later fixed and deployed with all release workflows green. Repeated 'Deploy Preview canceled' emails are expected for deliberately suppressed unmerged branch previews. No new failed production deploy or Brevo bounce was found in the searched Gmail window. A separate Google account-access security notification requires owner review only if the Microsoft connection was not intended.
 - Support notification received November 13 in Gmail; issue #40 closed. This does not prove staffed case workflows.
 - Gravity API origin allowlist issue #67 closed on source and CI evidence.
 - Forty principal public source pages and approximately 2,764 local link/asset references checked December 17; no confirmed broken static path after redirect, directory-index and dynamic-template exclusions.
