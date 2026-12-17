@@ -1,6 +1,7 @@
 # Thomas Monroe Books is a publisher site. Legacy Gravity pages redirect to Gravity, never back to TMB.
 # The .html page rules preserve old bookmarks; the new publisher pages are separate.
 /books /books.html 200
+/books/system-of-service /samples/systems-of-service 301!
 /about /about.html 200
 /publishing /publishing.html 200
 /contact /contact.html 200
