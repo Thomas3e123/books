@@ -1,3 +1,6 @@
+# Send visitors to styled HTML instead of exposing the raw Markdown source.
+/pilot-room-plan.md /pilot-room-plan 301!
+/pilot-room-tool-process-test-protocols.md /pilot-room-tool-process-test-protocols 301!
 /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_350_PROMPTS_2026-11-03.docx /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.docx 301!
 /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_350_PROMPTS_2026-11-03.pdf /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf 301!
 /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_325_PROMPTS_2026-10-20.docx /assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.docx 301!
