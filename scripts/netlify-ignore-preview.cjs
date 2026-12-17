@@ -14,5 +14,23 @@ if(isPreview&&!optedIn&&!facilitiesPilotReview&&!systemsPilotReview){
   console.log('Gravity: skipping automatic Netlify preview build; GitHub CI remains active.');
   process.exit(0);
 }
+// Netlify re-builds cost money even for internal-only docs edits. On a
+// production *Git* build, skip only when we can prove the commits differ solely
+// in documentation. Missing refs, shallow clones and any code/config changes
+// fail open (build runs). This is not an authorization to skip manual deploys.
+if(context==='production'){
+  const before=process.env.CACHED_COMMIT_REF||'';
+  const after=process.env.COMMIT_REF||'';
+  if(/^[0-9a-f]{7,40}$/i.test(before)&&/^[0-9a-f]{7,40}$/i.test(after)&&before!==after){
+    const git=require('node:child_process').spawnSync('git',['diff','--name-only','--no-renames',before,after],{encoding:'utf8',timeout:6000});
+    if(git.status===0){
+      const changed=git.stdout.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      if(changed.length>0&&changed.every(file=>file.startsWith('docs/')||file==='README.md'||file==='CHANGELOG.md')){
+        console.log('Gravity: skipping production build for documented-only changes ('+changed.length+' paths).');
+        process.exit(0);
+      }
+    }
+  }
+}
 console.log('Gravity: continuing Netlify build for '+(context||'unspecified')+' context.');
 process.exit(1);
