@@ -67,6 +67,10 @@ jobs:
         run: node --test tests/gravity-tmb-separation.test.cjs
       - name: Regression test Windows package link boundaries
         run: node --test tests/gravity-windows-package-boundary.test.cjs
+      - name: Guard published Windows profile identity and source version bumps (NO RELEASE)
+        run: |
+          node --test tests/gravity-windows-upgrade-identity.test.cjs
+          node scripts/audit-windows-upgrade-identity.cjs
       - name: Verify hosted employee API hides internal errors
         run: node --test tests/foundry-hosted-safe-errors.test.cjs
       - name: Verify Gravity APIs reject legacy publisher and arbitrary Netlify origins
