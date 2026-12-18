@@ -108,6 +108,16 @@ def produce(name):
     for nm,size,before,after in [('Heading 1',20,0,15),('Heading 2',13,12,8)]:
         st=styles[nm];st.font.name='Aptos Display';st.font.size=Pt(size);st.font.bold=True
         st.font.color.rgb=RGBColor(22,52,68);st.paragraph_format.space_before=Pt(before);st.paragraph_format.space_after=Pt(after)
+    # Keep the entire 18–22-entry contents list on one readable Word page.
+    # Normal paragraphs use generous spacing that previously stranded the last
+    # five TOC entries alone on page two before the required body page break.
+    toc_style=styles.add_style('Manual Contents Entry',WD_STYLE_TYPE.PARAGRAPH)
+    toc_style.base_style=styles['Normal']
+    toc_style.font.size=Pt(9)
+    toc_style.paragraph_format.space_before=Pt(0)
+    toc_style.paragraph_format.space_after=Pt(1)
+    toc_style.paragraph_format.line_spacing=1.02
+    toc_style.paragraph_format.keep_with_next=False
     word.add_heading(title,0)
     word.add_paragraph(version,'Subtitle')
     word.add_paragraph(intro)
@@ -118,7 +128,7 @@ def produce(name):
         word_link(p,label,GRAVITY_BASE+route)
     word.add_heading('Contents',level=1)
     for section in sections:
-        word.add_paragraph(clean(section.h2.get_text(' ',strip=True)))
+        word.add_paragraph(clean(section.h2.get_text(' ',strip=True)),style='Manual Contents Entry')
     word.add_page_break()
     for section in sections:
         header=clean(section.h2.get_text(' ',strip=True))
