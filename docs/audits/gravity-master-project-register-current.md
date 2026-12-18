@@ -5,7 +5,7 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 | # | Project | Status / remaining work |
 | ---: | --- | --- |
 | 1 | Gravity Site Control Room | PR #270 added passing synthetic owner-only authorization and encrypted-archive revision/account isolation tests to private development branch; real owner sign-in, restore and integrations remain unverified. |
-| 2 | Gravity Customer Service Room | One email alert verified; Twilio calls, recordings, SMS and case archive remain. |
+| 2 | Gravity Customer Service Room | One earlier Netlify-form alert verified; PR #271 adds passing fake-provider tests for Brevo owner approval, sender verification, duplicate suppression and daily cap on private branch. Live email, Twilio and case archive remain. |
 | 3 | Gravity Website Audit | PR #263 merged and deployed; fresh rendered-page/Edge/mobile acceptance remains. |
 | 4 | Gravity SEO and Search Console | Confirm actual indexing, clicks and canonical corrections. |
 | 5 | Gravity Pilot Program | PR #223 dated readiness register saved; isolated ten-session tests and award fulfillment remain. |
@@ -47,6 +47,8 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 
 - PR #269 merged as c04408efb567207c420d6fced6fb28889d2d5a23: actual Oct 19 Inventory Center beta.1 installer checksum verified; created synthetic restaurant/location/12lb item, installed current beta.3 over it, then reloaded retained items/counts and saved another location. Windows workflow #50224718137 and integrated stability #50224718203 PASSED. No customer data or public binaries. Other software and rollback remain open.
 - PR #270 merged ONLY to private Control Room development branch agent-checks-24fa as ae2e644000a7bf19bfe8f55ccf07d819f0ea557e: synthetic tests of actual archive handler prove owner allowlist, failed authentication, same-origin enforcement, invalid encrypted inputs, revision conflicts and user-ID isolation. Private GitHub run #50224937351 PASSED. No public Control Room deployment or live authorization/restore test.
+
+- PR #271 merged ONLY to private Brevo Control Room development branch agent-control-room-47c7 as 9c03b393e17e843eef5512b1579adf7d6dfb30e6: five fake-provider tests of actual outbound support email handler passed CI #50225504187, confirming fail-closed missing sender/owner review, CSRF denial, duplicate-send protection and daily cap; no real messages were sent. Live owner, case archive, verified sender and recording setup remain blocked.
 
 ## Operating controls
 
