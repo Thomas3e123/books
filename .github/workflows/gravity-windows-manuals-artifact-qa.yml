@@ -23,6 +23,28 @@ jobs:
           python -m pip install --disable-pip-version-check 'beautifulsoup4==4.12.3' 'reportlab==4.4.4' 'python-docx==1.2.0' 'pypdf==6.1.1'
       - name: Regenerate all four current manuals from controlled HTML
         run: python scripts/build-windows-manuals.py
+      - name: Verify all Word manual contents entries have compact readable formatting
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from docx import Document
+          for path in Path('site/assets/downloads/windows/manuals/current').glob('*.docx'):
+              document = Document(path)
+              contents = False
+              headings = []
+              for p in document.paragraphs:
+                  if p.text.strip() == 'Contents':
+                      contents = True
+                      continue
+                  if contents and p.style.name == 'Heading 2':
+                      break
+                  if contents and p.text.strip():
+                      headings.append(p)
+              assert 15 <= len(headings) <= 30, (path.name, len(headings))
+              assert all(p.style.name == 'Manual Contents Entry' for p in headings), path.name
+              assert all(p.style.font.size.pt <= 9 for p in headings), path.name
+              print(path.name, len(headings), 'compact Word contents entries PASS')
+          PY
       - name: Verify eight output documents and record their SHA-256 hashes
         shell: bash
         run: |
