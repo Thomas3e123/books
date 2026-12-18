@@ -13,7 +13,7 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 | 7 | Gravity Systems 16–19 | Four Pilot Room links exist; workflows and System 17 identity unresolved. |
 | 8 | Original 15 Gravity Systems | Validate guided manager workflows, inputs and outputs. |
 | 9 | Employee Handbook Creator | Approved 3:02 tutorial linked on live landing/editor/guide by PR #265; real media/caption acceptance and future Square checkout still pending. |
-| 10 | Gravity Windows Programs | PR #269 proved Inventory Oct19 beta.1→beta.3 in-place; PR #272 proved Shift Lab Oct19 beta.1→beta.2 with synthetic employee/schedules. Foundry/Work Study, rollback, physical device remain; HOLD #83. |
+| 10 | Gravity Windows Programs | PRs #269/#272/#275/#276 proved all four Oct19 published-preview→current installed upgrades with synthetic data on hosted Windows. Physical device, earlier October releases, rollback, printing/QR and final distribution still unverified; HOLD #83. |
 | 11 | Gravity Android App | Physical device, signing and upgrade checks remain. |
 | 12 | Gravity Natural Voice | Reader and Guide playback and failure tests remain. |
 | 13 | Ask Gravity and AI Assistants | 13 registry inconsistencies corrected; real live question tests remain. |
@@ -53,6 +53,9 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 - PR #272 merged as 4dfee1705254b26ffab02243ca3c4c0f788b4fdd: published October 19 Shift Lab beta.1 installed into disposable Windows profile; its real scheduling UI saved synthetic restaurant, store, employee and 8h week. Current beta.2 installed over old directory, preserved data and displayed the saved week when explicitly selected; a new employee saved after upgrade. Windows QA #50228327904 and integrated #50228327894 PASS. No public EXE.
 - PR #273 merged only into private Control Room branch agent-checks-24fa as edc43d756a9a8f7788037e358e05b25368b04ab1: five fake Twilio webhook tests using original signature verifier and actual private handler passed CI #50228055580. Validated fail-closed, signature/AccountSid, hold+disclosure before ring, outbound whispers and destination-bound SMS. No live calls/recordings; legal and live tests remain.
 - PR #274 merged as afc99560033cc571b5cd87c3b189bda7ca77f2d6: reproducible, read-only current Windows manuals generation in CI #50228579931. Four PDF and DOCX outputs with chapter checks, clickable Gravity URL assertions, eight SHA-256 sums saved to Actions artifact 17195813320 (expires Jan 1, 2027). Visual proof and public publication still required.
+
+- PR #275 merged as 9368810a63a1d6f16f0d527d5a62ba3bb49ea08a: Work Study Lab October 19 beta.1→current beta.2 in-place installer test passed CI #50271412792. The real prior application saved a synthetic work study and complete evidence, and the updated app retained original values, edited existing records, and saved new work; no release binaries published.
+- PR #276 merged as 4d7443c69023c1e210403401ed606ddd2a52ab9d: SOP Foundry October 19 beta.1→current beta.2 real installed upgrade passed CI #50271849951. Original manager branding and synthetic SOP draft survived; nothing was accidentally published and a new SOP saved after upgrade. Four of four *specific* upgrade paths now passed. This is not broad Windows release certification.
 
 ## Operating controls
 
