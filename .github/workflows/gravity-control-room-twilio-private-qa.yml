@@ -1,0 +1,25 @@
+name: Gravity Control Room Twilio private webhook QA — no live calls
+on:
+  pull_request:
+    branches:
+      - agent-checks-24fa
+    paths:
+      - 'tests/gravity-control-room-twilio-webhook.test.cjs'
+      - 'functions/gravity-control-room-twilio-webhook/index.mjs'
+      - 'netlify/lib/gravity-control-room-twilio.mjs'
+      - '.github/workflows/gravity-control-room-twilio-private-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-telephony:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify fake webhook HMAC, recording notice order and account separation
+        run: node --test tests/gravity-control-room-twilio-webhook.test.cjs
+# No live Twilio number, call, recording, customer messages, database or deployment.
