@@ -4,8 +4,8 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 
 | # | Project | Status / remaining work |
 | ---: | --- | --- |
-| 1 | Gravity Site Control Room | PR #270 added passing synthetic owner-only authorization and encrypted-archive revision/account isolation tests to private development branch; real owner sign-in, restore and integrations remain unverified. |
-| 2 | Gravity Customer Service Room | One earlier Netlify-form alert verified; PR #271 adds passing fake-provider tests for Brevo owner approval, sender verification, duplicate suppression and daily cap on private branch. Live email, Twilio and case archive remain. |
+| 1 | Gravity Site Control Room | Private PRs #270 and #273 passed synthetic owner-auth/tenant-boundary and Twilio signature/notice-order tests; browser sign-in, encrypted restore and live communications remain blocked. |
+| 2 | Gravity Customer Service Room | One prior form alert verified; private Brevo #271 and Twilio #273 mock QA passed, including call recording notices before transfer. Live email, phone, legal consent/retention and case archive remain. |
 | 3 | Gravity Website Audit | PR #263 merged and deployed; fresh rendered-page/Edge/mobile acceptance remains. |
 | 4 | Gravity SEO and Search Console | Confirm actual indexing, clicks and canonical corrections. |
 | 5 | Gravity Pilot Program | PR #223 dated readiness register saved; isolated ten-session tests and award fulfillment remain. |
@@ -13,11 +13,11 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 | 7 | Gravity Systems 16–19 | Four Pilot Room links exist; workflows and System 17 identity unresolved. |
 | 8 | Original 15 Gravity Systems | Validate guided manager workflows, inputs and outputs. |
 | 9 | Employee Handbook Creator | Approved 3:02 tutorial linked on live landing/editor/guide by PR #265; real media/caption acceptance and future Square checkout still pending. |
-| 10 | Gravity Windows Programs | PR #268 source identity guard; PR #269 proved Oct 19 Inventory beta.1 → current beta.3 installed upgrade with synthetic records on GitHub Windows. Other three apps, rollback, physical device, manuals remain; public HOLD #83. |
+| 10 | Gravity Windows Programs | PR #269 proved Inventory Oct19 beta.1→beta.3 in-place; PR #272 proved Shift Lab Oct19 beta.1→beta.2 with synthetic employee/schedules. Foundry/Work Study, rollback, physical device remain; HOLD #83. |
 | 11 | Gravity Android App | Physical device, signing and upgrade checks remain. |
 | 12 | Gravity Natural Voice | Reader and Guide playback and failure tests remain. |
 | 13 | Ask Gravity and AI Assistants | 13 registry inconsistencies corrected; real live question tests remain. |
-| 14 | Gravity Product Manuals | Rebuild and inspect current Windows DOCX/PDF, QR and hyperlinks. |
+| 14 | Gravity Product Manuals | PR #274 regenerated four PDF/DOCX pairs in isolated QA with 8 SHA256 hashes and clickable link checks; visual rendering and public publication remain. |
 | 15 | Gravity Online Product Editions | Fifteen-source-volume catalog; accessibility, print and downloads need acceptance. |
 | 16 | The River SOP and Recipe Workroom | Finish content, staff access, manager acceptance, production PIN rotation. |
 | 17 | The River Employee Training Center | Ten station workflows, trainer sign-offs and persistence remain. |
@@ -49,6 +49,10 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 - PR #270 merged ONLY to private Control Room development branch agent-checks-24fa as ae2e644000a7bf19bfe8f55ccf07d819f0ea557e: synthetic tests of actual archive handler prove owner allowlist, failed authentication, same-origin enforcement, invalid encrypted inputs, revision conflicts and user-ID isolation. Private GitHub run #50224937351 PASSED. No public Control Room deployment or live authorization/restore test.
 
 - PR #271 merged ONLY to private Brevo Control Room development branch agent-control-room-47c7 as 9c03b393e17e843eef5512b1579adf7d6dfb30e6: five fake-provider tests of actual outbound support email handler passed CI #50225504187, confirming fail-closed missing sender/owner review, CSRF denial, duplicate-send protection and daily cap; no real messages were sent. Live owner, case archive, verified sender and recording setup remain blocked.
+
+- PR #272 merged as 4dfee1705254b26ffab02243ca3c4c0f788b4fdd: published October 19 Shift Lab beta.1 installed into disposable Windows profile; its real scheduling UI saved synthetic restaurant, store, employee and 8h week. Current beta.2 installed over old directory, preserved data and displayed the saved week when explicitly selected; a new employee saved after upgrade. Windows QA #50228327904 and integrated #50228327894 PASS. No public EXE.
+- PR #273 merged only into private Control Room branch agent-checks-24fa as edc43d756a9a8f7788037e358e05b25368b04ab1: five fake Twilio webhook tests using original signature verifier and actual private handler passed CI #50228055580. Validated fail-closed, signature/AccountSid, hold+disclosure before ring, outbound whispers and destination-bound SMS. No live calls/recordings; legal and live tests remain.
+- PR #274 merged as afc99560033cc571b5cd87c3b189bda7ca77f2d6: reproducible, read-only current Windows manuals generation in CI #50228579931. Four PDF and DOCX outputs with chapter checks, clickable Gravity URL assertions, eight SHA-256 sums saved to Actions artifact 17195813320 (expires Jan 1, 2027). Visual proof and public publication still required.
 
 ## Operating controls
 
