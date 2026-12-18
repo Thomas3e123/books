@@ -4,7 +4,7 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 
 | # | Project | Status / remaining work |
 | ---: | --- | --- |
-| 1 | Gravity Site Control Room | Private preview; owner-only access, encrypted archive, restore, integrations remain unverified. |
+| 1 | Gravity Site Control Room | PR #270 added passing synthetic owner-only authorization and encrypted-archive revision/account isolation tests to private development branch; real owner sign-in, restore and integrations remain unverified. |
 | 2 | Gravity Customer Service Room | One email alert verified; Twilio calls, recordings, SMS and case archive remain. |
 | 3 | Gravity Website Audit | PR #263 merged and deployed; fresh rendered-page/Edge/mobile acceptance remains. |
 | 4 | Gravity SEO and Search Console | Confirm actual indexing, clicks and canonical corrections. |
@@ -13,7 +13,7 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 | 7 | Gravity Systems 16–19 | Four Pilot Room links exist; workflows and System 17 identity unresolved. |
 | 8 | Original 15 Gravity Systems | Validate guided manager workflows, inputs and outputs. |
 | 9 | Employee Handbook Creator | Approved 3:02 tutorial linked on live landing/editor/guide by PR #265; real media/caption acceptance and future Square checkout still pending. |
-| 10 | Gravity Windows Programs | PR #268 verifies four newer source versions and stable installer identity; in-place upgrade, manuals, hardware and profile persistence unverified; public HOLD #83. |
+| 10 | Gravity Windows Programs | PR #268 source identity guard; PR #269 proved Oct 19 Inventory beta.1 → current beta.3 installed upgrade with synthetic records on GitHub Windows. Other three apps, rollback, physical device, manuals remain; public HOLD #83. |
 | 11 | Gravity Android App | Physical device, signing and upgrade checks remain. |
 | 12 | Gravity Natural Voice | Reader and Guide playback and failure tests remain. |
 | 13 | Ask Gravity and AI Assistants | 13 registry inconsistencies corrected; real live question tests remain. |
@@ -44,6 +44,9 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 - Forty principal public source pages and approximately 2,764 local link/asset references checked December 17; no confirmed broken static path after redirect, directory-index and dynamic-template exclusions.
 - Current source catalog: 400 AI prompts, 15 Reader editions, 36 Report articles and companion sheet coverage.
 - Nineteen named tour MP4s exist and are referenced by the published tour page, but accurate captions and actual playback are still unverified.
+
+- PR #269 merged as c04408efb567207c420d6fced6fb28889d2d5a23: actual Oct 19 Inventory Center beta.1 installer checksum verified; created synthetic restaurant/location/12lb item, installed current beta.3 over it, then reloaded retained items/counts and saved another location. Windows workflow #50224718137 and integrated stability #50224718203 PASSED. No customer data or public binaries. Other software and rollback remain open.
+- PR #270 merged ONLY to private Control Room development branch agent-checks-24fa as ae2e644000a7bf19bfe8f55ccf07d819f0ea557e: synthetic tests of actual archive handler prove owner allowlist, failed authentication, same-origin enforcement, invalid encrypted inputs, revision conflicts and user-ID isolation. Private GitHub run #50224937351 PASSED. No public Control Room deployment or live authorization/restore test.
 
 ## Operating controls
 
