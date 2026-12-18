@@ -7,14 +7,14 @@ const {setTimeout:delay}=require('node:timers/promises');
 if(process.platform!=='win32'||process.env.GITHUB_ACTIONS!=='true')
  throw Error('This test is permitted only on an ephemeral Windows GitHub Actions runner');
 const phase=process.argv[2],exe=process.argv[3];
-if(!['seed','verify'].includes(phase)||!exe||!fs.existsSync(exe))
- throw Error('Usage: node test-installed-inventory-upgrade.cjs seed|verify installed-exe');
+if(!['seed','verify','recover'].includes(phase)||!exe||!fs.existsSync(exe))
+ throw Error('Usage: node test-installed-inventory-upgrade.cjs seed|verify|recover installed-exe');
 const runner=path.resolve(process.env.RUNNER_TEMP||'C:/not-a-runner');
 const root=path.resolve(process.env.UPGRADE_TEST_ROOT||'C:/missing-upgrade-root');
 if(!root.toLowerCase().startsWith(runner.toLowerCase()+path.sep))throw Error('Test profile must be under RUNNER_TEMP');
 const roaming=path.join(root,'Roaming'),local=path.join(root,'Local');
 fs.mkdirSync(roaming,{recursive:true});fs.mkdirSync(local,{recursive:true});
-const SNAPSHOT=path.join(root,'inventory-synthetic-snapshot.json'),PORT=phase==='seed'?19351:19352;
+const SNAPSHOT=path.join(root,'inventory-synthetic-snapshot.json'),PORT=phase==='seed'?19351:(phase==='verify'?19352:19353);
 const browserProfile=path.join(root,'ChromiumProfile');
 let child,client;
 function getJson(url){return new Promise((resolve,reject)=>{
@@ -101,6 +101,13 @@ async function run(){
    const before=await client.eval(makeFixture);
    assert.equal(before.items.length,1);fs.writeFileSync(SNAPSHOT,JSON.stringify(project(before),null,2)+'\n');
    console.log('PASS: published October installed version saved synthetic profile, one location and one 12lb item');
+  }else if(phase==='recover'){
+   assert.ok(fs.existsSync(SNAPSHOT),'Protected original old-app snapshot missing');
+   const before=JSON.parse(fs.readFileSync(SNAPSHOT,'utf8'));
+   const recovered=await client.eval(readFixture);
+   assert.deepEqual(project(recovered),before,'Restored original saved inventory changed or is incomplete');
+   assert.equal(recovered.renderedItems.trim(),'1','Recovered current app did not render original item');
+   console.log('PASS: current installed Inventory reopened recovered offline profile snapshot with original restaurant, location, and 12lb item');
   }else{
    assert.ok(fs.existsSync(SNAPSHOT),'Old-version profile snapshot missing');
    const before=JSON.parse(fs.readFileSync(SNAPSHOT,'utf8'));
