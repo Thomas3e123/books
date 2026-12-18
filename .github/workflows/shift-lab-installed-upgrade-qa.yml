@@ -50,6 +50,18 @@ jobs:
       - name: Write a synthetic profile USING the real published October application
         run: node scripts/test-installed-shift-lab-upgrade.cjs seed "$env:INSTALLED_SHIFT_EXE"
         shell: pwsh
+      - name: Back up the OLD installed app profile before any upgrade
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $source=Join-Path $env:UPGRADE_TEST_ROOT 'ChromiumProfile'
+          $target=Join-Path $env:UPGRADE_TEST_ROOT 'ProtectedPreUpgradeProfile'
+          if (-not (Test-Path (Join-Path $source 'Local Storage/leveldb'))) { throw 'No old Shift Lab state available' }
+          if (Test-Path $target) { throw 'Protected backup already exists; fail closed' }
+          Copy-Item -LiteralPath $source -Destination $target -Recurse
+          $files=@(Get-ChildItem -LiteralPath (Join-Path $target 'Local Storage/leveldb') -File)
+          if ($files.Count -lt 1) { throw 'Protected Shift Lab storage backup empty' }
+          Write-Host "Protected synthetic Shift Lab profile: $($files.Count) localStorage files"
       - name: Build exact current Shift Lab beta.2 source without version change
         working-directory: windows/gravity-shift-lab
         shell: pwsh
@@ -73,4 +85,20 @@ jobs:
       - name: Reopen the real new installed app in same isolated profile and compare all saved records
         run: node scripts/test-installed-shift-lab-upgrade.cjs verify "$env:INSTALLED_SHIFT_EXE"
         shell: pwsh
+      - name: Simulate loss of the only active local Shift Lab profile, then restore protected copy
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $active=Join-Path $env:UPGRADE_TEST_ROOT 'ChromiumProfile'
+          $protected=Join-Path $env:UPGRADE_TEST_ROOT 'ProtectedPreUpgradeProfile'
+          $damaged=Join-Path $env:UPGRADE_TEST_ROOT 'SimulatedDamagedProfile'
+          if (-not (Test-Path (Join-Path $protected 'Local Storage/leveldb'))) { throw 'Protected backup not present; no changes made' }
+          if (Test-Path $damaged) { throw 'Synthetic damage folder already exists; stop' }
+          Move-Item -LiteralPath $active -Destination $damaged
+          Copy-Item -LiteralPath $protected -Destination $active -Recurse
+          if (-not (Test-Path (Join-Path $active 'Local Storage/leveldb'))) { throw 'Protected Shift Lab restore failed' }
+          Write-Host 'Shift Lab prior local state restored only on disposable Windows runner'
+      - name: Reopen current installed Shift Lab against restored original profile
+        shell: pwsh
+        run: node scripts/test-installed-shift-lab-upgrade.cjs recover "$env:INSTALLED_SHIFT_EXE"
 # No upload, no release publication, no customer data, no production deploy.
