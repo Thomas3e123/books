@@ -118,6 +118,17 @@ async function readFixture(){
   const emp=profile.employees.find(e=>e.name==='Gravity Upgrade Shift Tester');
   const week=schedules['2026-10-18'];
   if(!emp||!week||!week.shifts[emp.id])throw Error('Original employee shift record missing');
+  // The newest app can open a different calendar week by default; explicitly
+  // open the original saved week before asserting the visible rendered hours.
+  const weekInput=g('lab-week');
+  if(!weekInput)throw Error('Updated Shift Lab has no calendar week selector');
+  const initialWeek=weekInput.value;
+  if(initialWeek!=='2026-10-18'){
+    weekInput.value='2026-10-18';
+    weekInput.dispatchEvent(new Event('change',{bubbles:true}));
+    await new Promise(r=>setTimeout(r,220));
+  }
+  if(weekInput.value!=='2026-10-18')throw Error('Could not reopen saved October shift week');
   const visible=[...document.querySelectorAll('#lab-body tr[data-employee-id]')]
     .find(r=>r.querySelector('.employee-name')?.value==='Gravity Upgrade Shift Tester');
   if(!visible)throw Error('Upgraded app did not render the saved employee');
