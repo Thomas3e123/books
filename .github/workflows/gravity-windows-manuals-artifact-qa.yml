@@ -1,0 +1,43 @@
+name: Gravity Windows manuals — private PDF and DOCX QA artifacts
+on:
+  pull_request:
+    branches: ['feature/gravity-migration-phase1-2026-10-22']
+    paths:
+      - '.github/workflows/gravity-windows-manuals-artifact-qa.yml'
+      - 'scripts/build-windows-manuals.py'
+      - 'site/assets/downloads/windows/manuals/current/*.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-check-and-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install document tooling
+        run: |
+          python -m pip install --disable-pip-version-check 'beautifulsoup4==4.12.3' 'reportlab==4.4.4' 'python-docx==1.2.0' 'pypdf==6.1.1'
+      - name: Regenerate all four current manuals from controlled HTML
+        run: python scripts/build-windows-manuals.py
+      - name: Verify eight output documents and record their SHA-256 hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd site/assets/downloads/windows/manuals/current
+          test "$(find . -maxdepth 1 -name '*.pdf' | wc -l)" -eq 4
+          test "$(find . -maxdepth 1 -name '*.docx' | wc -l)" -eq 4
+          sha256sum ./*.pdf ./*.docx | sort > SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" -eq 8
+          cat SHA256SUMS.txt
+      - name: Save manual review bundle for QA only, never publish or commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: gravity-windows-manuals-review-only
+          path: site/assets/downloads/windows/manuals/current/
+          if-no-files-found: error
+          retention-days: 14
+# Intentionally no git push, PR mutation, Netlify deployment or customer-facing publish.
