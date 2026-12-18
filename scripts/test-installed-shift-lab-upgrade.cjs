@@ -7,14 +7,14 @@ const {setTimeout:delay}=require('node:timers/promises');
 if(process.platform!=='win32'||process.env.GITHUB_ACTIONS!=='true')
  throw Error('This test is permitted only on an ephemeral Windows GitHub Actions runner');
 const phase=process.argv[2],exe=process.argv[3];
-if(!['seed','verify'].includes(phase)||!exe||!fs.existsSync(exe))
- throw Error('Usage: node test-installed-shift-lab-upgrade.cjs seed|verify installed-exe');
+if(!['seed','verify','recover'].includes(phase)||!exe||!fs.existsSync(exe))
+ throw Error('Usage: node test-installed-shift-lab-upgrade.cjs seed|verify|recover installed-exe');
 const runner=path.resolve(process.env.RUNNER_TEMP||'C:/not-a-runner');
 const root=path.resolve(process.env.UPGRADE_TEST_ROOT||'C:/missing-upgrade-root');
 if(!root.toLowerCase().startsWith(runner.toLowerCase()+path.sep))throw Error('Test profile must be under RUNNER_TEMP');
 const roaming=path.join(root,'Roaming'),local=path.join(root,'Local');
 fs.mkdirSync(roaming,{recursive:true});fs.mkdirSync(local,{recursive:true});
-const SNAPSHOT=path.join(root,'shift-lab-synthetic-snapshot.json'),PORT=phase==='seed'?19451:19452;
+const SNAPSHOT=path.join(root,'shift-lab-synthetic-snapshot.json'),PORT=phase==='seed'?19451:(phase==='verify'?19452:19453);
 const browserProfile=path.join(root,'ChromiumProfile');
 let child,client;
 function getJson(url){return new Promise((resolve,reject)=>{
@@ -173,6 +173,12 @@ async function run(){
       assert.equal(before.employee.name,TEST_NAME);
       fs.writeFileSync(SNAPSHOT,JSON.stringify(project(before),null,2)+'\n');
       console.log('PASS: published October installed Shift Lab created and saved a synthetic restaurant, employee and 8h shift');
+    }else if(phase==='recover'){
+      assert.ok(fs.existsSync(SNAPSHOT),'Original Shift Lab snapshot missing');
+      const before=JSON.parse(fs.readFileSync(SNAPSHOT,'utf8'));
+      const recovered=await client.eval('('+readFixture.toString()+')()');
+      assert.deepEqual(project(recovered),before,'Restored original employee or eight-hour schedule differs from protected snapshot');
+      console.log('PASS: Shift Lab recovered original restaurant, staff, week, sales and eight-hour shift from offline pre-upgrade profile');
     }else{
       assert.ok(fs.existsSync(SNAPSHOT),'October installed Shift Lab snapshot missing');
       const before=JSON.parse(fs.readFileSync(SNAPSHOT,'utf8'));
