@@ -13,7 +13,7 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 | 7 | Gravity Systems 16–19 | Four Pilot Room links exist; workflows and System 17 identity unresolved. |
 | 8 | Original 15 Gravity Systems | Validate guided manager workflows, inputs and outputs. |
 | 9 | Employee Handbook Creator | Approved 3:02 tutorial linked on live landing/editor/guide by PR #265; real media/caption acceptance and future Square checkout still pending. |
-| 10 | Gravity Windows Programs | PRs #269/#272/#275/#276 proved all four Oct19 published-preview→current installed upgrades with synthetic data on hosted Windows. Physical device, earlier October releases, rollback, printing/QR and final distribution still unverified; HOLD #83. |
+| 10 | Gravity Windows Programs | Four Oct19→current installed upgrades passed hosted Windows QA (#269/#272/#275/#276). Inventory also passed one protected offline profile-loss recovery drill (#278). Cross-device restore, real-device testing, prior October versions and true installer rollback remain unverified; HOLD #83. |
 | 11 | Gravity Android App | Physical device, signing and upgrade checks remain. |
 | 12 | Gravity Natural Voice | Reader and Guide playback and failure tests remain. |
 | 13 | Ask Gravity and AI Assistants | 13 registry inconsistencies corrected; real live question tests remain. |
@@ -56,6 +56,8 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 
 - PR #275 merged as 9368810a63a1d6f16f0d527d5a62ba3bb49ea08a: Work Study Lab October 19 beta.1→current beta.2 in-place installer test passed CI #50271412792. The real prior application saved a synthetic work study and complete evidence, and the updated app retained original values, edited existing records, and saved new work; no release binaries published.
 - PR #276 merged as 4d7443c69023c1e210403401ed606ddd2a52ab9d: SOP Foundry October 19 beta.1→current beta.2 real installed upgrade passed CI #50271849951. Original manager branding and synthetic SOP draft survived; nothing was accidentally published and a new SOP saved after upgrade. Four of four *specific* upgrade paths now passed. This is not broad Windows release certification.
+
+- PR #278 merged as f26482b913e3b6c12e03ebb15cafeecc7b14af05: Inventory Windows hosted QA #50295176953 and integrated stability #50295176616 passed an actual offline profile-copy recovery drill. After creating old test data and backing up its closed Chromium profile, upgraded to beta.3, simulated full loss of the disposable profile, restored old snapshot and verified original restaurant, cooler and 12lb stock. Recovery uses prior backup and loses newer changes; no cross-device/automated backup certification or public installer release.
 
 ## Operating controls
 
