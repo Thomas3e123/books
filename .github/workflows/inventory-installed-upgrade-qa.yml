@@ -50,6 +50,19 @@ jobs:
       - name: Write a synthetic profile USING the real published October application
         run: node scripts/test-installed-inventory-upgrade.cjs seed "$env:INSTALLED_INVENTORY_EXE"
         shell: pwsh
+      - name: Preserve a protected copy of the OLD installed app data before upgrading
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $source=Join-Path $env:UPGRADE_TEST_ROOT 'ChromiumProfile'
+          $target=Join-Path $env:UPGRADE_TEST_ROOT 'ProtectedPreUpgradeProfile'
+          if (-not (Test-Path (Join-Path $source 'Local Storage/leveldb'))) { throw 'No old app state to back up' }
+          if (Test-Path $target) { throw 'Protected backup folder must not already exist' }
+          Copy-Item -LiteralPath $source -Destination $target -Recurse
+          if (-not (Test-Path (Join-Path $target 'Local Storage/leveldb'))) { throw 'Protected profile copy missing localStorage' }
+          $n=@(Get-ChildItem -LiteralPath (Join-Path $target 'Local Storage/leveldb') -File).Count
+          if ($n -lt 1) { throw 'Protected profile copy contains no storage files' }
+          Write-Host "Protected synthetic original profile: $n localStorage files"
       - name: Build corrected source in a locally bumped candidate version
         working-directory: windows/gravity-inventory-center
         shell: pwsh
@@ -73,4 +86,21 @@ jobs:
       - name: Reopen the real new installed app in same isolated profile and compare all saved records
         run: node scripts/test-installed-inventory-upgrade.cjs verify "$env:INSTALLED_INVENTORY_EXE"
         shell: pwsh
+      - name: Simulate complete local profile loss and restore the protected original
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $active=Join-Path $env:UPGRADE_TEST_ROOT 'ChromiumProfile'
+          $protected=Join-Path $env:UPGRADE_TEST_ROOT 'ProtectedPreUpgradeProfile'
+          if (-not (Test-Path (Join-Path $protected 'Local Storage/leveldb'))) { throw 'Protected source lost; stop before altering active profile' }
+          if (-not (Test-Path (Join-Path $active 'Local Storage/leveldb'))) { throw 'Updated installation did not preserve original profile' }
+          $damaged=Join-Path $env:UPGRADE_TEST_ROOT 'SimulatedDamagedProfile'
+          if (Test-Path $damaged) { throw 'Synthetic damage destination unexpectedly exists' }
+          Move-Item -LiteralPath $active -Destination $damaged
+          Copy-Item -LiteralPath $protected -Destination $active -Recurse
+          if (-not (Test-Path (Join-Path $active 'Local Storage/leveldb'))) { throw 'Restoring protected profile failed' }
+          Write-Host 'Simulated loss and restored prior profile entirely within the disposable Windows runner'
+      - name: Reopen installed current application using RECOVERED original account profile
+        shell: pwsh
+        run: node scripts/test-installed-inventory-upgrade.cjs recover "$env:INSTALLED_INVENTORY_EXE"
 # No upload, no release publication, no customer data, no production deploy.
