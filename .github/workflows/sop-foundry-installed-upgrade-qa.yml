@@ -50,6 +50,17 @@ jobs:
       - name: Write a synthetic profile USING the real published October application
         run: node scripts/test-installed-sop-foundry-upgrade.cjs seed "$env:INSTALLED_FOUNDRY_EXE"
         shell: pwsh
+      - name: Protect OLD SOP Foundry profile before any Windows upgrade
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $active=Join-Path $env:UPGRADE_TEST_ROOT 'ChromiumProfile'
+          $protected=Join-Path $env:UPGRADE_TEST_ROOT 'ProtectedPreUpgradeProfile'
+          if (-not (Test-Path $active) -or (Test-Path $protected)) { throw 'Missing old profile or unexpected existing backup' }
+          Copy-Item -LiteralPath $active -Destination $protected -Recurse
+          $db=Join-Path $protected 'IndexedDB'
+                    if (-not (Test-Path $db) -or @((Get-ChildItem -LiteralPath $db -File -Recurse)).Count -lt 1) { throw 'Protected Foundry IndexedDB missing or empty' }
+          Write-Host 'Protected original SOP Foundry application data before upgrade'
       - name: Build exact current SOP Foundry beta.2 source without version change
         working-directory: windows/gravity-sop-foundry
         shell: pwsh
@@ -73,4 +84,20 @@ jobs:
       - name: Reopen the real new installed app in same isolated profile and compare all saved records
         run: node scripts/test-installed-sop-foundry-upgrade.cjs verify "$env:INSTALLED_FOUNDRY_EXE"
         shell: pwsh
+      - name: Simulate isolated SOP Foundry data loss and restore prior offline backup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $active=Join-Path $env:UPGRADE_TEST_ROOT 'ChromiumProfile'
+          $protected=Join-Path $env:UPGRADE_TEST_ROOT 'ProtectedPreUpgradeProfile'
+          $damaged=Join-Path $env:UPGRADE_TEST_ROOT 'SimulatedDamagedProfile'
+          if (-not (Test-Path (Join-Path $protected 'IndexedDB'))) { throw 'Protected Foundry database missing; refuse simulation' }
+          if (-not (Test-Path $active) -or (Test-Path $damaged)) { throw 'Unsafe test profile swap' }
+          Move-Item -LiteralPath $active -Destination $damaged
+          Copy-Item -LiteralPath $protected -Destination $active -Recurse
+          if (-not (Test-Path $active)) { throw 'Offline profile restore failed' }
+          Write-Host 'Restored SOP Foundry prior profile on disposable Windows runner only'
+      - name: Reopen installed current SOP Foundry and verify saved pre-upgrade data
+        shell: pwsh
+        run: node scripts/test-installed-sop-foundry-upgrade.cjs recover "$env:INSTALLED_FOUNDRY_EXE"
 # No upload, no release publication, no customer data, no production deploy.
