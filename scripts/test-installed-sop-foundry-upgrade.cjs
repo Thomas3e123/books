@@ -7,14 +7,14 @@ const {setTimeout:delay}=require('node:timers/promises');
 if(process.platform!=='win32'||process.env.GITHUB_ACTIONS!=='true')
  throw Error('This test is permitted only on an ephemeral Windows GitHub Actions runner');
 const phase=process.argv[2],exe=process.argv[3];
-if(!['seed','verify'].includes(phase)||!exe||!fs.existsSync(exe))
- throw Error('Usage: node test-installed-sop-foundry-upgrade.cjs seed|verify installed-exe');
+if(!['seed','verify','recover'].includes(phase)||!exe||!fs.existsSync(exe))
+ throw Error('Usage: node test-installed-sop-foundry-upgrade.cjs seed|verify|recover installed-exe');
 const runner=path.resolve(process.env.RUNNER_TEMP||'C:/not-a-runner');
 const root=path.resolve(process.env.UPGRADE_TEST_ROOT||'C:/missing-upgrade-root');
 if(!root.toLowerCase().startsWith(runner.toLowerCase()+path.sep))throw Error('Test profile must be under RUNNER_TEMP');
 const roaming=path.join(root,'Roaming'),local=path.join(root,'Local');
 fs.mkdirSync(roaming,{recursive:true});fs.mkdirSync(local,{recursive:true});
-const SNAPSHOT=path.join(root,'sop-foundry-synthetic-snapshot.json'),PORT=phase==='seed'?19651:19652;
+const SNAPSHOT=path.join(root,'sop-foundry-synthetic-snapshot.json'),PORT=phase==='seed'?19651:(phase==='verify'?19652:19653);
 const browserProfile=path.join(root,'ChromiumProfile');
 let child,client;
 function getJson(url){return new Promise((resolve,reject)=>{
@@ -131,6 +131,18 @@ async function verify(){
   count:reread.workroom.sops.length,published:!!reread.publishedSops[SOP_ID],
   postUpgradeId:extra.id};
 }
+async function recover(){
+ const state=await window.GravityFoundryWeb.load();
+ const original=state.workroom?.sops?.find(x=>x.id===SOP_ID);
+ if(state.branding?.name!==BRAND||!original||original.title!==PROPOSED_SOP.title||
+    original.steps?.length!==2||original.steps?.[0]!==PROPOSED_SOP.steps[0])
+  throw Error('Recovered Foundry owner branding or draft SOP incomplete');
+ if(state.publishedSops[SOP_ID])throw Error('Previously unpublished draft became public');
+ if(state.workroom.sops.some(x=>x.id==='synthetic_foundry_post_upgrade_02'))
+  throw Error('Recovered prior snapshot unexpectedly includes later new SOP');
+ return {branding:state.branding.name,id:SOP_ID,sop:original,
+   count:state.workroom.sops.length,published:!!state.publishedSops[SOP_ID]};
+}
 async function run(){
  try{
   const env={...process.env,APPDATA:roaming,LOCALAPPDATA:local,
@@ -156,6 +168,15 @@ async function run(){
    assert.equal(original.branding,BRAND);assert.equal(original.published,false);
    fs.writeFileSync(SNAPSHOT,JSON.stringify(original,null,2)+'\n');
    console.log('PASS: October Foundry saved synthetic restaurant branding and draft SOP without publishing it');
+  }else if(phase==='recover'){
+   assert.ok(fs.existsSync(SNAPSHOT),'Original installed Foundry snapshot missing');
+   const before=JSON.parse(fs.readFileSync(SNAPSHOT,'utf8'));
+   const after=await client.eval('(async()=>{'+args+'return await ('+recover.toString()+')()})()');
+   assert.equal(after.branding,before.branding);
+   assert.deepEqual(after.sop,before.sop,'Restored Foundry draft differs from original saved SOP');
+   assert.equal(after.count,before.count,'Foundry catalog count changed after prior profile recovery');
+   assert.equal(after.published,false);
+   console.log('PASS: offline protected profile recovered Foundry branding and the unpublished original draft');
   }else{
    assert.ok(fs.existsSync(SNAPSHOT),'Original installed Foundry snapshot missing');
    const before=JSON.parse(fs.readFileSync(SNAPSHOT,'utf8'));
