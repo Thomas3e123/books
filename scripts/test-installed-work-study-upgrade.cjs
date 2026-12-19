@@ -7,14 +7,14 @@ const {setTimeout:delay}=require('node:timers/promises');
 if(process.platform!=='win32'||process.env.GITHUB_ACTIONS!=='true')
  throw Error('This test is permitted only on an ephemeral Windows GitHub Actions runner');
 const phase=process.argv[2],exe=process.argv[3];
-if(!['seed','verify'].includes(phase)||!exe||!fs.existsSync(exe))
- throw Error('Usage: node test-installed-work-study-upgrade.cjs seed|verify installed-exe');
+if(!['seed','verify','recover'].includes(phase)||!exe||!fs.existsSync(exe))
+ throw Error('Usage: node test-installed-work-study-upgrade.cjs seed|verify|recover installed-exe');
 const runner=path.resolve(process.env.RUNNER_TEMP||'C:/not-a-runner');
 const root=path.resolve(process.env.UPGRADE_TEST_ROOT||'C:/missing-upgrade-root');
 if(!root.toLowerCase().startsWith(runner.toLowerCase()+path.sep))throw Error('Test profile must be under RUNNER_TEMP');
 const roaming=path.join(root,'Roaming'),local=path.join(root,'Local');
 fs.mkdirSync(roaming,{recursive:true});fs.mkdirSync(local,{recursive:true});
-const SNAPSHOT=path.join(root,'work-study-synthetic-snapshot.json'),PORT=phase==='seed'?19551:19552;
+const SNAPSHOT=path.join(root,'work-study-synthetic-snapshot.json'),PORT=phase==='seed'?19551:(phase==='verify'?19552:19553);
 const browserProfile=path.join(root,'ChromiumProfile');
 let child,client;
 function getJson(url){return new Promise((resolve,reject)=>{
@@ -115,6 +115,22 @@ async function verify(){
  if(!another?.id)throw Error('Updated app failed new synthetic study save');
  return {study,recoveryProof:evidence.recoveryProof,evidence,info,postUpgradeStatus:reread.status,newStudyId:another.id};
 }
+async function recover(){
+ const api=window.gravityDesktop,fixture=EXPECTED_FIXTURE;
+ const info=await api.info(),study=await api.loadStudy(fixture.study.id);
+ const evidence=await api.loadEvidencePackage(fixture.study.id);
+ const studies=await api.listStudies(),packs=await api.listEvidencePackages();
+ if(!study||!evidence||!studies.some(x=>x.id===fixture.study.id)||!packs.some(x=>x.id===fixture.study.id))
+  throw Error('Original saved Work Study or evidence missing after offline recovery');
+ if(study.title!==fixture.study.title||study.status!=='Draft'||study.measuredSeconds!==82||
+   study.problem!==fixture.study.problem||study.location!==fixture.study.location||
+   study.steps?.[0]?.seconds!==82||evidence.observations?.[0]?.seconds!==82||
+   evidence.study?.id!==fixture.study.id||evidence.recoveryProof!=='NO REAL DATA')
+  throw Error('Recovered Work Study or complete evidence differs from prior snapshot');
+ if(studies.some(x=>x.id==='synthetic_post_upgrade_002'))
+  throw Error('Restored old snapshot should not retain later post-backup test study');
+ return {info,study,evidence};
+}
 async function run(){
  try{
   const env={...process.env,APPDATA:roaming,LOCALAPPDATA:local,
@@ -135,6 +151,17 @@ async function run(){
     version:before.version};
    fs.writeFileSync(SNAPSHOT,JSON.stringify(snapshot,null,2)+'\n');
    console.log('PASS: October installed Work Study saved synthetic study and full evidence through actual desktop APIs');
+  }else if(phase==='recover'){
+   assert.ok(fs.existsSync(SNAPSHOT),'Original installed Work Study snapshot missing');
+   const before=JSON.parse(fs.readFileSync(SNAPSHOT,'utf8'));
+   const after=await client.eval('(async()=>{'+assignment+'return await ('+recover.toString()+')()})()');
+   assert.equal(after.study.id,before.study.id);assert.equal(after.study.title,before.study.title);
+   assert.equal(after.study.status,before.study.status);
+   assert.equal(after.study.measuredSeconds,before.study.measuredSeconds);
+   assert.equal(after.evidence.recoveryProof,before.evidence.recoveryProof);
+   assert.equal(after.evidence.observations[0].seconds,before.evidence.observations[0].seconds);
+   assert.equal(after.info.dataPath,before.dataPath);
+   console.log('PASS: offline protected profile recovered the original Work Study and full evidence');
   }else{
    assert.ok(fs.existsSync(SNAPSHOT),'Original installed Work Study snapshot missing');
    const before=JSON.parse(fs.readFileSync(SNAPSHOT,'utf8'));
