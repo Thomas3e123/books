@@ -125,17 +125,29 @@
     sectionTarget = 'operating-systems.html';
   }
   if (nav) {
-    var activePath = (location.pathname || '/').toLowerCase();
-    if (activePath.slice(-5) === '.html') activePath = activePath.slice(0, -5);
-    while (activePath.length > 1 && activePath.endsWith('/')) activePath = activePath.slice(0, -1);
-    nav.querySelectorAll('a').forEach(function (link) {
-      var target = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
-      // Keep a single meaningful active link; never mark unrelated pages active.
-      var selected = target === activePath || (activePath === '/index' && target === '/');
-      link.classList.toggle('active', selected);
-      if (selected) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
+    function updateActiveNav() {
+      var activePath = (location.pathname || '/').toLowerCase();
+      if (activePath.slice(-5) === '.html') activePath = activePath.slice(0, -5);
+      while (activePath.length > 1 && activePath.endsWith('/')) activePath = activePath.slice(0, -1);
+      var isHome = activePath === '/' || activePath === '/index';
+      var currentHash = (location.hash || '').toLowerCase();
+      // These home section links share pathname '/' with Home. Only the
+      // actual section, if selected, may use the active decoration.
+      var homeSectionSelected = isHome && (currentHash === '#problem-path' || currentHash === '#browse-catalog');
+      nav.querySelectorAll('a').forEach(function (link) {
+        var href = (link.getAttribute('href') || '').toLowerCase();
+        var target = href.split('#')[0];
+        var hashIndex = href.indexOf('#');
+        var targetHash = hashIndex >= 0 ? href.slice(hashIndex) : '';
+        var samePage = target === activePath || (activePath === '/index' && target === '/');
+        var selected = samePage && (homeSectionSelected ? targetHash === currentHash : !targetHash);
+        link.classList.toggle('active', selected);
+        if (selected) link.setAttribute('aria-current', targetHash ? 'location' : 'page');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    updateActiveNav();
+    window.addEventListener('hashchange', updateActiveNav);
   }
 
   var reviewProduct = document.getElementById('review-product');

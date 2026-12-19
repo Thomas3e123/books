@@ -110,3 +110,31 @@ test('laptop-width navigation drops below header instead of covering its control
     await expect(page.locator('#gravity-site-search-panel')).toBeHidden();
   }
 });
+
+test('homepage and catalog anchors never highlight three navigation buttons together',async({page})=>{
+  await page.setViewportSize({width:1600,height:900});
+  const cases=[
+    ['/', '/','page'],
+    ['/#problem-path','/#problem-path','location'],
+    ['/#browse-catalog','/#browse-catalog','location'],
+    ['/start-here','/start-here','page'],
+    ['/gravity-assist','/gravity-assist','page']
+  ];
+  const links=page.locator('header.site-header #site-nav a[aria-current]');
+  for(const [route,href,kind] of cases){
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    await expect(links,route+' must have exactly one active page or section').toHaveCount(1);
+    await expect(links.first()).toHaveAttribute('href',href);
+    await expect(links.first()).toHaveAttribute('aria-current',kind);
+    await expect(page.locator('header.site-header #site-nav a.active')).toHaveCount(1);
+  }
+  await page.goto('/');
+  await page.locator('header.site-header #site-nav a[href="/#problem-path"]').click();
+  await expect(page).toHaveURL(/\/#problem-path$/);
+  await expect(links).toHaveCount(1);
+  await expect(links.first()).toHaveAttribute('href','/#problem-path');
+  await page.locator('header.site-header #site-nav a[href="/#browse-catalog"]').click();
+  await expect(page).toHaveURL(/\/#browse-catalog$/);
+  await expect(links).toHaveCount(1);
+  await expect(links.first()).toHaveAttribute('href','/#browse-catalog');
+});
