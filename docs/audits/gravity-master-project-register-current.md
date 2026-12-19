@@ -6,7 +6,7 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 | ---: | --- | --- |
 | 1 | Gravity Site Control Room | Private PRs #270 and #273 passed synthetic owner-auth/tenant-boundary and Twilio signature/notice-order tests; browser sign-in, encrypted restore and live communications remain blocked. |
 | 2 | Gravity Customer Service Room | One prior form alert verified; private Brevo #271 and Twilio #273 mock QA passed, including call recording notices before transfer. Live email, phone, legal consent/retention and case archive remain. |
-| 3 | Gravity Website Audit | PR #263 merged and deployed; fresh rendered-page/Edge/mobile acceptance remains. |
+| 3 | Gravity Website Audit | PRs #281/#282 repaired desktop and laptop header overlap, #283 passed 18-page mobile clipping and menu hit-target coverage, #284 corrected three simultaneously active homepage nav buttons. Actual owner's Edge/physical laptop visual acceptance remains. |
 | 4 | Gravity SEO and Search Console | Confirm actual indexing, clicks and canonical corrections. |
 | 5 | Gravity Pilot Program | PR #223 dated readiness register saved; isolated ten-session tests and award fulfillment remain. |
 | 6 | Gravity Backup and Recovery | PR #267 added passing synthetic account/tenant separation, AES-GCM and wrong-passphrase tests; real multi-device/Identity/DB restore remains. |
@@ -62,6 +62,11 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 - PR #279 merged as 801e2c2d2c31f9bd0e02af6df9159369f63086b7: protected Shift Lab synthetic pre-upgrade local profile restored after simulated total active-profile loss on disposable Windows runner. Windows #50296016768 and integrated #50296016633 both PASS; exact saved restaurant, staff, sales, calendar week and 8-hour schedule recovered. Like Inventory #278, this is prior-snapshot **manual file-level recovery** only; later writes after snapshot are not preserved and no public installer was published.
 
 - PR #280 merged as bc5e9b0bec3a0ee6cf753eaabc4413340ac00342: Work Study Windows run #50459451791 and SOP Foundry Windows #50459451848 passed manual pre-upgrade offline profile backup, exact current installed upgrade, simulated active profile loss only on isolated hosted runner, and recovery of original synthetic records. Work Study recovered original draft study and full 82-second evidence; Foundry recovered branded restaurant and unpublished draft without inadvertently publishing it. Integrated CI #50459451803 also passed. This completes 4/4 specific same-machine offline profile restore tests, not automated backup, version downgrade or physical device acceptance. Earlier-snapshot restoration intentionally excludes changes made afterward.
+
+- PR #281 merged as 06d04912aed6e4e396131ba05685ae22ff222f9d: public desktop header >1400px now uses a separate nav link row from brand/room/search, with click-target geometry regression at 1401/1440/1600/1920 CSS px. Netlify production READY on December 19.
+- PR #282 merged as 3fe3c99e8ca3901a4c0bafa23ea0e3d91d9bd4ad: 1181-1400px laptop menu now compact/right aligned; geometry and navigation checks at 1181/1280/1366/1400, 290 browser tests passed. Production Netlify READY December 19.
+- PR #283 merged as 4e54d3287effa5fc4f35e56ac457cfa1250a3462: 18 public routes checked at 320/390px for horizontal clipping; 5 representative pages at 1024/1366/1600px for unobstructed menu/search, 78 new cases across two browser engines/projects; 368 total Playwright tests passed. QA-only, no user-facing source changed.
+- PR #284 merged as ebe533946e58066e4285cd0c29525735277ece27: fixed three simultaneous `aria-current` menu buttons on homepage by respecting the selected hash, updated active link selection when hash changes. 370 browser tests and all five premerge CI suites passed. Production deployment verification recorded separately when Netlify reports READY.
 
 ## Operating controls
 
