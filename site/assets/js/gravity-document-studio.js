@@ -46,7 +46,7 @@ function protectPreviousDraft(data){
       notes.push(f[1]+': '+String(v));
    }
  });
- var oldSections=data.sections||[],mapped=now.sections.map(function(){return null;});
+ var oldSections=data.sections||[],mapped=now.sections.map(function(sec){return {on:true,text:sec[1]};});
  oldSections.forEach(function(x,i){
    if(!x||typeof x!=='object')return;
    var label=old.sections[i]&&old.sections[i][0]||('Older section '+(i+1));
