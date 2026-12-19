@@ -189,3 +189,23 @@ body:has(header.site-header #site-nav) main :is(.btn, .mini-btn):is(a[href], but
     background: rgba(255, 255, 255, .08);
   }
 }
+
+/* Laptop desktop (1181–1400 CSS pixels): show a compact, right-aligned menu.
+   The earlier max-1400 global rule unintentionally stretched the dropdown
+   across nearly the entire header, making it look as if it covered buttons.
+   Narrow phones and high-zoom modal menus (<=1180px) are unchanged. */
+@media (min-width: 1181px) and (max-width: 1400px) {
+  header.site-header #site-nav {
+    left: auto;
+    right: max(20px, calc((100vw - 1180px) / 2));
+    width: min(350px, calc(100vw - 40px));
+    max-width: min(350px, calc(100vw - 40px));
+    max-height: min(70vh, 650px);
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  header.site-header #site-nav.open {
+    display: flex;
+  }
+}
