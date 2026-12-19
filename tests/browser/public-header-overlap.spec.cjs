@@ -1,0 +1,68 @@
+const {test,expect}=require('@playwright/test');
+
+// Regression: the 1180px fixed header container cannot accommodate the
+// Gravity brand, search button and all ten desktop links on the same row.
+// Check actual element rectangles, not just CSS class names or screenshots.
+test('desktop public header never paints links beneath its brand or search',async({page})=>{
+  for(const width of [1401,1440,1600,1920]){
+    await page.setViewportSize({width,height:900});
+    for(const path of ['/','/gravity-assist','/pilot-room']){
+      const response=await page.goto(path);
+      expect(response?.status(),path).toBe(200);
+      const nav=page.locator('header.site-header #site-nav');
+      const brand=page.locator('header.site-header .header-inner > .brand');
+      const search=page.locator('header.site-header #gravity-site-search > button');
+      await expect(nav).toBeVisible();
+      await expect(search).toBeVisible();
+      await expect(nav.locator('a[href]')).toHaveCount(10);
+      const evidence=await page.evaluate(()=>{
+        const header=document.querySelector('header.site-header');
+        const nav=header.querySelector('#site-nav');
+        const brand=header.querySelector('.header-inner > .brand');
+        const search=header.querySelector('#gravity-site-search > button');
+        const r=e=>e.getBoundingClientRect();
+        const nr=r(nav),br=r(brand),sr=r(search);
+        const links=[...nav.querySelectorAll('a[href]')];
+        const overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
+        const badLinks=links.filter(link=>{
+          const lr=r(link);
+          if(overlap(lr,br)||overlap(lr,sr))return true;
+          const x=lr.left+lr.width/2,y=lr.top+lr.height/2;
+          return document.elementFromPoint(x,y)?.closest('a[href]')!==link;
+        }).map(a=>a.textContent.trim());
+        const linksOut=links.filter(a=>r(a).left<0||r(a).right>window.innerWidth+1);
+        return {
+          headerWidth:r(header).width,navTop:nr.top,brandBottom:br.bottom,
+          searchBottom:sr.bottom,navOverflow:nav.scrollWidth-nav.clientWidth,
+          badLinks,linksOut:linksOut.map(a=>a.textContent.trim()),
+          visibleSearch:sr.width>0&&sr.height>0
+        };
+      });
+      expect(evidence.badLinks,path+' width '+width+' — covered links').toEqual([]);
+      expect(evidence.linksOut,path+' width '+width+' — links outside viewport').toEqual([]);
+      expect(evidence.navTop,path+' width '+width+' — brand overlaps nav').toBeGreaterThanOrEqual(evidence.brandBottom-1);
+      expect(evidence.navTop,path+' width '+width+' — Search Gravity overlaps nav').toBeGreaterThanOrEqual(evidence.searchBottom-1);
+      expect(evidence.navOverflow,path+' width '+width+' — horizontal scroll').toBeLessThanOrEqual(1);
+      expect(evidence.visibleSearch).toBe(true);
+    }
+  }
+});
+
+test('compact public navigation and site search remain separately usable',async({page})=>{
+  await page.setViewportSize({width:1024,height:768});
+  await page.goto('/gravity-assist');
+  const toggle=page.locator('header.site-header [data-menu-toggle]');
+  const nav=page.locator('header.site-header #site-nav');
+  await expect(toggle).toBeVisible();
+  await expect(nav).toBeHidden();
+  await toggle.click();
+  await expect(nav).toBeVisible();
+  await expect(nav.locator('a[href]')).toHaveCount(10);
+  await page.keyboard.press('Escape');
+  await expect(nav).toBeHidden();
+  const search=page.locator('header.site-header #gravity-site-search > button');
+  await search.click();
+  await expect(page.locator('#gravity-site-search-panel')).toBeVisible();
+  await page.locator('#gravity-site-search-input').fill('inventory');
+  await expect(page.locator('#gravity-site-search-results a')).not.toHaveCount(0);
+});
