@@ -128,3 +128,64 @@ body:has(header.site-header #site-nav) main :is(.btn, .mini-btn):is(a[href], but
 /* The offer is stated once above the catalog; remove the repeated promotional block from every file link. */
 #choose .system-card .gravity-download-trust { display: none !important; }
 #choose { scroll-margin-top: 104px; }
+
+/* Public desktop header: keep search / room label off the primary navigation.
+   Previously the logo, Search Gravity and ten no-wrap nav links competed for
+   the same fixed 1180px row at widths above 1400px; links could visually
+   collide even though the viewport was wide. Use two explicit rows instead.
+   Small-screen menu and private workroom headers are unchanged. */
+@media (min-width: 1401px) {
+  header.site-header:has(#site-nav) .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding-block: 10px 9px;
+  }
+  header.site-header:has(#site-nav) .header-inner > .brand {
+    order: 1;
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+  header.site-header:has(#site-nav) .header-inner > .gravity-header-room-name {
+    order: 2;
+    flex: 0 1 240px;
+    max-width: 240px;
+    min-width: 0;
+  }
+  header.site-header:has(#site-nav) .header-inner > #gravity-site-search {
+    order: 3;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  header.site-header:has(#site-nav) .header-inner > .menu-toggle {
+    order: 4;
+  }
+  header.site-header #site-nav {
+    order: 5;
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3px clamp(7px, .7vw, 13px);
+    border-top: 1px solid rgba(201, 151, 43, .22);
+    margin: 0;
+    padding: 8px 0 0;
+    font-size: .83rem;
+    line-height: 1.3;
+  }
+  header.site-header #site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 5px 4px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  header.site-header #site-nav a:hover,
+  header.site-header #site-nav a:focus-visible {
+    background: rgba(255, 255, 255, .08);
+  }
+}
