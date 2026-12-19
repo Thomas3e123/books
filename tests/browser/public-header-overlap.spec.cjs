@@ -66,3 +66,47 @@ test('compact public navigation and site search remain separately usable',async(
   await page.locator('#gravity-site-search-input').fill('inventory');
   await expect(page.locator('#gravity-site-search-results a')).not.toHaveCount(0);
 });
+
+test('laptop-width navigation drops below header instead of covering its controls',async({page})=>{
+  for(const width of [1181,1280,1366,1400]){
+    await page.setViewportSize({width,height:768});
+    const response=await page.goto('/start-here');
+    expect(response?.status()).toBe(200);
+    const header=page.locator('header.site-header');
+    const nav=header.locator('#site-nav');
+    const toggle=header.locator('[data-menu-toggle]');
+    await expect(toggle).toBeVisible();
+    await expect(nav).toBeHidden();
+    await toggle.click();
+    await expect(nav).toBeVisible();
+    await expect(nav.locator('a[href]')).toHaveCount(10);
+    const data=await page.evaluate(()=>{
+      const h=document.querySelector('header.site-header');
+      const nav=h.querySelector('#site-nav');
+      const search=h.querySelector('#gravity-site-search > button');
+      const toggle=h.querySelector('[data-menu-toggle]');
+      const bounds=el=>el.getBoundingClientRect();
+      const box=bounds(nav),head=bounds(h),searchBox=bounds(search),toggleBox=bounds(toggle);
+      return {width:box.width,top:box.top,bottom:head.bottom,
+        right:box.right,viewport:window.innerWidth,
+        searchBottom:searchBox.bottom,toggleBottom:toggleBox.bottom};
+    });
+    expect(data.width,'menu should be a compact laptop dropdown at '+width).toBeLessThanOrEqual(352);
+    expect(data.top,'menu should not cover search/button bar at '+width).toBeGreaterThanOrEqual(Math.max(data.bottom,data.searchBottom,data.toggleBottom)-1);
+    expect(data.right,'menu should remain on-screen at '+width).toBeLessThanOrEqual(data.viewport+1);
+    const link=nav.locator('a[href="/register"]');
+    await link.scrollIntoViewIfNeeded();
+    const hit=await link.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('a[href]')===el;
+    });
+    expect(hit,'Register link must be an unobstructed click target at '+width).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(nav).toBeHidden();
+    const search=header.locator('#gravity-site-search > button');
+    await search.click();
+    await expect(page.locator('#gravity-site-search-panel')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#gravity-site-search-panel')).toBeHidden();
+  }
+});
