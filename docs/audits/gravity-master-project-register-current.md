@@ -13,7 +13,7 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 | 7 | Gravity Systems 16–19 | Four Pilot Room links exist; workflows and System 17 identity unresolved. |
 | 8 | Original 15 Gravity Systems | Validate guided manager workflows, inputs and outputs. |
 | 9 | Employee Handbook Creator | Approved 3:02 tutorial linked on live landing/editor/guide by PR #265; real media/caption acceptance and future Square checkout still pending. |
-| 10 | Gravity Windows Programs | Four Oct19→current installed upgrades passed hosted Windows QA (#269/#272/#275/#276). Inventory and Shift Lab also passed manual same-computer offline profile-loss recovery drills (#278/#279). Work Study/Foundry recovery, physical devices, earlier releases and true installer rollback remain unverified; HOLD #83. |
+| 10 | Gravity Windows Programs | All 4 Oct19→current installed upgrades and all 4 synthetic SAME-PC offline profile restores passed hosted Windows QA (#269/#272/#275/#276; #278/#279/#280). Real devices, true failed-installer rollback, cross-PC/automatic recovery, earlier October installers, printing/QR and public distribution remain unverified; HOLD #83. |
 | 11 | Gravity Android App | Physical device, signing and upgrade checks remain. |
 | 12 | Gravity Natural Voice | Reader and Guide playback and failure tests remain. |
 | 13 | Ask Gravity and AI Assistants | 13 registry inconsistencies corrected; real live question tests remain. |
@@ -60,6 +60,8 @@ Updated: December 17, 2026. Internal source-of-truth for unfinished work. Do not
 - PR #278 merged as f26482b913e3b6c12e03ebb15cafeecc7b14af05: Inventory Windows hosted QA #50295176953 and integrated stability #50295176616 passed an actual offline profile-copy recovery drill. After creating old test data and backing up its closed Chromium profile, upgraded to beta.3, simulated full loss of the disposable profile, restored old snapshot and verified original restaurant, cooler and 12lb stock. Recovery uses prior backup and loses newer changes; no cross-device/automated backup certification or public installer release.
 
 - PR #279 merged as 801e2c2d2c31f9bd0e02af6df9159369f63086b7: protected Shift Lab synthetic pre-upgrade local profile restored after simulated total active-profile loss on disposable Windows runner. Windows #50296016768 and integrated #50296016633 both PASS; exact saved restaurant, staff, sales, calendar week and 8-hour schedule recovered. Like Inventory #278, this is prior-snapshot **manual file-level recovery** only; later writes after snapshot are not preserved and no public installer was published.
+
+- PR #280 merged as bc5e9b0bec3a0ee6cf753eaabc4413340ac00342: Work Study Windows run #50459451791 and SOP Foundry Windows #50459451848 passed manual pre-upgrade offline profile backup, exact current installed upgrade, simulated active profile loss only on isolated hosted runner, and recovery of original synthetic records. Work Study recovered original draft study and full 82-second evidence; Foundry recovered branded restaurant and unpublished draft without inadvertently publishing it. Integrated CI #50459451803 also passed. This completes 4/4 specific same-machine offline profile restore tests, not automated backup, version downgrade or physical device acceptance. Earlier-snapshot restoration intentionally excludes changes made afterward.
 
 ## Operating controls
 
