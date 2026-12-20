@@ -94,7 +94,7 @@
 <button class="qr-preset" data-qr-preset="/review" type="button">Review</button>
 </div>
 <form id="qr-form">
-<div class="qr-field"><label for="qr-text">URL or text</label><textarea aria-describedby="qr-help" id="qr-text" maxlength="1800" placeholder="https://example.com/page"></textarea><p class="small-note" id="qr-help">The QR preview updates live as you type. For printed materials, a short direct URL usually creates a simpler code that scans more easily.</p></div>
+<div class="qr-field"><label for="qr-text">URL or text</label><textarea aria-describedby="qr-help" id="qr-text" maxlength="1800" placeholder="https://example.com/page"></textarea><p class="small-note" id="qr-help">The QR preview updates live as you type. For printed materials, a short direct URL scans more easily. A QR code does not upload, host, or publish a file. For an SOP or checklist, first use a permanent URL that the intended employees are authorized to open.</p></div>
 <div class="qr-options">
 <div class="qr-field"><label for="qr-size">PNG size</label><select id="qr-size"><option value="512">512 px</option><option selected="" value="1024">1024 px</option><option value="2048">2048 px</option><option value="3072">3072 px</option></select></div>
 <div class="qr-field"><label for="qr-level">Error correction</label><select id="qr-level"><option value="L">Low — smaller code</option><option selected="" value="M">Medium — recommended</option><option value="Q">Quartile — stronger recovery</option><option value="H">High — strongest recovery</option></select></div>
@@ -248,7 +248,15 @@ if(!db){add('guide','Gravity Guide is temporarily unavailable. Use Start Here, G
   else if(cur==='gravity-inventory-center'){if(f.restaurant||f.store){try{let pr=JSON.parse(localStorage.getItem('gravityAssistRestaurantProfileV1')||'{}');if(f.restaurant&&!pr.name)pr.name=f.restaurant;if(f.store&&!pr.store)pr.store=String(f.store).replace(/^Store\s+/i,'');localStorage.setItem('gravityAssistRestaurantProfileV1',JSON.stringify(pr))}catch(e){}}}
   else if(cur==='gravity-recipe-works'){setIf('rr-name',f.title);setIf('rr-restaurant',f.restaurant);setIf('rr-store',f.store||f.location);}
   else if(cur==='gravity-quick-tools'){if(location.hash==='#recipe'){setIf('r-lines',f.recipeLines||f.body)}else if(location.hash==='#labels'){setIf('l-item',f.title||f.labelItem);setIf('l-who',f.owner)}else if(location.hash==='#convert'){setIf('u-val',f.unitValue)}}
-  else if(cur==='qr-code-generator'){setIf('qr-text',f.qrText||f.qr||f.title||f.preview||p.summary)}
+  else if(cur==='qr-code-generator'){
+   // Carry only deliberately entered QR content. A document title or local preview is NOT a hosted link.
+   var explicitQR=String(f.qrText||f.qr||'').trim();
+   if(explicitQR)setIf('qr-text',explicitQR);
+   else if(['gravity-document-studio','gravity-sop-foundry','gravity-forms-personalizer'].includes(p.source)){
+     var help=$('qr-help');
+     if(help)help.textContent='No shareable document URL was transferred from '+(p.sourceTitle||'the other workspace')+'. Save or publish the completed document at a stable location with the right employee permissions, then paste its full URL here. Encoding the document title or a local draft will not let staff open it.';
+   }
+  }
   const host=document.querySelector('.ga-shell')||document.querySelector('main');if(host){let wrap=document.createElement('div');wrap.className='ga-handoff-incoming';let chips=[];if(p.sourceTitle)chips.push(p.sourceTitle);if(p.summary)chips.push(p.summary);wrap.innerHTML='<div><button class="ga-handoff-dismiss" type="button" aria-label="Dismiss handoff">×</button><strong>Work received from '+escapeHtml(p.sourceTitle||p.source)+'</strong><span>Gravity Assist carried the useful context here. Matching empty fields were filled where possible; review before saving or printing.</span><div>'+chips.slice(1).map(x=>'<span class="ga-handoff-chip">'+escapeHtml(x)+'</span>').join('')+'</div></div>';host.insertAdjacentElement('afterend',wrap);wrap.querySelector('button').onclick=()=>wrap.remove();}
   try{localStorage.removeItem(KEY)}catch(e){}
  }
