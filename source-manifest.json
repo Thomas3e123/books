@@ -3058,7 +3058,7 @@
     },
     {
       "path": "netlify/edge-functions/library-gate.js",
-      "sha256": "9c616c9b3f4c964d4ddb10b695d77a817737fccdb4a953a473e286643b6c90b5"
+      "sha256": "5eda96d7fb45604960fd52ceaa8abdae76622e51d30afd02f2eeba862aa576cb"
     },
     {
       "path": "netlify/edge-functions/report-index.js",
