@@ -128,7 +128,8 @@ function validateArticleMetadata(html,rel){
   }
  }
 }
-const publicUrls = new Set([origin+'/register',origin+'/pilot-room']);
+// Only add canonical, indexable public pages; private registration and pilot rooms are excluded.
+const publicUrls = new Set();
 function recordPublicPage(html, file) {
  if (file === 'gravity-report.html' || privatePage.test(file) || file.includes('/')) return;
  const route = file === 'index.html' ? '/' : '/' + file.replace(/\.html$/, '');
@@ -180,6 +181,8 @@ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
 walk(out);
 writeProductionSitemaps();
 fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
-const hp=path.join(out,'_headers');fs.writeFileSync(hp,fs.readFileSync(hp,'utf8').replace(/^\s*X-Robots-Tag: noindex, nofollow\r?\n/gm,''));
+// Preserve path-specific X-Robots-Tag rules (including /assets/reader/*) from
+// site/_headers. The source tree was copied above; stripping these directives
+// would expose non-HTML reader data files to search engines.
 if(pages<100)throw Error('Incomplete production output');
 console.log(JSON.stringify({output:out,pages,productionPublished:false}));
