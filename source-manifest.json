@@ -1474,7 +1474,7 @@
     },
     {
       "path": "site/assets/js/gravity-document-studio.js",
-      "sha256": "0b4da372c339edf5156281d15f843aeb1fd9d496eafb945a63e1cd64f451ccae"
+      "sha256": "9c2247801658bd2d0904ccb8621491b1350c81b8e39e9cd1a8102f65a55554cb"
     },
     {
       "path": "site/assets/js/gravity-forms-personalizer.js",
@@ -2166,7 +2166,7 @@
     },
     {
       "path": "site/gravity-document-studio.html",
-      "sha256": "5b02395c147809c535b6d115c76183568a6fb859883dbbfe6ef6d8a72c3d9664"
+      "sha256": "36db2bf93a7c467aaaef0c922e3911c413632b9370c168400cae35a89e9c2c13"
     },
     {
       "path": "site/gravity-forms-personalizer.html",
