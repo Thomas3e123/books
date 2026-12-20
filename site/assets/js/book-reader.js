@@ -358,7 +358,16 @@ async function loadBook(id){
  let r;try{r=await fetch(book.text+(book.text.includes('?')?'&':'?')+'v=20261028-report-reader',{cache:'no-store'});}
  catch(_){if(token===loadToken)status('This book could not be loaded. Check your connection and try again.');return;}
  if(token!==loadToken)return;
- if(!r.ok){status('This book could not be loaded.');return;}
+ if(r.redirected && new URL(r.url).pathname === '/register') {
+  status('Your Book Reader access needs to be renewed. Use the free sign-in link on the registration page.');
+  const gate=$('reader-gate');if(gate)gate.hidden=false;
+  return;
+ }
+ if(!r.ok || (book.kind!=='report' && !/^text\/plain(?:;|$)/i.test(r.headers.get('Content-Type')||''))) {
+  status('This book could not be loaded. Use Register / Unlock Reader to renew your free access if needed.');
+  const gate=$('reader-gate');if(gate)gate.hidden=false;
+  return;
+ }
  let text=await r.text();if(token!==loadToken)return;
  const mainStart=book.kind==='report'?0:mainContentOffset(text);
  const front=mainStart>0?chunkText(text.slice(0,mainStart)):[];
