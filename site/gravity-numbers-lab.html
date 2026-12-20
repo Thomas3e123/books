@@ -45,14 +45,15 @@
  const number = (key === 'cm' || key === 'target') ? amount.replace(/%$/, '') : amount;
  const validFormat = /^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)$/.test(number);
  const value = validFormat ? Number(number.replace(/,/g, '')) : NaN;
- field.setAttribute('aria-invalid', String(!Number.isFinite(value)));
- return value;
+ const valid = Number.isFinite(value) && value >= 0;
+ field.setAttribute('aria-invalid', String(!valid));
+ return valid ? value : NaN;
 }function money(x){return isFinite(x)?'$'+x.toFixed(2):'—'}function pct(x){return isFinite(x)?x.toFixed(2)+'%':'—'}function set(id, value) {
  const result = document.getElementById('r-' + id);
  if (!result) return;
  const card = result.closest('.calc');
  if (card.querySelector('[aria-invalid="true"]')) {
-  result.textContent = 'Check the number format in this calculator.';
+  result.textContent = 'Enter valid non-negative numbers in this calculator.';
   return;
  }
  const missing = [...card.querySelectorAll('[data-calc]')].find(field =>
@@ -64,11 +65,35 @@
  }
  result.textContent = value;
 }
-function run(){document.querySelectorAll('[data-calc]').forEach(field => n(field.dataset.calc));set('pct',n('sales')?pct(n('labor')/n('sales')*100):'Enter sales.');set('foodpct',n('fsales')?pct(n('food')/n('fsales')*100):'Enter food sales.');set('menu',n('target')?money(n('rcost')/(n('target')/100)):'Enter target %.');const cost = n('cost'), price = n('price');
- const margin = price === 0 ? 'N/A (zero selling price)' : pct((price - cost) / price * 100);
- const markup = cost === 0 ? 'N/A (zero cost)' : pct((price - cost) / cost * 100);
- set('margin', 'Margin ' + margin + ' · Markup ' + markup);
- set('wastepct',n('usage')?pct(n('waste')/n('usage')*100):'Enter usage.');set('inv',money(n('begin')+n('purch')-n('end')));set('splh',n('hours')?money(n('nsales')/n('hours'))+' per labor hour':'Enter labor hours.');set('portion',n('yield')?money(n('batchcost')/n('yield')):'Enter yield.');set('yieldpct',n('asbuy')?pct(n('usable')/n('asbuy')*100):'Enter as-purchased quantity.');set('par',(n('avg')*n('days')+n('safety')).toFixed(2));var f=n('forecast'),a=n('actual');set('variance', money(a - f) + ' · ' + (f === 0 ? 'N/A (zero forecast)' : pct((a - f) / f * 100)));set('breakeven',n('cm')?money(n('fixed')/(n('cm')/100)):'Enter contribution margin %.')}document.querySelectorAll('[data-calc]').forEach(function(e){e.addEventListener('input',run)});document.getElementById('numbers-save').addEventListener('click',function(){run();var lines=['Gravity Numbers Lab Results',new Date().toLocaleString(),''];document.querySelectorAll('.calc').forEach(function(c){lines.push(c.querySelector('h3').textContent+': '+c.querySelector('.result').textContent)});var b=new Blob([lines.join('\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gravity-numbers-lab-results.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)});run()})();</script>
+function run(){
+ document.querySelectorAll('[data-calc]').forEach(field => n(field.dataset.calc));
+ const sales=n('sales'),labor=n('labor'),foodSales=n('fsales'),foodCost=n('food');
+ set('pct',sales>0?pct(labor/sales*100)+(labor>sales?' · Labor exceeds sales; verify the same reporting period.':''):'Enter sales greater than zero.');
+ set('foodpct',foodSales>0?pct(foodCost/foodSales*100)+(foodCost>foodSales?' · Food used exceeds food sales; verify period and cost basis.':''):'Enter food sales greater than zero.');
+ const target=n('target'),plateCost=n('rcost');
+ set('menu',!(target>0&&target<100)?'Target food cost must be above 0% and below 100%.':!(plateCost>0)?'Enter a positive verified plate cost.':'Suggested price: '+money(plateCost/(target/100))+' · Review labor, overhead and taxes before pricing.');
+ const cost=n('cost'),price=n('price');
+ const margin=price===0?'N/A (zero selling price)':pct((price-cost)/price*100);
+ const markup=cost===0?'N/A (zero cost)':pct((price-cost)/cost*100);
+ set('margin','Margin '+margin+' · Markup '+markup+(price<cost?' · BELOW ITEM COST: Review selling price.':'')+' · Before labor and overhead.');
+ const used=n('usage'),waste=n('waste');
+ set('wastepct',used>0?pct(waste/used*100)+(waste>used?' · Waste exceeds total usage; check common units and period.':''):'Enter total usage greater than zero.');
+ const beginning=n('begin'),purchases=n('purch'),ending=n('end'),inventoryUsed=beginning+purchases-ending;
+ set('inv',!Number.isFinite(inventoryUsed)?'Amounts are too large to calculate.':inventoryUsed<0?'Ending inventory exceeds beginning inventory plus purchases. Check unit, transfer and period entries.':money(inventoryUsed));
+ const hours=n('hours');
+ set('splh',hours>0?money(n('nsales')/hours)+' per labor hour':'Enter labor hours greater than zero.');
+ const portions=n('yield');
+ set('portion',portions>0?money(n('batchcost')/portions):'Enter usable portions greater than zero.');
+ const purchased=n('asbuy'),usable=n('usable');
+ set('yieldpct',purchased>0?pct(usable/purchased*100)+(usable>purchased?' · Above 100%: Check units and any added ingredients or liquid.':''):'Enter purchased quantity greater than zero.');
+ const par=n('avg')*n('days')+n('safety');
+ set('par',Number.isFinite(par)?par.toFixed(2):'Values are too large to calculate.');
+ const forecast=n('forecast'),actual=n('actual');
+ set('variance',money(actual-forecast)+' · '+(forecast===0?'N/A (zero forecast)':pct((actual-forecast)/forecast*100)));
+ const contribution=n('cm');
+ set('breakeven',!(contribution>0&&contribution<=100)?'Contribution margin must be above 0% and at most 100%.':money(n('fixed')/(contribution/100)));
+}
+document.querySelectorAll('[data-calc]').forEach(function(e){e.addEventListener('input',run)});document.getElementById('numbers-save').addEventListener('click',function(){run();var lines=['Gravity Numbers Lab Results',new Date().toLocaleString(),''];document.querySelectorAll('.calc').forEach(function(c){lines.push(c.querySelector('h3').textContent+': '+c.querySelector('.result').textContent)});var b=new Blob([lines.join('\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gravity-numbers-lab-results.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)});run()})();</script>
 <div class="gravity-guide-root" id="gravity-guide-root">
 <button aria-controls="gravity-guide-panel" aria-expanded="false" aria-haspopup="dialog" class="gravity-guide-launcher" id="gravity-guide-launcher" type="button"><span class="gg-launcher-title">Ask Gravity Guide</span><span class="gg-launcher-subtitle">Find the right Gravity resource</span></button>
 <section aria-labelledby="gravity-guide-title" aria-modal="false" class="gravity-guide-panel" hidden="" id="gravity-guide-panel" role="dialog">
