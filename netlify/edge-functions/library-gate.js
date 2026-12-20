@@ -1,5 +1,6 @@
-// Gate the original file locations as well as normal browser clicks.
-export const config={path:['/assets/downloads/*','/assets/free-resources/*','/assets/customer-resources/*']};
+// Gate direct full-book text requests as well as PDF/ZIP downloads and normal browser clicks.
+// The Reader catalog JSON remains public, but completed book text requires a verified session.
+export const config={path:['/assets/downloads/*','/assets/free-resources/*','/assets/customer-resources/*','/assets/reader/*']};
 export default async function libraryGate(request,context){
  const url=new URL(request.url),path=decodeURIComponent(url.pathname);
  if(!/\.(pdf|zip|docx?|xlsx?|pptx?|txt|csv|exe)$/i.test(path)||/\/gravity-field-sheet-[^/]+\.pdf$/i.test(path)||path==='/assets/customer-resources/current/Gravity_System_Overview_v1.8_2026-10-10.pdf')return context.next();
