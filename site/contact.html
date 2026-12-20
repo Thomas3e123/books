@@ -74,7 +74,7 @@
 </p>
 <p class="contact-email"><strong>Email:</strong> <a href="mailto:thomas.butler@gravityleadershipsystem.com">thomas.butler@gravityleadershipsystem.com</a></p>
 </div>
-<form action="mailto:thomas.butler@gravityleadershipsystem.com" class="form" enctype="text/plain" method="post">
+<div class="form" id="gravity-business-inquiry">
 <h3>Inquiry Form</h3>
 <label for="name">Name</label><input autocomplete="name" id="name" name="Name" type="text"/><label for="email">Email</label><input autocomplete="email" id="email" name="Email" type="email"/><label for="topic">Topic</label><select id="topic" name="Topic">
 <option>Choosing an operating system</option>
@@ -85,8 +85,38 @@
 <option>SOP Library</option>
 <option>Implementation support</option>
 <option>Other</option></select><label for="message">Message</label><textarea id="message" name="Message"></textarea><p class="small" id="inquiry-privacy">Your email app will open a draft. If you send it, Gravity uses your name, email address and message to respond to your inquiry. Sending an inquiry does not sign you up for marketing. <a href="/privacy#data-requests">Read the privacy policy</a>.</p>
-<button class="btn btn-primary" aria-describedby="inquiry-privacy" type="submit">Prepare Email</button>
-</form>
+<a class="btn btn-primary" aria-describedby="inquiry-privacy" id="gravity-inquiry-compose" href="mailto:thomas.butler@gravityleadershipsystem.com?subject=Gravity%20Business%20Inquiry">Prepare Email</a>
+<p class="small">If no email draft opens, use the Email Gravity link above. Your inquiry is not sent until you send it from your email app.</p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var compose = document.getElementById('gravity-inquiry-compose');
+  if (!compose) return;
+  compose.addEventListener('click', function (event) {
+    var email = document.getElementById('email');
+    if (email && !email.checkValidity()) {
+      event.preventDefault();
+      email.reportValidity();
+      return;
+    }
+    function value(id) {
+      var element = document.getElementById(id);
+      return element ? element.value.trim() : '';
+    }
+    var body = [
+      'Name: ' + value('name'),
+      'Email: ' + value('email'),
+      'Topic: ' + value('topic'),
+      '',
+      'Message:',
+      value('message')
+    ].join('\n');
+    compose.href = 'mailto:thomas.butler@gravityleadershipsystem.com?subject=' +
+      encodeURIComponent('Gravity Business Inquiry') + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
 </div>
 </section>
 </main>
