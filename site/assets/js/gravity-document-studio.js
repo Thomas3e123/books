@@ -40,7 +40,7 @@ Object.keys(remainingFormGuidance).forEach(function(id){
  if(steps.length!==original.sections.length)throw Error('Incomplete form guidance: '+id);
  var sections=original.sections.map(function(sec,i){
   var review=/verification|sign.off|recheck|approval|closure|final result|manager review|outcome|received by/i.test(sec[0])?'review':sec[2];
-  return [sec[0],steps[i]+'\\n\\nActual entry / verification: ______________________________',review];
+  return [sec[0],steps[i]+'\n\nActual entry / verification: ______________________________',review];
  });
  var primary=original.sections[0]&&original.sections[0][0]||'Record';
  var extra=[
