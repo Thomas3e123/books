@@ -1450,7 +1450,7 @@
     },
     {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "498b1e87f22d6eb0696d39fd740ca6c8a95161ae41468823fb0af39e4dc215e2"
+      "sha256": "46bfc0d04f43afe425a24cecef3f4c7905f4252dd27f12514abf8e13aea21633"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -3058,7 +3058,7 @@
     },
     {
       "path": "netlify/edge-functions/library-gate.js",
-      "sha256": "9c616c9b3f4c964d4ddb10b695d77a817737fccdb4a953a473e286643b6c90b5"
+      "sha256": "5eda96d7fb45604960fd52ceaa8abdae76622e51d30afd02f2eeba862aa576cb"
     },
     {
       "path": "netlify/edge-functions/report-index.js",
