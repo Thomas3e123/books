@@ -2918,7 +2918,7 @@
     },
     {
       "path": "functions/gravity-tts/core.cjs",
-      "sha256": "7f5a68c1d14ee5db3e5e7990f921eadddc0aa65e83a81700792ce221b89d85da"
+      "sha256": "c5c4064f2d9d72e9921ace8756e503b628083f8b93a96f694f03df1bcae438aa"
     },
     {
       "path": "functions/gravity-tts/gravity-tts.mjs",

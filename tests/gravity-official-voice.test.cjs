@@ -15,7 +15,7 @@ test('official Gravity voice authorizes exact text, uses approved clone and retu
   assert.equal(options.headers['X-Api-Key'],fakeKey);
   const payload=JSON.parse(options.body);
   assert.equal(payload.voice_id,'9f51f54b2ce04aebb86ce1c10a8fc21e');assert.equal(payload.model,'heygen-voice-1');
-  assert.equal(payload.output_format.encoding,'mp3');
+  assert.equal(payload.output_format.encoding,'mp3');assert.equal(payload.language,'en');assert.equal(payload.speed,.95);assert.equal(payload.expressiveness_boost,.8);
   assert.equal(payload.text,auth.TEST);
   return new Response(audio,{headers:{'Content-Type':'audio/mpeg'}});
  };

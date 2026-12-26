@@ -33,9 +33,11 @@ async function handle(event){
     if(!origin||!trustedOrigin(origin))return json(403,{error:'The official voice is only available from Gravity.'});
     if(!await authorizeOfficial(body,text,key,event))return json(403,{error:'The official voice is reserved for verified Gravity Reader content and Guide answers.'});
     if(![.90,.98,1.08].includes(speed))return json(400,{error:'Choose Relaxed, Natural, or Faster narration.'});
-    const cacheKey=body.speechToken?null:createHash('sha256').update(officialModel+'|'+speed+'|'+text).digest('hex');
+    // Preserve the approved performance: Natural maps to the approved 0.95.
+    const cloneSpeed=Number((speed-.03).toFixed(2));
+    const cacheKey=body.speechToken?null:createHash('sha256').update(officialModel+'|'+cloneSpeed+'|0.8|'+text).digest('hex');
     if(cacheKey&&readerCache.has(cacheKey))return mp3Result(readerCache.get(cacheKey),voice);
-    const r=await fetch('https://api.heygen.com/v3/models/audio/tts/stream',{method:'POST',headers:{'X-Api-Key':key,'Content-Type':'application/json'},body:JSON.stringify({voice_id:officialVoiceId,model:officialModel,text,speed,output_format:{encoding:'mp3',sample_rate_hertz:24000,bitrate_bps:64000}}),signal:AbortSignal.timeout(45000)});
+    const r=await fetch('https://api.heygen.com/v3/models/audio/tts/stream',{method:'POST',headers:{'X-Api-Key':key,'Content-Type':'application/json'},body:JSON.stringify({voice_id:officialVoiceId,model:officialModel,text,language:'en',speed:cloneSpeed,expressiveness_boost:.8,output_format:{encoding:'mp3',sample_rate_hertz:24000,bitrate_bps:64000}}),signal:AbortSignal.timeout(45000)});
     if(!r.ok){console.error('Official Gravity voice HTTP',r.status);return json(r.status===402?402:r.status===429?429:502,{error:r.status===402?'Gravity voice credits are depleted. Choose Cedar or Marin to keep listening.':'Official Gravity voice is temporarily unavailable. You may choose Cedar or Marin.'});}
     if(!/^(?:audio\/(?:mpeg|mp3)|application\/octet-stream)(?:;|$)/i.test(r.headers.get('content-type')||''))return json(502,{error:'Official voice returned an unexpected audio format.'});
     const buf=Buffer.from(await r.arrayBuffer());if(buf.length<3||buf.length>4*1024*1024||!(buf.subarray(0,3).equals(Buffer.from('ID3'))||(buf[0]===0xff&&(buf[1]&0xe0)===0xe0)))return json(502,{error:'Official voice returned invalid MP3 audio.'});
