@@ -1,11 +1,12 @@
 (()=>{
 'use strict';
 const FORM='#gravity-guide-form', MSG='#gravity-guide-messages', ROOT='#gravity-guide-root';
-const VKEY='gravity_voice_name_v1', ONKEY='gravity_voice_enabled_v2';
+const VKEY='gravity_voice_name_v2', ONKEY='gravity_voice_enabled_v2';
 let audioCtx=null,sourceNode=null,history=[],speechToken=0,resolveSpeech=null;
-const getVoice=()=>localStorage.getItem(VKEY)||'cedar';
+const voiceNames={gravity:'Thomas Butler — Gravity',cedar:'Cedar',marin:'Marin'};
+const getVoice=()=>Object.hasOwn(voiceNames,localStorage.getItem(VKEY))?localStorage.getItem(VKEY):'gravity';
 const voiceOn=()=>localStorage.getItem(ONKEY)!=='off';
-const voiceLabel=v=>v==='marin'?'Marin':'Cedar';
+const voiceLabel=v=>voiceNames[v]||voiceNames.gravity;
 
 function cleanText(text){return String(text||'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1')}
 function add(role,text,actions=[]){
@@ -81,14 +82,14 @@ function voiceStatus(text){const el=document.getElementById('gravity-guide-voice
 function unlockNeuralAudio(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return true}catch(_){return false}}
 function stopNeuralAudio(){speechToken++;if(resolveSpeech){resolveSpeech();resolveSpeech=null}if(sourceNode){try{sourceNode.onended=null;sourceNode.stop(0)}catch(_){}try{sourceNode.disconnect()}catch(_){}sourceNode=null}}
 async function playNeuralBlob(blob,voice,token){if(token!==speechToken)return;if(!unlockNeuralAudio())throw new Error('Web Audio is unavailable');if(audioCtx.state==='suspended')await audioCtx.resume();const raw=await blob.arrayBuffer();const buffer=await audioCtx.decodeAudioData(raw.slice(0));if(token!==speechToken)return;return new Promise((resolve,reject)=>{try{resolveSpeech=resolve;const s=audioCtx.createBufferSource();sourceNode=s;s.buffer=buffer;s.connect(audioCtx.destination);s.onended=()=>{if(sourceNode===s)sourceNode=null;resolveSpeech=null;resolve()};stopImmediateAck();s.start(0);voiceStatus(voiceLabel(voice)+' neural voice')}catch(e){reject(e)}})}
-async function speechBlob(part,voice,token,preload=false){
+async function speechBlob(part,voice,token,preload=false,authorization=null){
  const key=await hash(voice+'|.98|'+part);
  if(token!==speechToken&&!preload)return null;
  const request=new Request(location.origin+'/__gravity_voice_cache__/'+key+'.mp3');
  let cache=null,blob=null;
  try{if('caches'in window){cache=await caches.open('gravity-neural-voice-v2');const hit=await cache.match(request);if(hit)blob=await hit.blob()}}catch(_){cache=null}
  if(!blob){
-  const r=await fetch('/.netlify/functions/gravity-tts',{method:'POST',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json'},body:JSON.stringify({text:part,voice,speed:.98})});
+  const r=await fetch('/.netlify/functions/gravity-tts',{method:'POST',signal:AbortSignal.timeout(55000),headers:{'Content-Type':'application/json'},body:JSON.stringify({text:part,voice,speed:.98,speechToken:authorization})});
   if(!r.ok)throw new Error('TTS HTTP '+r.status);
   if(!(r.headers.get('content-type')||'').toLowerCase().includes('audio'))throw new Error('Invalid audio response');
   blob=await r.blob();
@@ -109,15 +110,15 @@ function speechParts(text){
  }
  return out.filter(Boolean);
 }
-async function speak(text,force=false){
+async function speak(text,force=false,authorization=null){
  if((!force&&!voiceOn())||!text)return;
  stopNeuralAudio();
  const token=speechToken,voice=getVoice(),parts=speechParts(text);
  if(!parts.length)return;
  voiceStatus('Preparing '+voiceLabel(voice)+'…');
  try{
-  let current=speechBlob(parts[0],voice,token);
-  let next=parts.length>1?speechBlob(parts[1],voice,token):null;
+  let current=speechBlob(parts[0],voice,token,false,authorization);
+  let next=parts.length>1?speechBlob(parts[1],voice,token,false,authorization):null;
   // The guide answer often arrives before 2.2s, so an AI-wait acknowledgment
   // never plays. Fill *audio-generation* silence with the cached Cedar phrase.
   let firstReady=false,ackStarted=false;
@@ -144,7 +145,7 @@ async function speak(text,force=false){
    const blob=await current;
    if(token!==speechToken)return;
    if(!blob)throw new Error('Audio interrupted');
-   const following=i+2<parts.length?speechBlob(parts[i+2],voice,token):null;
+   const following=i+2<parts.length?speechBlob(parts[i+2],voice,token,false,authorization):null;
    await playNeuralBlob(blob,voice,token);
    if(token!==speechToken)return;
    current=next;next=following;
@@ -173,7 +174,7 @@ const ACK_AUDIO_ROOT='/assets/audio/gravity-ack/';
 const ACK_COUNT=8;
 let nextAckIndex=Math.floor(Math.random()*ACK_COUNT);
 function preloadAck(){
- if(!voiceOn())return;
+ if(!voiceOn()||getVoice()!=='cedar')return;
  try{
   if(!localAckAudio)localAckAudio=new Audio();
   localAckAudio.preload='auto';
@@ -184,7 +185,7 @@ function preloadAck(){
  }catch(e){console.warn('Gravity acknowledgement preload failed',e)}
 }
 function playImmediateAck(){
- if(!voiceOn())return;
+ if(!voiceOn()||getVoice()!=='cedar')return;
  if(!localAckAudio)preloadAck();
  if(!localAckAudio)return;
  const clip=localAckAudio;
@@ -209,7 +210,7 @@ function stopImmediateAck(){
  if(voiceOn())preloadAck();
 }
 function warmAcknowledgment(){
- if(!voiceOn()||ackWarmPromise)return;
+ if(!voiceOn()||getVoice()!=='cedar'||ackWarmPromise)return;
  preparedAck=ACKNOWLEDGMENTS[Math.floor(Math.random()*ACKNOWLEDGMENTS.length)];
  // Prepare one small Cedar clip while the user reads or composes a question.
  // No audible playback until a request genuinely needs an acknowledgment.
@@ -232,7 +233,7 @@ async function ask(q){
  const t=add('guide','Thinking…');
  let pending=true;
  const timer=setTimeout(()=>{
-  if(!pending||turn!==askSequence||!voiceOn()||localAckAudio)return;
+  if(!pending||turn!==askSequence||!voiceOn()||getVoice()==='gravity'||(getVoice()==='cedar'&&localAckAudio))return;
   // This is an optional conversational cue, not proof a lookup is complete.
   const phrase=nextAcknowledgment();
   if(ackWarmPromise){ackWarmPromise.then(()=>{if(pending&&turn===askSequence)speak(phrase)});}
@@ -245,11 +246,11 @@ async function ask(q){
   if(!ans)throw new Error('Empty guide response');
   if(turn!==askSequence)return;
   t.remove();add('guide',ans,actions(q,ans));history.push('Gravity Guide: '+ans);
-  history=history.slice(-8);speak(ans);
+  history=history.slice(-8);if(getVoice()!=='gravity'||j.speechToken)speak(ans,false,j.speechToken);else voiceStatus('Official voice unavailable for this answer. You can select Cedar or Marin.');
  }catch(e){
   if(turn!==askSequence)return;
   const ans='The AI service is unavailable. This is saved guidance: '+localFallback(q);
-  t.remove();add('guide',ans,actions(q,ans));history.push('Gravity Guide: '+ans);speak(ans);
+  t.remove();add('guide',ans,actions(q,ans));history.push('Gravity Guide: '+ans);if(getVoice()!=='gravity')speak(ans);else voiceStatus('Saved guidance is displayed. Official voice will return with the AI service.');
  }finally{pending=false;clearTimeout(timer)}
 }
 function updateGuidePlacement(root){
@@ -266,6 +267,6 @@ function updateGuidePlacement(root){
   }
   root.classList.add('gg-avoid-overlap');
 }
-function setup(){const form=document.querySelector(FORM),root=document.querySelector(ROOT);if(!form||!root)return;if(localStorage.getItem(ONKEY)===null)localStorage.setItem(ONKEY,'on');preloadAck();let placementFrame=0;const schedulePlacement=()=>{if(placementFrame)return;placementFrame=requestAnimationFrame(()=>{placementFrame=0;updateGuidePlacement(root)})};window.addEventListener('scroll',schedulePlacement,{passive:true});window.addEventListener('resize',schedulePlacement,{passive:true});window.addEventListener('load',schedulePlacement,{once:true});schedulePlacement();const footer=root.querySelector('.gg-footer');if(footer&&!document.getElementById('gravity-guide-voice')){const wrap=document.createElement('span');wrap.className='gg-voice-tools';wrap.innerHTML='<label class="gg-sr-only" for="gravity-guide-voice">Gravity voice</label><select id="gravity-guide-voice" title="AI-generated neural voice"><option value="cedar">Cedar</option><option value="marin">Marin</option></select><button type="button" class="gg-text-btn" id="gravity-guide-voice-test">Test voice</button><button type="button" class="gg-text-btn" id="gravity-guide-voice-toggle"></button><small id="gravity-guide-voice-status">Neural voice ready</small>';footer.firstElementChild?.replaceWith(wrap);const sel=wrap.querySelector('#gravity-guide-voice'),test=wrap.querySelector('#gravity-guide-voice-test'),btn=wrap.querySelector('#gravity-guide-voice-toggle');sel.value=getVoice();sel.onchange=()=>{stopImmediateAck();stopNeuralAudio();localStorage.setItem(VKEY,sel.value);voiceStatus(voiceLabel(sel.value)+' selected')};const paint=()=>btn.textContent=voiceOn()?'Voice: On':'Voice: Off';paint();btn.onclick=()=>{unlockNeuralAudio();localStorage.setItem(ONKEY,voiceOn()?'off':'on');if(!voiceOn()){stopImmediateAck();stopNeuralAudio()}else preloadAck();paint();voiceStatus(voiceOn()?'Neural voice ready':'Voice off')};test.onclick=()=>{unlockNeuralAudio();speak('This is the Gravity Guide natural neural voice.',true)}}form.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();unlockNeuralAudio();const inp=form.querySelector('input[name="question"]')||form.querySelector('input');const q=inp?.value||'';if(inp)inp.value='';document.querySelector('#gravity-guide-starters')?.setAttribute('hidden','');ask(q)},true);root.addEventListener('click',e=>{const b=e.target.closest('[data-gg-question]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();unlockNeuralAudio();document.querySelector('#gravity-guide-starters')?.setAttribute('hidden','');ask(b.dataset.ggQuestion||b.textContent)},true);root.querySelector('#gravity-guide-reset')?.addEventListener('click',()=>{askSequence++;history=[];stopImmediateAck();stopNeuralAudio()})}
+function setup(){const form=document.querySelector(FORM),root=document.querySelector(ROOT);if(!form||!root)return;if(localStorage.getItem(ONKEY)===null)localStorage.setItem(ONKEY,'on');preloadAck();let placementFrame=0;const schedulePlacement=()=>{if(placementFrame)return;placementFrame=requestAnimationFrame(()=>{placementFrame=0;updateGuidePlacement(root)})};window.addEventListener('scroll',schedulePlacement,{passive:true});window.addEventListener('resize',schedulePlacement,{passive:true});window.addEventListener('load',schedulePlacement,{once:true});schedulePlacement();const footer=root.querySelector('.gg-footer');if(footer&&!document.getElementById('gravity-guide-voice')){const wrap=document.createElement('span');wrap.className='gg-voice-tools';wrap.innerHTML='<label class="gg-sr-only" for="gravity-guide-voice">Gravity voice</label><select id="gravity-guide-voice" style="max-width:160px" title="AI-generated voice; Thomas Butler’s authorized clone is the default"><option value="gravity">Thomas Butler — Gravity</option><option value="cedar">Cedar</option><option value="marin">Marin</option></select><button type="button" class="gg-text-btn" id="gravity-guide-voice-test">Test voice</button><button type="button" class="gg-text-btn" id="gravity-guide-voice-toggle"></button><small id="gravity-guide-voice-status">Neural voice ready</small>';footer.firstElementChild?.replaceWith(wrap);const sel=wrap.querySelector('#gravity-guide-voice'),test=wrap.querySelector('#gravity-guide-voice-test'),btn=wrap.querySelector('#gravity-guide-voice-toggle');sel.value=getVoice();sel.onchange=()=>{stopImmediateAck();stopNeuralAudio();localStorage.setItem(VKEY,sel.value);ackWarmPromise=null;localAckAudio=null;preloadAck();window.dispatchEvent(new CustomEvent('gravity-voice-changed',{detail:sel.value}));voiceStatus(voiceLabel(sel.value)+' selected')};window.addEventListener('gravity-voice-changed',e=>{if(Object.hasOwn(voiceNames,e.detail)&&sel.value!==e.detail){stopImmediateAck();stopNeuralAudio();sel.value=e.detail;ackWarmPromise=null;localAckAudio=null;preloadAck();voiceStatus(voiceLabel(sel.value)+' selected')}});const paint=()=>btn.textContent=voiceOn()?'Voice: On':'Voice: Off';paint();btn.onclick=()=>{unlockNeuralAudio();localStorage.setItem(ONKEY,voiceOn()?'off':'on');if(!voiceOn()){stopImmediateAck();stopNeuralAudio()}else preloadAck();paint();voiceStatus(voiceOn()?'Neural voice ready':'Voice off')};test.onclick=()=>{unlockNeuralAudio();speak(getVoice()==='gravity'?'This is the official Gravity voice, an AI-generated narration based on Thomas Butler’s approved voice.':'This is the Gravity Guide natural neural voice.',true)}}form.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();unlockNeuralAudio();const inp=form.querySelector('input[name="question"]')||form.querySelector('input');const q=inp?.value||'';if(inp)inp.value='';document.querySelector('#gravity-guide-starters')?.setAttribute('hidden','');ask(q)},true);root.addEventListener('click',e=>{const b=e.target.closest('[data-gg-question]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();unlockNeuralAudio();document.querySelector('#gravity-guide-starters')?.setAttribute('hidden','');ask(b.dataset.ggQuestion||b.textContent)},true);root.querySelector('#gravity-guide-reset')?.addEventListener('click',()=>{askSequence++;history=[];stopImmediateAck();stopNeuralAudio()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();

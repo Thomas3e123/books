@@ -28,6 +28,7 @@ export default async function gravityTts(request) {
     }
     const event = {
       httpMethod: request.method,
+      url: request.url,
       headers: Object.fromEntries(request.headers),
       body,
     };
@@ -52,6 +53,6 @@ export const config = {
     action: 'rate_limit',
     aggregateBy: ['ip', 'domain'],
     windowSize: 60,
-    windowLimit: 60,
+    windowLimit: 20,
   },
 };

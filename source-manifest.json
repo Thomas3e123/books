@@ -1450,7 +1450,7 @@
     },
     {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "46bfc0d04f43afe425a24cecef3f4c7905f4252dd27f12514abf8e13aea21633"
+      "sha256": "913781340770116fb103a0b70a6957d6a6c43540e6f066939e38844c092c8745"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -1486,7 +1486,7 @@
     },
     {
       "path": "site/assets/js/gravity-guide-ai.js",
-      "sha256": "9010022a4935c1c061d73f783c240286bd141768692d7b2e2ef58b845ddceef2"
+      "sha256": "14196ab72785a954ed872392bc55e68c484a32425b66add8b3f03bda14e688db"
     },
     {
       "path": "site/assets/js/gravity-guide-registry.js",
@@ -2122,7 +2122,7 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "05a1aa8a0d91f5caaf59069d3f1848a9549a3838ed137725ba1dfdacb981632f"
+      "sha256": "4369409ddff7cebc6c55630aff583fd4bea0a90587a5748c1e63bb745b4ea7b4"
     },
     {
       "path": "site/books.html",
@@ -2874,7 +2874,7 @@
     },
     {
       "path": "functions/gravity-guide/guide-core.mjs",
-      "sha256": "bef75c2d81ec354dd9ced414c4bb38de1c5b22b2159eb7385259299af8659cff"
+      "sha256": "bcb01ff29eb12162a9bc3acdda362afcc4cd228d2d01883e2fffbb5b9396e555"
     },
     {
       "path": "functions/gravity-report/articles.json",
@@ -2918,11 +2918,15 @@
     },
     {
       "path": "functions/gravity-tts/core.cjs",
-      "sha256": "2fa2b976cc700f63cc34e4f00e1fa485b715c13527a4d4b2c9e2312fb625d5e4"
+      "sha256": "7f5a68c1d14ee5db3e5e7990f921eadddc0aa65e83a81700792ce221b89d85da"
     },
     {
       "path": "functions/gravity-tts/gravity-tts.mjs",
-      "sha256": "6e642e8af6ec5305a09ddff406e9771318087c38fdfc206c0e3cc9235ba939f6"
+      "sha256": "b6ecbcf2fced625a0ebc0ae0695e31f3c398e1f7c622df02eb31b7b583313753"
+    },
+    {
+      "path": "functions/gravity-tts/voice-auth.cjs",
+      "sha256": "b685b645de2415a67b8a60d85c58126fc4c196bcb7c168c7e26585b04276c983"
     },
     {
       "path": "functions/handbook-creator/index.mjs",
