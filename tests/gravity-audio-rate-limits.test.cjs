@@ -9,13 +9,13 @@ test('Neural voice adapter has the original route and per-IP rate-limit rule',as
  const {default:run,config}=await load('functions/gravity-tts/gravity-tts.mjs');
  assert.equal(config.path,'/.netlify/functions/gravity-tts');
  assert.deepEqual(JSON.parse(JSON.stringify(config.rateLimit)),{
-  action:'rate_limit',aggregateBy:['ip','domain'],windowSize:60,windowLimit:60
+  action:'rate_limit',aggregateBy:['ip','domain'],windowSize:60,windowLimit:20
  });
  const response=await run(new Request('https://gravityleadershipsystem.com/.netlify/functions/gravity-tts'));
  assert.equal(response.status,200);
  const payload=await response.json();
  assert.equal(payload.function,'gravity-tts');
- assert.deepEqual(payload.voices,['cedar','marin']);
+ assert.deepEqual(payload.voices,['gravity','cedar','marin']);
 });
 
 test('Neural voice adapter returns real binary MP3 bytes and blocks invalid requests',async()=>{
