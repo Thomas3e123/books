@@ -6,6 +6,9 @@ const voiceNames={gravity:'Thomas Butler — Gravity',cedar:'Cedar',marin:'Marin
 const EMBEDDED_CATALOG=[{"id": "quiet-gravity", "title": "Quiet Gravity", "text": "/assets/reader/quiet-gravity.txt", "pdf": "/assets/downloads/quiet-gravity-gravity-elite-2026-09-11-155-pages.pdf", "characters": 375226}, {"id": "owners-chair", "title": "The Owner’s Chair", "text": "/assets/reader/owners-chair.txt", "pdf": "/assets/downloads/the-owners-chair-gravity-elite-2026-09-11-212-pages.pdf", "characters": 296838}, {"id": "systems-of-service", "title": "Systems of Service", "text": "/assets/reader/systems-of-service.txt", "pdf": "/assets/downloads/systems-of-service-gravity-elite-v2-2026-09-11-253-pages.pdf", "characters": 506061}, {"id": "employee-training-sop-tracker", "title": "Employee Training & SOP Tracker", "text": "/assets/reader/employee-training-sop-tracker.txt", "pdf": "/assets/downloads/employee-training-sop-tracker-gravity-elite-v2-2026-09-12-257-interior-pages.pdf", "characters": 256477}, {"id": "labor-control-scheduling-planner", "title": "Labor Control & Scheduling Planner", "text": "/assets/reader/labor-control-scheduling-planner.txt", "pdf": "/assets/downloads/labor-control-scheduling-planner-gravity-elite-v2-2026-09-12-371-interior-372-digital-pages.pdf", "characters": 414579}, {"id": "sop-station-operations-builder", "title": "Restaurant SOP & Station Operations Builder", "text": "/assets/reader/sop-station-operations-builder.txt", "pdf": "/assets/downloads/restaurant-sop-station-operations-builder-gravity-elite-v3-2026-09-13-258-pages.pdf", "characters": 329775}, {"id": "food-cost-waste-inventory", "title": "Food Cost, Waste & Inventory Control", "text": "/assets/reader/food-cost-waste-inventory.txt", "pdf": "/assets/downloads/food-cost-waste-inventory-control-318-pages.pdf", "characters": 395108}, {"id": "hiring-retention", "title": "Hiring, Interviewing & Employee Retention Tracker", "text": "/assets/reader/hiring-retention.txt", "pdf": "/assets/downloads/hiring-interviewing-employee-retention-tracker-gravity-elite-208-pages.pdf", "characters": 169342}, {"id": "guest-recovery", "title": "Guest Service, Complaints & Recovery Workbook", "text": "/assets/reader/guest-recovery.txt", "pdf": "/assets/downloads/guest-service-complaints-recovery-workbook-gravity-elite-2026-09-13-191-pages.pdf", "characters": 123361}, {"id": "ai-prompts", "title": "Restaurant AI Prompts & Systems Workbook — 400 Prompts", "text": "/assets/reader/ai-prompts.txt", "pdf": "/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf", "characters": 250989}, {"id": "sop-library-v1", "title": "Gravity Restaurant SOP Library — Volume 1", "text": "/assets/reader/sop-library-v1.txt", "pdf": "/assets/downloads/gravity-restaurant-sop-library-volume-1-gravity-elite-v2-2026-09-13-369-pages.pdf", "characters": 693474}, {"id": "sop-library-v2", "title": "Gravity Restaurant SOP Library — Volume 2", "text": "/assets/reader/sop-library-v2.txt", "pdf": "/assets/downloads/gravity-restaurant-sop-library-volume-2-gravity-elite-v2-2026-09-13-370-pages.pdf", "characters": 690750}, {"id": "sop-library-v3", "title": "Gravity Restaurant SOP Library — Volume 3", "text": "/assets/reader/sop-library-v3.txt", "pdf": "/assets/downloads/gravity-restaurant-sop-library-volume-3-specialty-advanced-hard-to-find-sops.pdf", "characters": 837199}, {"id": "bar-pour-cost", "title": "Restaurant Bar & Beverage Pour Cost Control", "text": "/assets/reader/bar-pour-cost.txt", "pdf": "/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Pour_Cost_Control_v1.0.pdf", "characters": 344498}, {"id": "bar-inventory", "title": "Restaurant Bar & Beverage Inventory & Ordering", "text": "/assets/reader/bar-inventory.txt", "pdf": "/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Inventory_Ordering_v1.0.pdf", "characters": 100737}];
 let catalog=[],reportArticles=[],chunks=[],idx=0,current='',loadToken=0;
 let audioCtx=null,sourceNode=null,activeResolve=null,loopActive=false,playing=false,paused=false,runToken=0,mode='';
+let audioStarted=false,resumeAttempt=null;
+const pendingNarration=new Map();
+let lastNarration=null;
 let gainNode=null,bassNode=null,trebleNode=null,decodedBuffer=null,decodedForPart=-1,playedSeconds=0,sourceStartedAt=0,sourceOffset=0,partDuration=0;
 let contentPart=0,sleepAt=0,savingAllowed=false,articleAudioExporting=false,articleExportToken=0,articleDownloadUrl=null,articleDownloadName='';
 let wakeSentinel=null,wakeRequestGeneration=0;
@@ -118,9 +121,9 @@ const status=t=>{const el=$('reader-status');if(el)el.textContent=t;};
 function updateTransport(){
  const play=$('reader-play'),pauseButton=$('reader-pause'),download=$('reader-download-audio'),ready=$('reader-download-ready');
  if(play){
-   play.textContent=paused?'Resume':playing?'Playing…':'Play';
+   play.textContent=paused?'Resume':playing?(audioStarted?'Playing…':'Loading audio…'):'Play';
    play.disabled=playing||!chunks.length;
-   play.setAttribute('aria-label',paused?'Resume book narration':playing?'Narration playing':'Play book narration');
+   play.setAttribute('aria-label',paused?'Resume book narration':playing?(audioStarted?'Narration playing':'Narration loading'):'Play book narration');
  }
  if(pauseButton)pauseButton.disabled=!playing;
  if(download){
@@ -194,9 +197,31 @@ function unlockNeuralAudio(){
     bassNode.gain.value=Number($('reader-bass')?.value??0);
     trebleNode.gain.value=Number($('reader-treble')?.value??0);
   }
-  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+  if(audioCtx.state!=='running'&&!resumeAttempt){
+    // Start inside the user's click, even when the narration needs a network request.
+    const ctx=audioCtx;
+    const attempt=Promise.resolve(ctx.resume()).then(()=>ctx.state==='running',()=>false);
+    resumeAttempt=attempt;
+    attempt.then(()=>{if(resumeAttempt===attempt)resumeAttempt=null;});
+  }
   return true;
  }catch(_){return false;}
+}
+async function waitForAudioContext(token){
+ const ctx=audioCtx;
+ if(ctx?.state==='running')return true;
+ if(!ctx||!unlockNeuralAudio())throw new Error('Audio output is unavailable');
+ let timer;
+ try{
+   const running=await Promise.race([resumeAttempt||Promise.resolve(ctx.state==='running'),new Promise(resolve=>{timer=setTimeout(()=>resolve(false),5000);})]);
+   if(token!==runToken)return false;
+   if(!running||ctx.state!=='running'){
+     // Discard a blocked context so the next Play click creates a fresh one.
+     if(audioCtx===ctx){audioCtx=null;resumeAttempt=null;try{Promise.resolve(ctx.close()).catch(()=>{});}catch(_){}}
+     throw new Error('Audio output could not start. Press Play again to reconnect your speakers');
+   }
+   return true;
+ }finally{clearTimeout(timer);}
 }
 function stopNeuralSource(){
  if(sourceNode){
@@ -208,52 +233,110 @@ function stopNeuralSource(){
 }
 async function playDecodedAudio(buffer,token){
  if(token!==runToken)return 'interrupted';
+ if(!Number.isFinite(buffer.duration)||buffer.duration<=0)throw new Error('Narration contains no playable audio');
+ if(!await waitForAudioContext(token)||token!==runToken)return 'interrupted';
  const offset=Math.min(Math.max(0,playedSeconds),Math.max(0,buffer.duration-.005));
  partDuration=buffer.duration;
  if(offset>=buffer.duration-.02){showPosition();return 'ended';}
- if(paused&&audioCtx.state!=='suspended')await audioCtx.suspend();
- if(token!==runToken)return 'interrupted';
  return new Promise((resolve,reject)=>{
+  let watch=null,source=null,done=false;
+  const ctx=audioCtx;
+  const settle=(result,error)=>{
+    if(done)return;
+    done=true;clearInterval(watch);
+    if(source){source.onended=null;try{source.stop(0)}catch(_){}try{source.disconnect()}catch(_){}}
+    if(sourceNode===source)sourceNode=null;
+    if(activeResolve===settle)activeResolve=null;
+    audioStarted=false;
+    if(error)reject(error);else resolve(result);
+  };
   try{
-   activeResolve=resolve;
-   sourceOffset=offset;sourceStartedAt=audioCtx.currentTime;
-   const source=audioCtx.createBufferSource();sourceNode=source;
-   source.buffer=buffer;source.connect(bassNode||gainNode||audioCtx.destination);
+   activeResolve=settle;
+   sourceOffset=offset;sourceStartedAt=ctx.currentTime;
+   source=ctx.createBufferSource();sourceNode=source;
+   source.buffer=buffer;source.connect(bassNode||gainNode||ctx.destination);
    source.onended=()=>{
      if(sourceNode!==source)return;
-     playedSeconds=buffer.duration;sourceNode=null;activeResolve=null;
-     showPosition();resolve('ended');
+     playedSeconds=buffer.duration;
+     settle('ended');showPosition();
    };
    source.start(0,offset);
+   const startedAt=Date.now();
+   let lastClock=ctx.currentTime,lastAdvance=startedAt;
+   // A successful source.start() only schedules playback. Confirm the audio
+   // context clock is advancing before presenting "Playing".
+   watch=setInterval(()=>{
+     if(token!==runToken||sourceNode!==source){settle('interrupted');return;}
+     const now=Date.now();
+     if(ctx.state==='running'&&ctx.currentTime>lastClock){
+       lastClock=ctx.currentTime;lastAdvance=now;
+       if(!audioStarted){
+         audioStarted=true;updateTransport();
+         status('Reading with '+(voiceNames[$('reader-voice').value]||voiceNames.gravity)+' AI-generated voice.');
+       }
+     }else if(now-lastAdvance>=5000){
+       playedSeconds=currentTime();
+       settle('interrupted',new Error('Audio output stopped advancing. Press Play to reconnect'));
+       if(audioCtx===ctx){audioCtx=null;resumeAttempt=null;try{Promise.resolve(ctx.close()).catch(()=>{});}catch(_){}}
+       return;
+     }
+   },100);
    showPosition();
-  }catch(err){activeResolve=null;reject(err);}
+  }catch(err){settle('interrupted',err);}
  });
+}
+async function getNarrationBlob(text,voice,speed,readerSource){
+ const pendingKey=JSON.stringify([readerSource,voice,speed,text]);
+ if(lastNarration?.key===pendingKey)return lastNarration.value;
+ if(pendingNarration.has(pendingKey))return pendingNarration.get(pendingKey);
+ const pending=(async()=>{
+   const key=await hash(voice+'|'+speed+'|'+text);
+   const fake=new Request(location.origin+'/__gravity_voice_cache__/'+key+'.mp3');
+   let cache=null;
+   if('caches' in window){
+     try{cache=await caches.open('gravity-neural-voice-v2');const hit=await cache.match(fake);if(hit)return {blob:await hit.blob(),cache,fake};}catch(_){cache=null;}
+   }
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),60000);
+   try{
+     const r=await fetch('/.netlify/functions/gravity-tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice,speed,readerSource}),signal:controller.signal});
+     if(!r.ok){let detail='';try{detail=(await r.json()).error||''}catch(_){detail=await r.text().catch(()=> '')}throw new Error(detail||('TTS HTTP '+r.status));}
+     const ct=(r.headers.get('content-type')||'').toLowerCase();if(!ct.includes('audio'))throw new Error('TTS did not return audio');
+     const blob=await r.blob();
+     if(!blob.size)throw new Error('Narration service returned empty audio');
+     // Retain a completed request even if the listener has clicked Stop.
+     if(cache){try{await cache.put(fake,new Response(blob,{headers:{'Content-Type':'audio/mpeg'}}))}catch(_){}}
+     return {blob,cache,fake};
+   }catch(error){
+     if(controller.signal.aborted)throw new Error('Narration request timed out. Press Play to try again');
+     throw error;
+   }finally{clearTimeout(timer);}
+ })();
+ pendingNarration.set(pendingKey,pending);
+ try{const value=await pending;lastNarration={key:pendingKey,value};return value;}finally{if(pendingNarration.get(pendingKey)===pending)pendingNarration.delete(pendingKey);}
 }
 async function neural(text,token){
  mode='neural';
- if(!unlockNeuralAudio())throw new Error('Web Audio is unavailable');
- if(audioCtx.state==='suspended'&&!paused)await audioCtx.resume();
+ audioStarted=false;updateTransport();
+ status('Preparing narration · part '+(idx+1)+' of '+chunks.length+'… New audio may take a moment.');
+ if(!await waitForAudioContext(token)||token!==runToken)return 'interrupted';
  let buffer=decodedForPart===idx?decodedBuffer:null;
  if(!buffer){
-  const voice=$('reader-voice').value,speed=Number($('reader-speed').value)||.98;
-  const key=await hash(voice+'|'+speed+'|'+text),fake=new Request(location.origin+'/__gravity_voice_cache__/'+key+'.mp3');
-  let blob=null,cache=null;
-  if('caches' in window){
-   try{cache=await caches.open('gravity-neural-voice-v2');const hit=await cache.match(fake);if(hit)blob=await hit.blob();}catch(_){cache=null;}
-  }
-  if(!blob){
-   const r=await fetch('/.netlify/functions/gravity-tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice,speed,readerSource:current})});
-   if(!r.ok){let detail='';try{detail=(await r.json()).error||''}catch(_){detail=await r.text().catch(()=> '')}throw new Error(detail||('TTS HTTP '+r.status));}
-   const ct=(r.headers.get('content-type')||'').toLowerCase();if(!ct.includes('audio'))throw new Error('TTS did not return audio');
-   blob=await r.blob();
-   if(cache){try{await cache.put(fake,new Response(blob,{headers:{'Content-Type':'audio/mpeg'}}))}catch(_){}}
-  }
-  const raw=await blob.arrayBuffer();
-  if(token!==runToken)return 'interrupted';
-  buffer=await audioCtx.decodeAudioData(raw.slice(0));
-  if(token!==runToken)return 'interrupted';
-  decodedBuffer=buffer;decodedForPart=idx;
+   const voice=$('reader-voice').value,speed=Number($('reader-speed').value)||.98;
+   const {blob,cache,fake}=await getNarrationBlob(text,voice,speed,current);
+   if(token!==runToken)return 'interrupted';
+   const raw=await blob.arrayBuffer();
+   if(token!==runToken)return 'interrupted';
+   try{buffer=await audioCtx.decodeAudioData(raw.slice(0));}
+   catch(error){
+     if(lastNarration?.value.blob===blob)lastNarration=null;
+     if(cache){try{await cache.delete(fake)}catch(_){}}
+     throw new Error('Narration could not be decoded. Press Play to request it again');
+   }
+   if(token!==runToken)return 'interrupted';
+   decodedBuffer=buffer;decodedForPart=idx;
  }
+ status('Starting audio output…');
  return playDecodedAudio(buffer,token);
 }
 async function requestArticleAudio(text,voice,speed){
@@ -330,12 +413,11 @@ function paint(){
 }
 function hardStop(message){
  saveCheckpoint();
- runToken++;playing=false;paused=false;loopActive=false;
+ runToken++;playing=false;paused=false;loopActive=false;audioStarted=false;
  releaseScreenWake();
  // Store the playback location BEFORE stopping the WebAudio source.
  playedSeconds=currentTime();
  stopNeuralSource();
- if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
  updateTransport();
  mode='';showPosition();
  if(message)status(message);
@@ -392,10 +474,10 @@ async function loadBook(id){
 async function runReader(){
  if(loopActive||!chunks.length)return;
  if(!unlockNeuralAudio()){status('Your browser does not support Gravity neural audio.');return;}
- loopActive=true;const token=++runToken;playing=true;paused=false;
+ loopActive=true;const token=++runToken;playing=true;paused=false;audioStarted=false;
  holdScreenWake();
  updateTransport();
- status('Reading with '+(voiceNames[$('reader-voice').value]||voiceNames.gravity)+' AI-generated voice.');
+ status('Preparing narration…');
  while(token===runToken&&playing&&idx<chunks.length){
   try{
    const finished=await neural(chunks[idx],token);
@@ -403,7 +485,7 @@ async function runReader(){
   }catch(e){
    if(token!==runToken)break;
    console.warn('Gravity Reader neural voice unavailable:',e);
-   playing=false;paused=false;updateTransport();releaseScreenWake();
+   playing=false;paused=false;audioStarted=false;updateTransport();releaseScreenWake();
    status('Neural voice is unavailable. '+(e?.message||'Please try again')+'. No device voice was substituted.');
    saveCheckpoint();break;
   }
@@ -425,21 +507,15 @@ async function runReader(){
 }
 function pause(){
  if(!playing)return;
- playing=false;paused=true;
- playedSeconds=currentTime();
- releaseScreenWake();
- saveCheckpoint();
- if(audioCtx)audioCtx.suspend().catch(()=>{});
- updateTransport();status('Paused at '+formatTime(playedSeconds)+'.');
+ // Stop the source, preserve the decoded buffer and position, and invalidate
+ // pending work. Resume starts a fresh source at that exact position.
+ hardStop();
+ paused=true;updateTransport();status('Paused at '+formatTime(playedSeconds)+'.');
  showPosition();
 }
 function resume(){
- if(!paused){runReader();return;}
- paused=false;playing=true;updateTransport();
- holdScreenWake();
- status('Continuing from '+formatTime(playedSeconds)+'.');
- if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{hardStop('Neural audio could not resume.');});
- if(!loopActive)runReader();
+ if(paused){paused=false;updateTransport();}
+ runReader();
 }
 function seekWithinPart(seconds){
  if(!chunks.length)return;
@@ -620,7 +696,7 @@ async function init(){
    updateLevels();storePrefs();
    // EQ reset intentionally retains the independent narration volume.
  };
- $('reader-play').onclick=()=>{unlockNeuralAudio();if(paused)resume();else if(!playing)runReader();};
+ $('reader-play').onclick=()=>{if(paused)resume();else if(!playing)runReader();};
  $('reader-pause').onclick=pause;
  $('reader-stop').onclick=()=>hardStop('Stopped. Your precise place is saved.');
  $('reader-back').onclick=()=>seekWithinPart(currentTime()-15);
