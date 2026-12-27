@@ -6,7 +6,7 @@ const voiceNames={gravity:'Thomas Butler — Gravity',cedar:'Cedar',marin:'Marin
 const EMBEDDED_CATALOG=[{"id": "quiet-gravity", "title": "Quiet Gravity", "text": "/assets/reader/quiet-gravity.txt", "pdf": "/assets/downloads/quiet-gravity-gravity-elite-2026-09-11-155-pages.pdf", "characters": 375226}, {"id": "owners-chair", "title": "The Owner’s Chair", "text": "/assets/reader/owners-chair.txt", "pdf": "/assets/downloads/the-owners-chair-gravity-elite-2026-09-11-212-pages.pdf", "characters": 296838}, {"id": "systems-of-service", "title": "Systems of Service", "text": "/assets/reader/systems-of-service.txt", "pdf": "/assets/downloads/systems-of-service-gravity-elite-v2-2026-09-11-253-pages.pdf", "characters": 506061}, {"id": "employee-training-sop-tracker", "title": "Employee Training & SOP Tracker", "text": "/assets/reader/employee-training-sop-tracker.txt", "pdf": "/assets/downloads/employee-training-sop-tracker-gravity-elite-v2-2026-09-12-257-interior-pages.pdf", "characters": 256477}, {"id": "labor-control-scheduling-planner", "title": "Labor Control & Scheduling Planner", "text": "/assets/reader/labor-control-scheduling-planner.txt", "pdf": "/assets/downloads/labor-control-scheduling-planner-gravity-elite-v2-2026-09-12-371-interior-372-digital-pages.pdf", "characters": 414579}, {"id": "sop-station-operations-builder", "title": "Restaurant SOP & Station Operations Builder", "text": "/assets/reader/sop-station-operations-builder.txt", "pdf": "/assets/downloads/restaurant-sop-station-operations-builder-gravity-elite-v3-2026-09-13-258-pages.pdf", "characters": 329775}, {"id": "food-cost-waste-inventory", "title": "Food Cost, Waste & Inventory Control", "text": "/assets/reader/food-cost-waste-inventory.txt", "pdf": "/assets/downloads/food-cost-waste-inventory-control-318-pages.pdf", "characters": 395108}, {"id": "hiring-retention", "title": "Hiring, Interviewing & Employee Retention Tracker", "text": "/assets/reader/hiring-retention.txt", "pdf": "/assets/downloads/hiring-interviewing-employee-retention-tracker-gravity-elite-208-pages.pdf", "characters": 169342}, {"id": "guest-recovery", "title": "Guest Service, Complaints & Recovery Workbook", "text": "/assets/reader/guest-recovery.txt", "pdf": "/assets/downloads/guest-service-complaints-recovery-workbook-gravity-elite-2026-09-13-191-pages.pdf", "characters": 123361}, {"id": "ai-prompts", "title": "Restaurant AI Prompts & Systems Workbook — 400 Prompts", "text": "/assets/reader/ai-prompts.txt", "pdf": "/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf", "characters": 250989}, {"id": "sop-library-v1", "title": "Gravity Restaurant SOP Library — Volume 1", "text": "/assets/reader/sop-library-v1.txt", "pdf": "/assets/downloads/gravity-restaurant-sop-library-volume-1-gravity-elite-v2-2026-09-13-369-pages.pdf", "characters": 693474}, {"id": "sop-library-v2", "title": "Gravity Restaurant SOP Library — Volume 2", "text": "/assets/reader/sop-library-v2.txt", "pdf": "/assets/downloads/gravity-restaurant-sop-library-volume-2-gravity-elite-v2-2026-09-13-370-pages.pdf", "characters": 690750}, {"id": "sop-library-v3", "title": "Gravity Restaurant SOP Library — Volume 3", "text": "/assets/reader/sop-library-v3.txt", "pdf": "/assets/downloads/gravity-restaurant-sop-library-volume-3-specialty-advanced-hard-to-find-sops.pdf", "characters": 837199}, {"id": "bar-pour-cost", "title": "Restaurant Bar & Beverage Pour Cost Control", "text": "/assets/reader/bar-pour-cost.txt", "pdf": "/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Pour_Cost_Control_v1.0.pdf", "characters": 344498}, {"id": "bar-inventory", "title": "Restaurant Bar & Beverage Inventory & Ordering", "text": "/assets/reader/bar-inventory.txt", "pdf": "/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Inventory_Ordering_v1.0.pdf", "characters": 100737}];
 let catalog=[],reportArticles=[],chunks=[],idx=0,current='',loadToken=0;
 let audioCtx=null,sourceNode=null,activeResolve=null,loopActive=false,playing=false,paused=false,runToken=0,mode='';
-let audioStarted=false,resumeAttempt=null;
+let audioStarted=false,resumeAttempt=null,activeMedia=null;
 const pendingNarration=new Map();
 let lastNarration=null;
 let waitCuePromise=null,waitCueBytes=null,waitCueTimer=null,waitCueSource=null,waitCueGeneration=0;
@@ -25,6 +25,7 @@ function readCheckpoint(book){
 }
 function formatTime(seconds){seconds=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');}
 function currentTime(){
+ if(activeMedia)return Math.max(0,Number(activeMedia.currentTime)||0);
  if(sourceNode&&audioCtx&&audioCtx.state!=='closed')
    return Math.max(0,Math.min(partDuration||Infinity,sourceOffset+Math.max(0,audioCtx.currentTime-sourceStartedAt)));
  return Math.max(0,playedSeconds);
@@ -36,12 +37,12 @@ function showPosition(){
  seek.disabled=!max||!chunks.length;
  seek.max=String(Math.max(1,Math.round(max*10)));seek.step='1';
  if(!seek.matches(':active'))seek.value=String(Math.min(Math.round(now*10),Number(seek.max)));
- clock.textContent=formatTime(now)+' / '+(max?formatTime(max):'Audio loads when you press Play');
+ clock.textContent=formatTime(now)+' / '+(max?formatTime(max):activeMedia?'Streaming narration…':'Audio loads when you press Play');
 }
 function saveCheckpoint(){
  if(!savingAllowed||!current||!chunks.length)return;
  const part=Math.max(0,Math.min(chunks.length-1,idx));
- const seconds=partDuration?Math.min(currentTime(),partDuration):playedSeconds;
+ const seconds=partDuration?Math.min(currentTime(),partDuration):currentTime();
  writeStorage(progressKey(current),JSON.stringify({part,seconds:Number(Math.max(0,seconds).toFixed(1)),updatedAt:new Date().toISOString(),totalParts:chunks.length}));
  writeStorage('gravity_reader_progress_'+current,String(part));
  writeStorage(LASTBOOK,current);
@@ -331,7 +332,7 @@ async function playDecodedAudio(buffer,token){
   }catch(err){settle('interrupted',err);}
  });
 }
-async function getNarrationBlob(text,voice,speed,readerSource){
+async function getNarrationBlob(text,voice,speed,readerSource,onChunk){
  const pendingKey=JSON.stringify([readerSource,voice,speed,text]);
  if(lastNarration?.key===pendingKey)return lastNarration.value;
  if(pendingNarration.has(pendingKey))return pendingNarration.get(pendingKey);
@@ -345,10 +346,27 @@ async function getNarrationBlob(text,voice,speed,readerSource){
    const controller=new AbortController();
    const timer=setTimeout(()=>controller.abort(),60000);
    try{
-     const r=await fetch('/.netlify/functions/gravity-tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice,speed,readerSource}),signal:controller.signal});
+     const r=await fetch('/.netlify/functions/gravity-tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice,speed,readerSource,...(onChunk?{streamAudio:true}:{})}),signal:controller.signal});
      if(!r.ok){let detail='';try{detail=(await r.json()).error||''}catch(_){detail=await r.text().catch(()=> '')}throw new Error(detail||('TTS HTTP '+r.status));}
      const ct=(r.headers.get('content-type')||'').toLowerCase();if(!ct.includes('audio'))throw new Error('TTS did not return audio');
-     const blob=await r.blob();
+     let blob;
+     if(onChunk&&r.headers.get('X-Gravity-Stream')==='mp3'&&r.body){
+       const reader=r.body.getReader(),pieces=[];
+       let total=0;
+       try{
+         while(true){
+           const {done,value}=await reader.read();
+           if(done)break;
+           if(!value?.byteLength)continue;
+           total+=value.byteLength;
+           if(total>4*1024*1024)throw new Error('Narration exceeded its size limit');
+           pieces.push(value);
+           // Playback failure must never cancel or duplicate the paid request.
+           try{onChunk(value);}catch(_){}
+         }
+       }finally{reader.releaseLock();}
+       blob=new Blob(pieces,{type:'audio/mpeg'});
+     }else blob=await r.blob();
      if(!blob.size)throw new Error('Narration service returned empty audio');
      // Retain a completed request even if the listener has clicked Stop.
      if(cache){try{await cache.put(fake,new Response(blob,{headers:{'Content-Type':'audio/mpeg'}}))}catch(_){}}
@@ -361,6 +379,99 @@ async function getNarrationBlob(text,voice,speed,readerSource){
  pendingNarration.set(pendingKey,pending);
  try{const value=await pending;lastNarration={key:pendingKey,value};return value;}finally{if(pendingNarration.get(pendingKey)===pending)pendingNarration.delete(pendingKey);}
 }
+// Preserve book/part checkpoints and seek behavior: progressive playback
+// is used only when starting a part from zero and the browser supports
+// MPEG audio in MediaSource. All other starts use the existing decoder.
+function createProgressivePlayback(token){
+ if(playedSeconds>0||!window.MediaSource?.isTypeSupported?.('audio/mpeg')||!audioCtx?.createMediaElementSource)return null;
+ let media=null,mediaSource=null,node=null,objectUrl=null,buffer=null,watch=null;
+ let complete=false,done=false,hasData=false,askedToPlay=false,lastClock=0,lastAdvance=0,completedAt=0;
+ const queue=[];
+ let resolve;
+ const result=new Promise(r=>{resolve=r;});
+ function finish(reason){
+   if(done)return;
+   done=true;clearInterval(watch);
+   if(activeMedia===media&&media){
+     // Preserve the exact listening place if we fall back to the full MP3.
+     playedSeconds=Math.max(0,Number(media.currentTime)||0);
+     if(complete&&Number.isFinite(media.duration)&&media.duration>0)partDuration=media.duration;
+     activeMedia=null;audioStarted=false;
+   }
+   if(activeResolve===finish)activeResolve=null;
+   if(media){try{media.pause();media.removeAttribute('src');media.load();}catch(_){}}
+   if(node){try{node.disconnect();}catch(_){}}
+   if(objectUrl)URL.revokeObjectURL(objectUrl);
+   resolve(reason);
+ }
+ function fail(){finish(token===runToken?'fallback':'interrupted');}
+ function flush(){
+   if(done)return;
+   if(token!==runToken){finish('interrupted');return;}
+   if(!buffer||buffer.updating||mediaSource.readyState!=='open')return;
+   try{
+     if(queue.length){buffer.appendBuffer(queue.shift());return;}
+     if(complete){
+       mediaSource.endOfStream();
+       if(Number.isFinite(media.duration)&&media.duration>0)partDuration=media.duration;
+     }
+   }catch(_){fail();}
+ }
+ function initialize(){
+   try{
+     media=new Audio();
+     media.preload='auto';
+     mediaSource=new window.MediaSource();
+     node=audioCtx.createMediaElementSource(media);node.connect(bassNode||gainNode||audioCtx.destination);
+     activeMedia=media;activeResolve=finish;
+     media.addEventListener('error',fail);
+     media.addEventListener('ended',()=>{if(complete)finish('ended');else fail();});
+     mediaSource.addEventListener('sourceopen',()=>{
+       if(done)return;
+       try{
+         buffer=mediaSource.addSourceBuffer('audio/mpeg');
+         buffer.addEventListener('error',fail);
+         buffer.addEventListener('updateend',()=>{
+           if(done)return;
+           if(!askedToPlay){askedToPlay=true;stopWaitCue();Promise.resolve(media.play()).catch(fail);}
+           flush();
+         });
+         flush();
+       }catch(_){fail();}
+     },{once:true});
+     objectUrl=URL.createObjectURL(mediaSource);media.src=objectUrl;
+     lastAdvance=Date.now();
+     watch=setInterval(()=>{
+       if(done)return;
+       if(token!==runToken){finish('interrupted');return;}
+       const now=Date.now(),position=Number(media.currentTime)||0;
+       if(position>lastClock&&audioCtx?.state==='running'){
+         lastClock=position;lastAdvance=now;
+         if(!audioStarted){
+           audioStarted=true;updateTransport();
+           status('Reading with '+(voiceNames[$('reader-voice').value]||voiceNames.gravity)+' AI-generated voice.');
+         }
+       }else if(complete&&now-Math.max(lastAdvance,completedAt)>=5000){fail();return;}
+       else if(!complete&&audioStarted&&now-lastAdvance>=2000){
+         audioStarted=false;updateTransport();status('Buffering narration…');
+       }
+       showPosition();
+     },100);
+   }catch(_){fail();}
+ }
+ return {
+   get hasData(){return hasData;},
+   append(bytes){
+     if(done||token!==runToken)return;
+     if(!hasData){hasData=true;initialize();}
+     if(done)return;
+     queue.push(bytes);flush();
+   },
+   complete(){complete=true;completedAt=Date.now();flush();},
+   finish,result
+ };
+}
+
 async function neural(text,token){
  mode='neural';
  audioStarted=false;updateTransport();
@@ -369,8 +480,19 @@ async function neural(text,token){
  let buffer=decodedForPart===idx?decodedBuffer:null;
  if(!buffer){
    const voice=$('reader-voice').value,speed=Number($('reader-speed').value)||.98;
-   const {blob,cache,fake}=await getNarrationBlob(text,voice,speed,current);
-   if(token!==runToken)return 'interrupted';
+   const progressive=createProgressivePlayback(token);
+   let response;
+   try{response=await getNarrationBlob(text,voice,speed,current,progressive?.append);}
+   catch(error){progressive?.finish('interrupted');throw error;}
+   if(token!==runToken){progressive?.finish('interrupted');return 'interrupted';}
+   if(progressive?.hasData){
+     progressive.complete();
+     const outcome=await progressive.result;
+     if(token!==runToken)return 'interrupted';
+     if(outcome!=='fallback')return outcome;
+     // The same fetched MP3 is already cached. Do not request a second copy.
+   }else progressive?.finish('fallback');
+   const {blob,cache,fake}=response;
    const raw=await blob.arrayBuffer();
    if(token!==runToken)return 'interrupted';
    try{buffer=await audioCtx.decodeAudioData(raw.slice(0));}
