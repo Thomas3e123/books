@@ -10,7 +10,8 @@ let audioStarted=false,resumeAttempt=null;
 const pendingNarration=new Map();
 let lastNarration=null;
 let waitCuePromise=null,waitCueBytes=null,waitCueTimer=null,waitCueSource=null,waitCueGeneration=0;
-const WAIT_CUE_PATH='/assets/audio/gravity-ack/cedar-01.mp3';
+const WAIT_CUE_PATH='/assets/audio/gravity-reader-wait.b64';
+const WAIT_CUE_TEXT='One moment while I locate your audio.';
 let gainNode=null,bassNode=null,trebleNode=null,decodedBuffer=null,decodedForPart=-1,playedSeconds=0,sourceStartedAt=0,sourceOffset=0,partDuration=0;
 let currentLayout='legacy-v2',openingSplitIndices=new Set(),nextPrep=null;
 let contentPart=0,sleepAt=0,savingAllowed=false,articleAudioExporting=false,articleExportToken=0,articleDownloadUrl=null,articleDownloadName='';
@@ -245,14 +246,16 @@ async function waitForAudioContext(token){
    return true;
  }finally{clearTimeout(timer);}
 }
-// A prerecorded Cedar waiting phrase provides immediate feedback without a
+// A dedicated prerecorded Reader status phrase provides immediate feedback without a
 // separate TTS request. It uses the Reader's independent volume/EQ.
 function preloadWaitCue(){
  if(waitCueBytes)return Promise.resolve(waitCueBytes);
  if(!waitCuePromise){
    waitCuePromise=fetch(WAIT_CUE_PATH,{cache:'force-cache'}).then(async r=>{
      if(!r.ok)throw new Error('Waiting clip unavailable');
-     const bytes=await r.arrayBuffer();
+     const encoded=(await r.text()).trim();
+     if(!encoded||encoded.length>350000)throw new Error('Invalid waiting clip');
+     const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer;
      if(!bytes.byteLength||bytes.byteLength>256*1024)throw new Error('Invalid waiting clip');
      waitCueBytes=bytes;return bytes;
    }).catch(()=>null).finally(()=>{waitCuePromise=null;});
@@ -284,7 +287,7 @@ function scheduleWaitCue(token){
      waitCueSource=source;source.buffer=buffer;source.connect(bassNode||gainNode||ctx.destination);
      source.onended=()=>{if(waitCueSource===source)waitCueSource=null;try{source.disconnect();}catch(_){}};
      source.start(0);
-     status('One moment while your narration audio is prepared…');
+     status(WAIT_CUE_TEXT);
    }catch(_){/* A missing or blocked cue must not prevent the actual narration. */}
  },1500);
 }

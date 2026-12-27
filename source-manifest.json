@@ -341,6 +341,10 @@
       "sha256": "a45e5d70eff4224fdfae3f78c9bc0d9fd535525332f41f6265a2bb9aed24c447"
     },
     {
+      "path": "site/assets/audio/gravity-reader-wait.b64",
+      "sha256": "a666709de8c7899de353a14ee21a4867a535096852cdda122be84955230e95d8"
+    },
+    {
       "path": "site/assets/css/book-reader.css",
       "sha256": "8cf265b7a5e8bfc439e7dee89cf44de697255dba5e2a39a686406bec01eab57a"
     },
@@ -1450,7 +1454,7 @@
     },
     {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "c3a1deaee87377fb1754b44fa07a1fe47a9c57abf0569927e96d3a0879c7b7f9"
+      "sha256": "aabae0d2466bf3defecba09fab1100a9c96b117d29f710a50d16797a2a0bd95f"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -2122,7 +2126,7 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "97d653c7227f6322e788c092163c52bbb10375dc687fc3f6649c3361335daa34"
+      "sha256": "123c25637e550ffff8e2119673b38162fce84cb75b419c18c4b9aed7502025b7"
     },
     {
       "path": "site/books.html",
