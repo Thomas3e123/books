@@ -551,6 +551,7 @@
         // The form is already accepted. A failed library request must never
         // invite a second form submission or grant unconfirmed access.
         var libraryConfirmed = false;
+        var libraryEmailDelivery = 'unknown';
         var libraryController = new AbortController();
         var libraryTimeout = window.setTimeout(function () { libraryController.abort(); }, 20000);
         try {
@@ -559,7 +560,9 @@
             signal:libraryController.signal,
             body:JSON.stringify(Object.fromEntries(['email','first_name','role','primary_need','founding_year_feedback_expectation','bot-field'].map(function(k){return [k,payload.get(k)]})))
           });
-          libraryConfirmed = access.ok && (await access.json()).ok === true;
+          var accessResult = await access.json();
+          libraryConfirmed = access.ok && accessResult.ok === true;
+          libraryEmailDelivery = accessResult.emailDelivery || 'unknown';
         } catch (_) {
           libraryConfirmed = false;
         } finally {
@@ -583,6 +586,8 @@
         }
         // Count an accepted registration once, even when the confirmation page is refreshed.
         sessionSet('gravity_registration_completion_pending_v1', '1');
+        sessionSet('gravity_registration_link_status_v1', libraryEmailDelivery);
+        sessionSet('gravity_registration_link_email_v1', String(payload.get('email') || ''));
         if (registrationForm.querySelector('#reg-consent') && registrationForm.querySelector('#reg-consent').checked) {
           sessionSet('gravity_registration_email_opt_in_pending_v1', '1');
         } else {
@@ -614,6 +619,25 @@
       if (eyebrow) eyebrow.textContent = 'Registration complete';
       if (heading) heading.textContent = 'Your Founding Year downloads are unlocked.';
       if (description) description.textContent = 'Thank you. Completed Gravity digital resources remain free through October 1, 2027. No credit card, payment method, subscription, or donation was required.';
+      var emailNotice = document.querySelector('[data-gravity-registration-link-notice]');
+      if (emailNotice) {
+        var deliveryStatus = sessionGet('gravity_registration_link_status_v1');
+        var deliveryEmail = sessionGet('gravity_registration_link_email_v1');
+        var noticeText = 'To return on another device, request a fresh sign-in link on the registration page.';
+        if (deliveryStatus === 'accepted') {
+          noticeText = 'A one-use sign-in link was accepted for sending' + (deliveryEmail ? ' to ' + deliveryEmail : '') + '. Check your inbox and spam folder. It expires after 15 minutes; request a fresh link whenever you return.';
+        } else if (deliveryStatus === 'failed') {
+          noticeText = 'Your registration is complete and this browser has access, but we could not confirm that your sign-in email was sent. Do not register again. Use the Help Center if you cannot return.';
+        } else if (deliveryStatus === 'limited') {
+          noticeText = 'Your registration is complete. If you recently requested a sign-in link, check your inbox and spam folder. You can request another after 15 minutes.';
+        }
+        emailNotice.textContent = noticeText + ' ';
+        var accessLink = document.createElement('a');
+        accessLink.href = deliveryStatus === 'failed' ? '/help-center' : '/register';
+        accessLink.textContent = deliveryStatus === 'failed' ? 'Get access assistance' : 'Request a sign-in link';
+        emailNotice.appendChild(accessLink);
+        emailNotice.hidden = false;
+      }
       if (sessionGet('gravity_registration_completion_pending_v1') === '1') {
         try { window.sessionStorage.removeItem('gravity_registration_completion_pending_v1'); } catch (_) {}
         send('registration_complete', { registration_type: 'founding_year_download_access' });

@@ -345,12 +345,236 @@
       "sha256": "a666709de8c7899de353a14ee21a4867a535096852cdda122be84955230e95d8"
     },
     {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-i-get-restaurant-managers-to-follow-through/1876e76d2d9e195b14cd55fea936722b45d1173472c24e4197c0f09ef15c690a.10ec045dcfd625ca.mp3",
+      "sha256": "10ec045dcfd625ca933d7123db3a0ec4ace7489a7cdfea4885735bac57f59d3e"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-i-get-restaurant-managers-to-follow-through/211f05e6555e7018af9caff059e3c200494c8915b7bb27966ad9284e281cacb0.74ec669cfb3ba2ae.mp3",
+      "sha256": "74ec669cfb3ba2aec202c2baa1b322b49dd6a8405fdfe3e9c98b00aa8f73998a"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-i-lower-restaurant-labor-costs-without-hurting-service/17b38f1cb4399c705a127c96ba620fc83dde017562c8bbd9e8240c5ed3153607.c4e889359cf0e4d8.mp3",
+      "sha256": "c4e889359cf0e4d8cd684ccb14cb9c1d65c9dee5d0d9a4b593529206db2885a2"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-i-lower-restaurant-labor-costs-without-hurting-service/50616a6c3cc9f404265e0f8da8bc4ab852d4120da6ccd4a3e60404074ae7465d.1f6f701c37d2999d.mp3",
+      "sha256": "1f6f701c37d2999d71f2873d96bf2215877501c955af73445cb7369035bf3c0d"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-i-stop-restaurant-food-waste/3ba4093e79731c1249e80771bd9f7007c458ad66af0fec5cdd58c1ff5b12ad07.12113dade372ceb3.mp3",
+      "sha256": "12113dade372ceb38a9a3730c79c2b8a381a8537a5b262354b18fc62a1b9533f"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-i-stop-restaurant-food-waste/8db1744f4b62cdbbc9dea239902d3c2b97907640eafd37912d0f7147a7b7f38e.de38effb4f507348.mp3",
+      "sha256": "de38effb4f5073485a87298e71539dffefe48cfa6a42b3c6f6216867281aabf5"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-i-train-restaurant-employees-faster-without-cutting-corners/2f53aa8d6815c8a4794f0323557243175e6a49fa403ad07ed1e0a18d4921300b.f673f17653f09e50.mp3",
+      "sha256": "f673f17653f09e501786d5eb51aa0222fef040229e8ebd5c31b84960aa294dec"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-i-train-restaurant-employees-faster-without-cutting-corners/be203dcb41e45ba14909b4a155c36448603a8a38150f09c282fa8d85b8739a1a.de83029d3dca9dbe.mp3",
+      "sha256": "de83029d3dca9dbe8f9e66afe3c94ef2338abb12fdd72b185de453fc47380b6a"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-you-measure-restaurant-productivity-without-rushing-employees/2aec58faae551ed910d46f3fc28b61d9a2b10f0e0d408aad2aeab4358ed033cb.8a24cdc57382ef63.mp3",
+      "sha256": "8a24cdc57382ef63eaf64d2a3af976a25d3faf6467e6eee422fefdb5a54ff3ae"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-you-measure-restaurant-productivity-without-rushing-employees/2fbadc871a588fe4e33b839a53e5b86af2f09ee71085250d1b8ee7dbb7fd90f5.595f01d9d7659cfd.mp3",
+      "sha256": "595f01d9d7659cfd1dcd5b8a3a8d8a446495d7865784283f628af9b4153fb29e"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-you-train-a-new-restaurant-manager-properly/7a0484b3396a52a17e52378549ae4ff9bc7fa7a7f6b47fae642d006eb72843b6.a1c9c4015c9572db.mp3",
+      "sha256": "a1c9c4015c9572db072c35a1254a18f2846d8994a7580d71b4500bb93509d4f6"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-do-you-train-a-new-restaurant-manager-properly/b2a8fd7ab91323ec1619b5ce8b133d45400b0470edc691c7dd5288e09f43a785.0bc3842df058ee7b.mp3",
+      "sha256": "0bc3842df058ee7b2ca3af6c0b43195e52bb2eeb8759a0fc96c9fdff08b64070"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-much-restaurant-prep-should-be-done-before-service/6333b451e17441cfee8fccda610cf96623f97d224b84946619087b8697aa13c6.64e6fc5d6d08df6d.mp3",
+      "sha256": "64e6fc5d6d08df6db6bc3696f7e7ef6cc8ed41c9326f0370d6054c30a68b4997"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-how-much-restaurant-prep-should-be-done-before-service/f2d06df23fc2a8c2681717bf60ffecc09dffa7fac735c1d3b6b15f1e049fbde6.db468d7bad243bd0.mp3",
+      "sha256": "db468d7bad243bd031626b3c2f0f77f0ef23d9ae9bd76356e3284f281f5be0e2"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-dishwasher-who-saw-the-broken-system/05a546a03f5a5d1b20bc57e77a883a990c4a224111f317f0394a9cab5f69ea6c.302261b54f14b891.mp3",
+      "sha256": "302261b54f14b891a4b23810df64e7aa2502a10b164525f7f092125ca6da667e"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-dishwasher-who-saw-the-broken-system/5d95e5b5542c7f17e9ee14b3ae43727a25249f10aeacc797f9f53dd0b657c426.a26897a9e2d896ca.mp3",
+      "sha256": "a26897a9e2d896ca17c72715096ebc6aa79a75597253b6583f9f1a5eff675222"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-friday-soup-that-changed-the-forecast/2290a61337c22978242fed572f0f3f1b00a3493fa57e4e25060aae15600578dc.f73be5144e0af632.mp3",
+      "sha256": "f73be5144e0af632eefef652c5ad99fa1718049aba30ef7a6b33a6ed8a313acb"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-friday-soup-that-changed-the-forecast/f94afe9cf90cf7ea6893d4bf488692bb44a5b90b449851bf4399fc74201038ea.f73421cc42ba9125.mp3",
+      "sha256": "f73421cc42ba9125f7fbc5551091817bd0ca226e9604e47e9c2fead10e995cc7"
+    },
+    {
       "path": "site/assets/audio/reader-openings/gravity-report-the-last-table-and-the-lost-hour/5f55f1cf60f7c5c2c62b0df025fe96cc6cc831112a34964315a78b2dcc33b3a8.570bd960acc29b88.mp3",
       "sha256": "570bd960acc29b88a764d13e06dece3cf4420e59554a0217a6937da1bb05f485"
     },
     {
       "path": "site/assets/audio/reader-openings/gravity-report-the-last-table-and-the-lost-hour/95200b1e1d8ded9c1b2214f66fb5704aa1260b808b95212f80b146f3526976f6.4b2cc54fb8f21c9e.mp3",
       "sha256": "4b2cc54fb8f21c9ef2f83570363b58d9bd22c6ab266ce8f53d70b02830264368"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-new-manager-who-ran-out-of-chairs/438b21d0d72e1e7857b92acb335863e5e91e1336af4c12d179524f620377e794.3a047034f38b4df4.mp3",
+      "sha256": "3a047034f38b4df45a4c04e3557498498528b1c653fef64e18ededb47ce1ce14"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-new-manager-who-ran-out-of-chairs/e4ce23bab37cec36523ffdaa783b852334d84e03697ba7072b205ef5494ddf03.e4c8c08cbbd21027.mp3",
+      "sha256": "e4c8c08cbbd21027317ec72fb3632fbf64b43a9ed4688f54db852fc716954798"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-recipe-card-that-saved-sunday/d853034fd600d4715c7cbfb20a694da99b0f9aa6d0444a27e453845cabdbeb1b.3ceae2b2fb1185fa.mp3",
+      "sha256": "3ceae2b2fb1185fa5ff7c14f13f482216bbf8dc6db01b11c775b9cbbb5af7f13"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-recipe-card-that-saved-sunday/e789b4cceb336f17d38cc2917f073d3152011c87c8d765a138da9e9e2164e98f.6c696a468eb03ad6.mp3",
+      "sha256": "6c696a468eb03ad6b81809e98782519ca3036572a982ae721a3ec3ad033bad6e"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-what-should-restaurant-owners-review-every-week/7b96b8f5754f87f6128ebc0812b4b5626179460fe6b1f1f1a072fe71bb125524.c883b382e9c48363.mp3",
+      "sha256": "c883b382e9c4836393ff7f8bb5625dbdd89b2ecea3126a0072ff762be30c0dfd"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-what-should-restaurant-owners-review-every-week/8fe0169e01dd22521954afe7490aba58713b6401662ae6edb7266f814d153e02.bc107fedf39a1fbe.mp3",
+      "sha256": "bc107fedf39a1fbea71b0fc712ad3714005fba4d0d0dc22615b4b117cbc64d5e"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-when-the-price-tag-reached-the-table/c95608030784b3a1dbfa9a6c514ab7458225d7a73089d2db4b47b5d278907b28.4dc4f11693553dc2.mp3",
+      "sha256": "4dc4f11693553dc2f6f3ec8f031c50024a2f4bf1937a8edfafd4d9a3e5f8a5db"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-when-the-price-tag-reached-the-table/d97611991a83f0861eaacf060b8e9f9e82cfbdb4a278f7dc04c0b0d7bb69228f.b77e0e4838d2b2ce.mp3",
+      "sha256": "b77e0e4838d2b2cef757a9ed4f23b17af39fe0c4fa3cd4881f225af74ecf9b09"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-are-restaurant-employees-ignoring-procedures/4790e0f63e730c96883e063c23d6b3b24dd8c4f97bef88672289dbbe6d307618.c4fae6e99d862042.mp3",
+      "sha256": "c4fae6e99d862042cf727d82e0011b82795da01b1b218aee5785ee08f83050fe"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-are-restaurant-employees-ignoring-procedures/e16cc36c41e0760d7b86aa47e3e3e8604d752747801f51187de9a5148093b95a.e5d10816b110deca.mp3",
+      "sha256": "e5d10816b110deca0998a892545e97b8600561fd0dffa3d54a2591c8525ac4f3"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-cant-i-keep-good-restaurant-employees/4748bac31d52ca5b824428fbd634fea868e87549da2b97fa06684efa7513fbe7.3f4d1d143bb13f56.mp3",
+      "sha256": "3f4d1d143bb13f56513b7cc33ee746aea0a3320925e18f10719c47c5acbe8609"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-cant-i-keep-good-restaurant-employees/826f95bb428853ebf74593ee26f0279a57dbd633dd3d5d4c3faef9960b7a2744.b16f772009ab5bc5.mp3",
+      "sha256": "b16f772009ab5bc5d29b0a1fb91bc0e8b35b74cc6b3567746761215b1cbbee19"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-my-restaurant-managers-keep-making-excuses/0fa9fa7299a4fca7edcb230be47c43cfe0a5099254e053a13ec73a782f0defc4.6157988179002df8.mp3",
+      "sha256": "6157988179002df830326bc30f18bfae2ff9bd5e188d5701a90f3dbf1b61eb8b"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-my-restaurant-managers-keep-making-excuses/61679ee8b497b196dac7b324f5e0494a9aa330e8265cc383615ad4e5ab670e40.766cb0bb96698675.mp3",
+      "sha256": "766cb0bb96698675452dd5142ed78b76cde3a0b1b70bbbbf2647a0a962b95358"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-closing-checklists-keep-failing/9b13388c788d1808cf72c4ed7fbb9b2cd1016c884c380d7c4487a36ba6bd0660.acb4af29959b72de.mp3",
+      "sha256": "acb4af29959b72dec60604abd4f985104326d18cfe004f2bf911f581c2d7a8bb"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-closing-checklists-keep-failing/a4d615a130cb377feed2f4c2ca361aad349ecaeeb540c2eaf3faf36fc35ee8c9.981ae5752d7b6726.mp3",
+      "sha256": "981ae5752d7b6726952f5d604c27514eb46a876c446e6cb56106aeae999771fb"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-employees-stop-reporting-problems/050485148cdc5a2c8e321982168044fa456b0d7f54f7cae8fbd502e14cb8ea41.869457301413e283.mp3",
+      "sha256": "869457301413e2833b3609da4d4ad69d513cf653553f45e4847e01856ff6a4ce"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-employees-stop-reporting-problems/938588c36f49c6d57321d0584f1239bcb4776ee4551e48e1e3b0a0389b58c8b5.511a0909e3be7a99.mp3",
+      "sha256": "511a0909e3be7a99ab8f25625e738179b702e2665de716714459b69e24a34110"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-inventory-counts-never-match/7272355abcecbdd994eb76b0aa4d7883b3c15ad17e42ce6ee69c54b560e331af.a5985199e2f5a420.mp3",
+      "sha256": "a5985199e2f5a420dbf3929771f83559de12ba90f62aeb4b92008ba52612c7c6"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-inventory-counts-never-match/e582d8812a141c751cd9e1996bb8cba7fe4a9b1507d8f875b755db8b84d58ad6.81ea5bc0c6fd0873.mp3",
+      "sha256": "81ea5bc0c6fd0873e6e8cd20be8f0c3a5148593d5f36f85a4e54d48304b0b493"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-managers-avoid-difficult-employee-conversations/5f8f3674052be8fa7c8f373844a99f6beadf70cd0e81e3074f4b7575342d64b9.daff2085b6db832e.mp3",
+      "sha256": "daff2085b6db832eb22a9a73ae4feb4f06dabb002199e94dece4352083aad9e8"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-managers-avoid-difficult-employee-conversations/9a083a22014c5e608840bb0284708462bc29c61e965ea14674384bafe439de95.2da36c98edec7833.mp3",
+      "sha256": "2da36c98edec78339521bc8dae5210efc5ef35e1b1b835e1a7016249dfe3969e"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-managers-keep-changing-the-rules/3618dd7023c33d6aee0896ac10148971b0119daf10347784a87a6a220db22bd6.b7370bcfd26a25aa.mp3",
+      "sha256": "b7370bcfd26a25aa79bc6013a141b8244cfd6efe1ad0259c3e18996500aae76a"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-managers-keep-changing-the-rules/c6c8d20c85b21c9fe9e74edc30f56ceb2d3b7c8d325d227c729fc9c0fa89c996.9265ede8eb8730de.mp3",
+      "sha256": "9265ede8eb8730dee6e61223cfbc8e689e754b46b3ac8292216d3ba6423d213d"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-sops-fail-during-the-rush/88a2219b4c04baf3db4f6076347a52cec94a1b9f191dd671a161fe0fd5734b92.b8fc7e4db908a1ee.mp3",
+      "sha256": "b8fc7e4db908a1ee3c9c0ac491fdff532dbec578c8bb7fc5b4d3a7123f15bdce"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-do-restaurant-sops-fail-during-the-rush/8d8c40e818031f1253dd9dea4b99580b4fbb88da16037e31153850405f2312bc.eb0c77e65588e07c.mp3",
+      "sha256": "eb0c77e65588e07c7e64311c9f583fa81a8942ce69d5fa14bcb51b3a1b753573"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-does-my-restaurant-fall-apart-when-im-not-there/5f272a383090d7b2587e688b82fdcc26f8049d585d4ab59d97aaad2f7e4596db.e10a0d849a32fa44.mp3",
+      "sha256": "e10a0d849a32fa44f6ea8e832d3df107f547206e9f001bf7cff4753958a33d67"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-does-my-restaurant-fall-apart-when-im-not-there/845c7c972c1c6009262c499eba3b6f6d296991a08b5ea4d2bf2e378e49b49142.359525ed278fbb30.mp3",
+      "sha256": "359525ed278fbb304c5d2f0d6f3e53b49de53f8934c93fc5b3f3d0060fb5acee"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-does-restaurant-corrective-action-fail-to-change-behavior/4e18ee22a5473bd4d722b74edc67d525ae70630d4ba171982f265e59868c09aa.5d47b8170126370b.mp3",
+      "sha256": "5d47b8170126370b6d092a90bdfc04161ac34a1a4e7c90961fe0672c187c7759"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-does-restaurant-corrective-action-fail-to-change-behavior/9795a557403032d2183f3346cc7a055dfae3b8a7ce1876f74047daa2cc8adece.e3069e8b6f9ae162.mp3",
+      "sha256": "e3069e8b6f9ae1625861e7584d3547634bf67ddabcdcd92c9b999fc72a79d747"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-does-restaurant-food-waste-return-after-you-fix-it/2497bfebecf1d5af07d9a1c0049f82031524855c768974c37e7c08d94e690baa.a00d5bb8456aeeb6.mp3",
+      "sha256": "a00d5bb8456aeeb6af7c06d77b1060ab1f07294b7a950c9c69d61b7546410457"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-does-restaurant-food-waste-return-after-you-fix-it/b1571a724a3afeafb7aa9b9c5e18872faf1bc888de1fffb2acc314764e1ef90c.a1a9e8b2701de005.mp3",
+      "sha256": "a1a9e8b2701de0052836844e65aaa32ba93800c143d49669a8c608142a2510a2"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-does-restaurant-training-stop-working-after-the-first-week/4957c2aa6a8acd3fec77ecf8e560d9a94d1e33b9e079d1bb53dc64230e86f72f.56dc58575bbc8a92.mp3",
+      "sha256": "56dc58575bbc8a92571890156c06fef59a69d493379047f7ccc077de45b1b3f5"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-does-restaurant-training-stop-working-after-the-first-week/be57065b5117e51bf7df425088927334ecd6b153cdf40b7d3f118efd7a27d118.f584893cc9bf37a9.mp3",
+      "sha256": "f584893cc9bf37a9f0e88cbb70127357e24a25e4430e4bfbdc398eee43273782"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-is-my-restaurant-always-short-staffed/37df10b233ba1167a46e722e30f2a9591aec67dda942aa7b1406925fe30abde8.ac14ebae6b4ed9e8.mp3",
+      "sha256": "ac14ebae6b4ed9e823317effda37e5cc6e3b7c6fc99856c2a37f513358d51aac"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-is-my-restaurant-always-short-staffed/c15f635c2df49dd37a33822db6efb5b5a6f6f10ed8224743159f97553abbaf71.36d485dd87949b2d.mp3",
+      "sha256": "36d485dd87949b2dec00ce1b5631cbeb276df247cfe2bf967b84c0e16bdd6eb2"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-is-my-restaurant-food-cost-so-high/a29f5d2a6316f5d042c1e158fc2627aace01f055ed748a62983b473d8cc7595a.9948d76735bbf0df.mp3",
+      "sha256": "9948d76735bbf0df2891a8dad3e1e75acff1cf911257d76acb95811ba6ae3fa5"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-why-is-my-restaurant-food-cost-so-high/aa0ec9d43418f67eed2d6b2ba1229e677596ac4a54c4f714e5130e08a410b498.8d63913f8d817571.mp3",
+      "sha256": "8d63913f8d8175712377c0a751c6fb23358b65db33706e98acbab3b3ea3bb7fb"
     },
     {
       "path": "site/assets/css/book-reader.css",
@@ -1462,7 +1686,7 @@
     },
     {
       "path": "site/assets/js/book-reader-openings.js",
-      "sha256": "40aba480017d7ac17583c83c2b4773e3e21aea3ff9b1660493e5315251da6230"
+      "sha256": "1ca19c47338324c5b631f846664e959f155a25731867f57404b100262b92f08e"
     },
     {
       "path": "site/assets/js/book-reader.js",
@@ -1802,7 +2026,7 @@
     },
     {
       "path": "site/assets/js/library-return.js",
-      "sha256": "0872195ea7edd929ccde3b34ed6695864d7e52cc67df60ffb23b2a64f1cbab6b"
+      "sha256": "7709852fa47ecccb689d64dd3305e216d47d9f212b8466f1bc5ed519159d0b50"
     },
     {
       "path": "site/assets/js/page-search.js",
@@ -1818,7 +2042,7 @@
     },
     {
       "path": "site/assets/js/site.js",
-      "sha256": "92a0aa8907b056a6ef6fb2d3da4a44c19bd706adaf4ce5a95ec450d45b03206a"
+      "sha256": "1d3189403552db9f9e2351108695b9354f106d99f54917f6b4570b15118651f7"
     },
     {
       "path": "site/assets/js/testing-room.js",
@@ -2462,7 +2686,7 @@
     },
     {
       "path": "site/registration-thanks.html",
-      "sha256": "fbbcfe1df4d22ff04655836927faf08a871a902360849516cf1e17de91f145d4"
+      "sha256": "bb1973fe6587e330a5d8d76f98225185a9693ec0ca546a522be2faf74dac75bd"
     },
     {
       "path": "site/release-validator.mjs",
@@ -2958,7 +3182,11 @@
     },
     {
       "path": "functions/library-access.mjs",
-      "sha256": "d3a8c176c05ea55f83d2ec31c2c26bc632806ec11d6db227623d9acc20e5249f"
+      "sha256": "6c08751978c1d1fb3276c01c16f4882a616b0c3feb853d740499c9d56d442845"
+    },
+    {
+      "path": "functions/library-mail.mjs",
+      "sha256": "a1c58f497455e347e138fab0549cca705d92dcad308fb767500ceb8adc594a01"
     },
     {
       "path": "functions/pilot-room/index.mjs",

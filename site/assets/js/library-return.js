@@ -20,6 +20,9 @@
    const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Please try again.');
    if(token){localStorage.setItem(key,'registered');location.replace(localStorage.getItem('gravity_pending_download_v1')?'/registration-thanks':'/customer-resources');return}
    status.textContent='If this address is registered, check your inbox and spam folder for a one-use link. New here? Complete the registration form below.';
-  }catch(err){status.textContent=err.message;if(token){const a=document.createElement('a');a.href='/register';a.textContent=' Request another link';status.append(a)}}finally{button.disabled=false}
+  }catch(err){
+   status.textContent=err.message+' ';
+   const a=document.createElement('a');a.href=token?'/register':'/help-center';a.textContent=token?'Request another link':'Get access assistance';status.append(a);
+  }finally{button.disabled=false}
  }
 })();

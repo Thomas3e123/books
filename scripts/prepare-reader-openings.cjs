@@ -55,25 +55,39 @@ async function main(){
  // generates; failed requests do not retry, and successful clips checkpoint.
  const maxArg=args.find(x=>x.startsWith('--max-clips='));const max=Number(maxArg?.slice(12)||2);
  if(generate&&(!Number.isInteger(max)||max<1||missing.length>max))throw Error('Generation limit exceeded; review plan and set an explicit --max-clips=N');
- let lastStart=0;
+ // Check every local/live article before spending any voice credits.
+ const queue=[];
  for(const item of plan){
   if(!item.missing.length)continue;
   if(await liveArticle(item.slug)!==item.raw)throw Error('Live article differs from reviewed source: '+item.slug);
-  for(const {text,i} of item.missing){
-   let bytes;
-   if(importAt>=0){const f=args[importAt+1+i];if(!f)throw Error('Missing MP3 for part '+(i+1));bytes=fs.readFileSync(f);}
-   else{
-    // 15 calls/minute maximum, below the site's 20/minute TTS limit.
-    const delay=Math.max(0,4000-(Date.now()-lastStart));if(delay)await new Promise(resolve=>setTimeout(resolve,delay));lastStart=Date.now();
-    const response=await fetch(host+'/.netlify/functions/gravity-tts',{method:'POST',headers:{Origin:host,'Content-Type':'application/json'},body:JSON.stringify({text,voice:'gravity',speed:.98,readerSource:item.source}),signal:AbortSignal.timeout(65000)});
-    if(!response.ok||!/^audio\//i.test(response.headers.get('content-type')||''))throw Error('Voice request failed for '+item.slug+' part '+(i+1)+' (HTTP '+response.status+'); no automatic retry.');
-    bytes=Buffer.from(await response.arrayBuffer());
-   }
-   const entry=record(index,item.source,text,bytes);console.log(item.slug+' part '+(i+1)+' '+entry.bytes+' bytes');
-  }
-  // Keep only current matching openings advertised; old text hashes can never
-  // be selected by the Reader. Remove superseded local audio assets on review.
-  index.entries[item.source]=index.entries[item.source].filter(clip=>item.parts.some(text=>validEntry(item.source,text,clip)));save(index);
+  for(const part of item.missing)queue.push({item,...part});
  }
+ async function produce({item,text,i}){
+  let bytes;
+  if(importAt>=0){const f=args[importAt+1+i];if(!f)throw Error('Missing MP3 for part '+(i+1));bytes=fs.readFileSync(f);}
+  else{
+   const response=await fetch(host+'/.netlify/functions/gravity-tts',{method:'POST',headers:{Origin:host,'Content-Type':'application/json'},body:JSON.stringify({text,voice:'gravity',speed:.98,readerSource:item.source}),signal:AbortSignal.timeout(65000)});
+   if(!response.ok||!/^audio\//i.test(response.headers.get('content-type')||''))throw Error('Voice request failed for '+item.slug+' part '+(i+1)+' (HTTP '+response.status+'); no automatic retry.');
+   bytes=Buffer.from(await response.arrayBuffer());
+  }
+  const entry=record(index,item.source,text,bytes);
+  index.entries[item.source]=index.entries[item.source].filter(clip=>item.parts.some(t=>validEntry(item.source,t,clip)));save(index);
+  console.log(item.slug+' part '+(i+1)+' '+entry.bytes+' bytes');
+ }
+ // Limit requests to 15 starts/minute and 3 simultaneous generations.
+ // A failed request stops new launches; already-started results checkpoint.
+ const active=new Set();let error=null,lastStart=0;
+ for(const task of queue){
+  if(error)break;
+  if(active.size>=3)await Promise.race(active);
+  if(error)break;
+  const delay=generate?Math.max(0,4000-(Date.now()-lastStart)):0;
+  if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
+  if(error)break;
+  lastStart=Date.now();
+  const job=produce(task).catch(e=>{error??=e;}).finally(()=>active.delete(job));active.add(job);
+ }
+ await Promise.all(active);if(error)throw error;
+
 }
 main().catch(error=>{console.error(error.message);process.exitCode=1;});
