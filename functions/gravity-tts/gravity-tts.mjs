@@ -34,9 +34,9 @@ export default async function gravityTts(request) {
     };
     const result = await legacy.handler(event);
     const headers = new Headers(result.headers || {});
-    const data = result.isBase64Encoded
+    const data = result.bodyStream || (result.isBase64Encoded
       ? Buffer.from(result.body || '', 'base64')
-      : (result.body || '');
+      : (result.body || ''));
     return new Response(data, { status: result.statusCode || 500, headers });
   } catch (error) {
     console.error('Gravity voice adapter failure', error?.name || 'Error');
