@@ -9,6 +9,8 @@ let audioCtx=null,sourceNode=null,activeResolve=null,loopActive=false,playing=fa
 let audioStarted=false,resumeAttempt=null;
 const pendingNarration=new Map();
 let lastNarration=null;
+let waitCuePromise=null,waitCueBytes=null,waitCueTimer=null,waitCueSource=null,waitCueGeneration=0;
+const WAIT_CUE_PATH='/assets/audio/gravity-ack/cedar-01.mp3';
 let gainNode=null,bassNode=null,trebleNode=null,decodedBuffer=null,decodedForPart=-1,playedSeconds=0,sourceStartedAt=0,sourceOffset=0,partDuration=0;
 let contentPart=0,sleepAt=0,savingAllowed=false,articleAudioExporting=false,articleExportToken=0,articleDownloadUrl=null,articleDownloadName='';
 let wakeSentinel=null,wakeRequestGeneration=0;
@@ -223,6 +225,49 @@ async function waitForAudioContext(token){
    return true;
  }finally{clearTimeout(timer);}
 }
+// A prerecorded Cedar waiting phrase provides immediate feedback without a
+// separate TTS request. It uses the Reader's independent volume/EQ.
+function preloadWaitCue(){
+ if(waitCueBytes)return Promise.resolve(waitCueBytes);
+ if(!waitCuePromise){
+   waitCuePromise=fetch(WAIT_CUE_PATH,{cache:'force-cache'}).then(async r=>{
+     if(!r.ok)throw new Error('Waiting clip unavailable');
+     const bytes=await r.arrayBuffer();
+     if(!bytes.byteLength||bytes.byteLength>256*1024)throw new Error('Invalid waiting clip');
+     waitCueBytes=bytes;return bytes;
+   }).catch(()=>null).finally(()=>{waitCuePromise=null;});
+ }
+ return waitCuePromise;
+}
+function stopWaitCue(){
+ waitCueGeneration++;
+ clearTimeout(waitCueTimer);waitCueTimer=null;
+ if(waitCueSource){
+   const source=waitCueSource;waitCueSource=null;source.onended=null;
+   try{source.stop(0);}catch(_){}
+   try{source.disconnect();}catch(_){}
+ }
+}
+function scheduleWaitCue(token){
+ stopWaitCue();
+ const generation=waitCueGeneration;
+ waitCueTimer=setTimeout(async()=>{
+   waitCueTimer=null;
+   const stillWaiting=()=>generation===waitCueGeneration&&token===runToken&&playing&&!paused&&!audioStarted&&!sourceNode&&audioCtx?.state==='running';
+   if(!stillWaiting())return;
+   try{
+     const bytes=waitCueBytes||await preloadWaitCue();
+     if(!bytes||!stillWaiting())return;
+     const ctx=audioCtx,buffer=await ctx.decodeAudioData(bytes.slice(0));
+     if(!stillWaiting()||ctx!==audioCtx||!Number.isFinite(buffer.duration)||buffer.duration<=0)return;
+     const source=ctx.createBufferSource();
+     waitCueSource=source;source.buffer=buffer;source.connect(bassNode||gainNode||ctx.destination);
+     source.onended=()=>{if(waitCueSource===source)waitCueSource=null;try{source.disconnect();}catch(_){}};
+     source.start(0);
+     status('One moment while your narration audio is prepared…');
+   }catch(_){/* A missing or blocked cue must not prevent the actual narration. */}
+ },1500);
+}
 function stopNeuralSource(){
  if(sourceNode){
   try{sourceNode.onended=null;sourceNode.stop(0)}catch(_){}
@@ -260,6 +305,7 @@ async function playDecodedAudio(buffer,token){
      playedSeconds=buffer.duration;
      settle('ended');showPosition();
    };
+   stopWaitCue();
    source.start(0,offset);
    const startedAt=Date.now();
    let lastClock=ctx.currentTime,lastAdvance=startedAt;
@@ -413,7 +459,7 @@ function paint(){
 }
 function hardStop(message){
  saveCheckpoint();
- runToken++;playing=false;paused=false;loopActive=false;audioStarted=false;
+ runToken++;playing=false;paused=false;loopActive=false;audioStarted=false;stopWaitCue();
  releaseScreenWake();
  // Store the playback location BEFORE stopping the WebAudio source.
  playedSeconds=currentTime();
@@ -478,6 +524,7 @@ async function runReader(){
  holdScreenWake();
  updateTransport();
  status('Preparing narration…');
+ scheduleWaitCue(token);
  while(token===runToken&&playing&&idx<chunks.length){
   try{
    const finished=await neural(chunks[idx],token);
@@ -503,7 +550,7 @@ async function runReader(){
    saveCheckpoint();break;
   }
  }
- if(token===runToken)loopActive=false;
+ if(token===runToken){stopWaitCue();loopActive=false;}
 }
 function pause(){
  if(!playing)return;
@@ -607,6 +654,7 @@ function renderReportButtons(){
 }
 
 async function init(){
+ preloadWaitCue();
  const booksUnlocked=readStorage(REG)==='registered';
  // The Gravity Report is public to listen to. Book titles retain the registration gate.
  $('reader-gate').hidden=booksUnlocked;
