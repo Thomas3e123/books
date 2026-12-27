@@ -1450,7 +1450,7 @@
     },
     {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "55a70440ec8f1b78e9dcdcbe61d0d0df4b75d76c60b30f1668c96d0bcb64a1e4"
+      "sha256": "c3a1deaee87377fb1754b44fa07a1fe47a9c57abf0569927e96d3a0879c7b7f9"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -2122,7 +2122,7 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "2c31b205363f2bfc81c4811ed638bea09806acc5bb0a490e6ecafb8f33c0e873"
+      "sha256": "97d653c7227f6322e788c092163c52bbb10375dc687fc3f6649c3361335daa34"
     },
     {
       "path": "site/books.html",
@@ -2926,7 +2926,7 @@
     },
     {
       "path": "functions/gravity-tts/voice-auth.cjs",
-      "sha256": "b685b645de2415a67b8a60d85c58126fc4c196bcb7c168c7e26585b04276c983"
+      "sha256": "ce7ff21db1a0e1176e53e241fd9a069e0f46cf153b93442c382b9c2e409448a0"
     },
     {
       "path": "functions/handbook-creator/index.mjs",
