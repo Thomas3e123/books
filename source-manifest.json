@@ -1450,7 +1450,7 @@
     },
     {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "55a70440ec8f1b78e9dcdcbe61d0d0df4b75d76c60b30f1668c96d0bcb64a1e4"
+      "sha256": "32569134b46187df2e56eff3abf30f1066af39c986832f093b481e019b849859"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -2122,7 +2122,7 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "2c31b205363f2bfc81c4811ed638bea09806acc5bb0a490e6ecafb8f33c0e873"
+      "sha256": "dcfdd4dd0f450ca89382af84bc7de99ca45b8975ecd179d123072c27607f9693"
     },
     {
       "path": "site/books.html",
@@ -2918,11 +2918,11 @@
     },
     {
       "path": "functions/gravity-tts/core.cjs",
-      "sha256": "c5c4064f2d9d72e9921ace8756e503b628083f8b93a96f694f03df1bcae438aa"
+      "sha256": "a60f535977e89dfa9a19416fc420c9c01c52c9ebf331f608dd66776c665276a8"
     },
     {
       "path": "functions/gravity-tts/gravity-tts.mjs",
-      "sha256": "b6ecbcf2fced625a0ebc0ae0695e31f3c398e1f7c622df02eb31b7b583313753"
+      "sha256": "9c6639a980ead979e6d7c46662685b673cfb40b292c0b93a824030bb0e4a1404"
     },
     {
       "path": "functions/gravity-tts/voice-auth.cjs",
