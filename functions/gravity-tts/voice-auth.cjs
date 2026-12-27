@@ -78,6 +78,23 @@ function chunkText(text,max=2200){
   return out.flatMap(part=>{const pieces=[];while(part.length>max){let cut=part.lastIndexOf(' ',max);if(cut<1)cut=max;pieces.push(part.slice(0,cut));part=part.slice(cut).trimStart()}if(part)pieces.push(part);return pieces});
 }
 
+// Keep the original section boundaries except its first, which is split at a
+// clean sentence or word boundary. Existing checkpoints can stay on v2 layout.
+function splitOpeningParts(parts){
+ const first=parts[0]||'';
+ if(first.length<=650)return parts.slice();
+ const opening=first.slice(0,650);
+ let cut=0;
+ for(const match of opening.matchAll(/[.!?]["'”’)]*\s+|\n\n/g)){
+   const end=match.index+match[0].length;
+   if(end>=400)cut=end;
+ }
+ if(!cut){const space=opening.lastIndexOf(' ');cut=space>=400?space:650;}
+ // Word breaks are normally available; do not split a long unbroken token.
+ if(cut===650&&/\S/.test(first[649]||'')&&/\S/.test(first[650]||''))return parts.slice();
+ const a=first.slice(0,cut).trim(),b=first.slice(cut).trim();
+ return a&&b?[a,b,...parts.slice(1)]:parts.slice();
+}
 function cleanText(text){return String(text||'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1')}
 function speechParts(text){
  let rest=cleanText(text).replace(/\s+/g,' ').trim().slice(0,2800),out=[];
@@ -147,8 +164,12 @@ async function authorizeReader(source,text,event){
    if(Number(r.headers.get('content-length')||0)>1500000)return false;
    const raw=await r.text();if(Buffer.byteLength(raw,'utf8')>1500000)return false;
    const main=isReport?0:mainContentOffset(raw);
-   const parts=main>0?[...chunkText(raw.slice(0,main)),...chunkText(raw.slice(main))]:chunkText(raw);
-   return parts.some(part=>part.trim()===text);
+   const front=main>0?chunkText(raw.slice(0,main)):[];
+   const body=main>0?chunkText(raw.slice(main)):chunkText(raw);
+   // Accept only exact legacy or deterministic fast-opening sections from
+   // the verified book/article. Never an arbitrary substring.
+   const allowed=[...front,...body,...splitOpeningParts(front),...splitOpeningParts(body)];
+   return allowed.some(part=>part.trim()===text);
  }catch{return false}
 }
 async function authorizeOfficial(body,text,key,event){
@@ -156,4 +177,4 @@ async function authorizeOfficial(body,text,key,event){
  if(checkSpeechToken(body.speechToken,text,key))return true;
  return authorizeReader(body.readerSource,text,event);
 }
-module.exports={trustedOrigin,issueSpeechToken,checkSpeechToken,validGuideRequest,authorizeOfficial,TEST,speechParts,chunkText,mainContentOffset};
+module.exports={trustedOrigin,issueSpeechToken,checkSpeechToken,validGuideRequest,authorizeOfficial,TEST,speechParts,chunkText,mainContentOffset,splitOpeningParts};
