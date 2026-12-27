@@ -21,7 +21,7 @@ function setup(){
   close(){this.state='closed';return Promise.resolve();}
   decodeAudioData(){return Promise.resolve({duration:20});}
  }
- const sandbox={console:{warn(){}},navigator:{},document:{getElementById:elem,addEventListener(){},hidden:false},window:{AudioContext:Context,addEventListener(){}},location:{origin:'https://example.test'},localStorage:{getItem(){return null;},setItem(){}},crypto:require('node:crypto').webcrypto,TextEncoder,Request,Response,Blob,AbortController,Date:class extends Date{static now(){return timestamp;}},setInterval(fn){let x=next++;intervals.set(x,fn);return x;},clearInterval(x){intervals.delete(x);},setTimeout(fn,delay){let x=next++;timeouts.set(x,{fn,delay});return x;},clearTimeout(x){timeouts.delete(x);},fetch(url){if(url==='/assets/audio/gravity-ack/cedar-01.mp3'){cueFetches++;return Promise.resolve(new Response(new Uint8Array([1,2,3]),{headers:{'content-type':'audio/mpeg'}}));}fetches++;return new Promise(resolve=>{resolver=resolve;});}};
+ const sandbox={console:{warn(){}},navigator:{},document:{getElementById:elem,addEventListener(){},hidden:false},window:{AudioContext:Context,addEventListener(){}},location:{origin:'https://example.test'},localStorage:{getItem(){return null;},setItem(){}},crypto:require('node:crypto').webcrypto,atob,TextEncoder,Request,Response,Blob,AbortController,Date:class extends Date{static now(){return timestamp;}},setInterval(fn){let x=next++;intervals.set(x,fn);return x;},clearInterval(x){intervals.delete(x);},setTimeout(fn,delay){let x=next++;timeouts.set(x,{fn,delay});return x;},clearTimeout(x){timeouts.delete(x);},fetch(url){if(url==='/assets/audio/gravity-reader-wait.b64'){cueFetches++;return Promise.resolve(new Response('AQID',{headers:{'content-type':'text/plain'}}));}fetches++;return new Promise(resolve=>{resolver=resolve;});}};
  vm.runInNewContext(src,sandbox);sandbox.reader.setup();
  const drain=()=>new Promise(resolve=>setImmediate(resolve));
  async function until(pred){for(let i=0;i<200;i++){if(pred())return;await new Promise(resolve=>setTimeout(resolve,1));}throw Error('condition not reached');}
@@ -61,7 +61,7 @@ test('a slow request plays one local wait cue without affecting narration positi
  const t=setup();const run=t.reader.runReader();await t.until(()=>t.fetches===1);
  t.fireCue();await t.until(()=>t.reader.state.waitCueSource);
  assert.equal(t.cueFetches,1);assert.equal(t.fetches,1);assert.equal(t.reader.state.audioStarted,false);
- assert.match(t.elem('reader-status').textContent,/One moment/);
+ assert.equal(t.elem('reader-status').textContent,'One moment while I locate your audio.');
  t.advance(1.5);assert.equal(t.reader.state.playedSeconds,0);
  t.provide();await t.until(()=>t.reader.state.sourceNode);
  assert.equal(t.reader.state.waitCueSource,null);assert.equal(t.fetches,1);
