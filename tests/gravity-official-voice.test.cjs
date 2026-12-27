@@ -89,3 +89,21 @@ test('Ask Gravity issues a token for its own answer, never source-mode or arbitr
   assert.equal((await (await ask({question:'Read this',mode:'source',context:'Visitor text'})).json()).speechToken,undefined);
  }finally{global.fetch=before;if(oldH===undefined)delete process.env.HEYGEN_API_KEY;else process.env.HEYGEN_API_KEY=oldH;if(oldO===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=oldO}
 });
+
+test('Reader only permits deterministic short opening sections or full legacy parts',async()=>{
+ const before=global.fetch;
+ const canonical=('Review your standards before a shift. '.repeat(29)).trim();
+ const original=auth.chunkText(canonical),parts=auth.splitOpeningParts(original);
+ const event={url:route,headers:{}};let calls=0;
+ global.fetch=async(url)=>{calls++;assert.equal(String(url),host+'/gravity-report/reader-text?slug=sample');return new Response(canonical,{headers:{'content-type':'text/plain'}})};
+ try{
+   const permit=text=>auth.authorizeOfficial({readerSource:'gravity-report-sample'},text,fakeKey,event);
+   assert.equal(parts.length,2);
+   assert.equal(await permit(original[0]),true);
+   assert.equal(await permit(parts[0]),true);
+   assert.equal(await permit(parts[1]),true);
+   assert.equal(await permit(parts[0].slice(8)),false);
+   assert.equal(await auth.authorizeOfficial({readerSource:'quiet-gravity'},parts[0],fakeKey,event),false);
+   assert.equal(calls,4);
+ }finally{global.fetch=before}
+});
