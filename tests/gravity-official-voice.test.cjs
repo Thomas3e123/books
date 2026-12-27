@@ -107,3 +107,18 @@ test('Reader only permits deterministic short opening sections or full legacy pa
    assert.equal(calls,4);
  }finally{global.fetch=before}
 });
+
+test('v2 deterministic opening and bridge remain authorization-bound to verified content',async()=>{
+ const before=global.fetch;
+ const canonical=('Review your standards before arriving for your scheduled shift. '.repeat(29)).trim();
+ const original=auth.chunkText(canonical),parts=auth.splitFastOpeningParts(original);
+ const event={url:route,headers:{}};
+ global.fetch=async()=>new Response(canonical,{headers:{'content-type':'text/plain'}});
+ try{
+  const permit=text=>auth.authorizeOfficial({readerSource:'gravity-report-sample'},text,fakeKey,event);
+  assert.equal(parts.length,3);
+  for(const part of parts)assert.equal(await permit(part),true);
+  assert.equal(await permit(parts[0].slice(8)),false);
+  assert.equal(await auth.authorizeOfficial({readerSource:'quiet-gravity'},parts[0],fakeKey,event),false);
+ }finally{global.fetch=before}
+});

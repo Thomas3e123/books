@@ -56,9 +56,10 @@ async function checkContinuity(browser,host,continuous){
  await page.locator('#reader-book').selectOption('quiet-gravity');
  await page.waitForFunction(()=>/Ready|Front matter skipped/.test(document.getElementById('reader-status').textContent),{timeout:12000});
  const parts=await page.locator('#reader-part').innerText();
- assert.match(parts,/of 2$/,'Synthetic two-part book did not split');
+ const count=Number(parts.match(/of (\d+)$/)?.[1]);
+ assert.ok(count>=3,'Synthetic book did not use fast opening');
  await page.locator('#reader-play').click();
- await page.waitForFunction(c=>/End of book|Part completed|Neural voice is unavailable/.test(document.getElementById('reader-status').textContent),null,{timeout:20000});
+ await page.waitForFunction(c=>/End of book|Part completed|Neural voice is unavailable/.test(document.getElementById('reader-status').textContent),null,{timeout:30000});
  const result=await page.evaluate(()=>({
    part:document.getElementById('reader-part').textContent,
    status:document.getElementById('reader-status').textContent,
@@ -66,10 +67,10 @@ async function checkContinuity(browser,host,continuous){
    pauseDisabled:document.getElementById('reader-pause').disabled,
    saved:JSON.parse(localStorage.getItem('gravity_reader_checkpoint_v2_quiet-gravity'))
  }));
- assert.equal(result.part,'Part 2 of 2','Did not advance to second part');
+ assert.equal(result.part,`Part ${continuous?count:2} of ${count}`,'Did not advance as expected');
  assert.equal(result.play,'Play','Player must return to Play state');
  assert.equal(result.pauseDisabled,true,'Pause must be disabled after natural stop');
- assert.equal(calls,continuous?2:1,'Expected '+(continuous?2:1)+' narrated part(s)');
+ assert.equal(calls,continuous?count:1,'Expected '+(continuous?count:1)+' narrated part(s)');
  assert.match(result.status,continuous?/End of book/:/Part completed/);
  assert.deepEqual(pageErrors,[]);
  console.log('READER CONTINUITY PASS '+JSON.stringify({host,continuous,calls,parts,result}));

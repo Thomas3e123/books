@@ -47,8 +47,10 @@ async function check(browser,host){
  await page.locator('#reader-eq-reset').click();
  prefs=await page.evaluate(()=>JSON.parse(localStorage.getItem('gravity_reader_preferences_v2')));
  assert.deepEqual([prefs.volume,prefs.bass,prefs.treble],[25,0,0],'EQ reset must not affect independent volume');
+ const playStartedAt=Date.now();
  await page.locator('#reader-play').click();
- await page.waitForFunction(()=>!document.getElementById('reader-seek').disabled,{timeout:15000});
+ await page.waitForFunction(()=>document.getElementById('reader-play').textContent==='Playing…',null,{timeout:15000});
+ const mockedFirstAudioMs=Date.now()-playStartedAt;
  assert.equal(await page.locator('#reader-play').innerText(),'Playing…','Play must not transform into a second Pause button');
  assert.equal(await page.locator('#reader-play').isDisabled(),true,'Play is inactive during playback; dedicated Pause is used');
  assert.equal(await page.locator('#reader-pause').isEnabled(),true,'Dedicated Pause must be enabled during playback');
@@ -61,6 +63,7 @@ async function check(browser,host){
  assert.ok(checkpoint.seconds>=.2,'Checkpoint missing precise seconds');
  awake=await page.evaluate(()=>window.__wake);assert.ok(awake.releases>=1,'Wake lock not released on Pause');
  await page.locator('#reader-play').click();
+ await page.waitForFunction(()=>document.getElementById('reader-play').textContent==='Playing…',null,{timeout:15000});
  assert.equal(await page.locator('#reader-play').innerText(),'Playing…');
  await page.waitForTimeout(800);
  awake=await page.evaluate(()=>window.__wake);assert.ok(awake.requests>=2,'Wake lock not re-requested on Resume');
@@ -79,7 +82,7 @@ async function check(browser,host){
  const restored=await page.evaluate(()=>({selected:document.getElementById('reader-book').value,status:document.getElementById('reader-status').textContent,display:document.getElementById('reader-time').textContent,skip:document.getElementById('reader-skip-front').checked,awake:document.getElementById('reader-keep-awake').checked,volume:document.getElementById('reader-volume').value}));
  assert.equal(restored.volume,'25');assert.equal(restored.awake,false);
  assert.ok(errors.length===0,'Page errors: '+errors.join('|'));
- console.log('READER TRANSPORT PASS '+JSON.stringify({host,beginning,checkpoint,restored,wakeRequests:awake.requests,wakeReleases:awake.releases,mockedTTSCalls:calls,errors}));
+ console.log('READER TRANSPORT PASS '+JSON.stringify({host,beginning,checkpoint,restored,wakeRequests:awake.requests,wakeReleases:awake.releases,mockedTTSCalls:calls,mockedFirstAudioMs,errors}));
  await ctx.close();
 }
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']});

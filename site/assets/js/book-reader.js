@@ -13,7 +13,7 @@ let waitCuePromise=null,waitCueBytes=null,waitCueTimer=null,waitCueSource=null,w
 const WAIT_CUE_PATH='/assets/audio/gravity-reader-wait.b64';
 const WAIT_CUE_TEXT='One moment while I locate your audio.';
 let gainNode=null,bassNode=null,trebleNode=null,decodedBuffer=null,decodedForPart=-1,playedSeconds=0,sourceStartedAt=0,sourceOffset=0,partDuration=0;
-let currentLayout='legacy-v2',openingSplitIndices=new Set(),nextPrep=null;
+let currentLayout='legacy-v2',baseFront=[],baseBody=[],nextPrep=null;
 let contentPart=0,sleepAt=0,savingAllowed=false,articleAudioExporting=false,articleExportToken=0,articleDownloadUrl=null,articleDownloadName='';
 let wakeSentinel=null,wakeRequestGeneration=0;
 const LASTBOOK='gravity_reader_last_book_v2', PREFS='gravity_reader_preferences_v2';
@@ -197,7 +197,46 @@ function splitOpeningParts(parts){
  const a=first.slice(0,cut).trim(),b=first.slice(cut).trim();
  return a&&b?[a,b,...parts.slice(1)]:parts.slice();
 }
-function readerLayout(saved){return !saved||saved.layout==='fast-opening-v1'?'fast-opening-v1':'legacy-v2';}
+// v2 starts with at most two sentences / 200 characters, followed by a
+// short bridge. That gives the next prefetch time before the long regular parts.
+// Keep this deterministic algorithm identical in the Reader and voice auth.
+function splitFastOpeningParts(parts){
+ const first=parts[0]||'';
+ if(!first)return parts.slice();
+ function boundary(text,limit,maxSentences){
+   const window=text.slice(0,limit+1);
+   let cut=0,count=0;
+   for(const match of window.matchAll(/[.!?]["'”’)]*(?=\s|$)/g)){
+     const end=match.index+match[0].length;
+     if(end>limit)break;
+     cut=end;
+     if(++count===maxSentences)break;
+   }
+   if(cut)return cut;
+   const space=window.lastIndexOf(' ',limit);
+   return space>0?space:limit;
+ }
+ const cut=first.length<=200?first.length:boundary(first,200,2);
+ const opening=first.slice(0,cut).trim();
+ let rest=first.slice(cut).trim(),tail=parts.slice(1);
+ // A naturally short title/heading may already be its own part. Split the
+ // following long part too, so the very short opener has a manageable bridge.
+ if(!rest){rest=tail.shift()||'';}
+ if(!rest)return [opening,...tail];
+ if(rest.length<=500)return [opening,rest,...tail];
+ const bridgeCut=boundary(rest,500,Infinity);
+ return [opening,rest.slice(0,bridgeCut).trim(),rest.slice(bridgeCut).trim(),...tail].filter(Boolean);
+}
+function readerLayout(saved){
+ if(!saved||saved.layout==='fast-opening-v2')return 'fast-opening-v2';
+ return saved.layout==='fast-opening-v1'?'fast-opening-v1':'legacy-v2';
+}
+function useReaderLayout(layout){
+ currentLayout=layout;
+ const split=layout==='fast-opening-v2'?splitFastOpeningParts:layout==='fast-opening-v1'?splitOpeningParts:parts=>parts.slice();
+ const front=split(baseFront),body=split(baseBody);
+ chunks=[...front,...body];contentPart=front.length;
+}
 
 async function hash(s){
   const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
@@ -342,6 +381,7 @@ async function playDecodedAudio(buffer,token){
        if(!audioStarted){
          audioStarted=true;updateTransport();
          status('Reading with '+(voiceNames[$('reader-voice').value]||voiceNames.gravity)+' AI-generated voice.');
+          maybePrepareNextPart();
        }
      }else if(now-lastAdvance>=5000){
        playedSeconds=currentTime();
@@ -384,10 +424,10 @@ async function getNarrationBlob(text,voice,speed,readerSource){
  pendingNarration.set(pendingKey,pending);
  try{const value=await pending;lastNarration={key:pendingKey,value};return value;}finally{if(pendingNarration.get(pendingKey)===pending)pendingNarration.delete(pendingKey);}
 }
-function maybePrepareOpeningRemainder(){
- if(!playing||!audioStarted||!$('reader-continuous')?.checked||!openingSplitIndices.has(idx)||idx+1>=chunks.length||nextPrep)return;
- const position=currentTime();
- if(position<2||!partDuration||partDuration-position>32)return;
+function maybePrepareNextPart(){
+ if(!playing||!audioStarted||!$('reader-continuous')?.checked||idx+1>=chunks.length||nextPrep)return;
+ // Start when actual playback is confirmed, not just near the end. Existing
+ // hardStop/runToken invalidation prevents stale work from reaching playback.
  const token=runToken,part=idx+1,readerSource=current,voice=$('reader-voice').value,speed=Number($('reader-speed').value)||.98;
  const promise=getNarrationBlob(chunks[part],voice,speed,readerSource);
  // A failed prefetch is reported when that part is reached. Never silently
@@ -515,7 +555,7 @@ async function loadBook(id){
  if(articleDownloadUrl){URL.revokeObjectURL(articleDownloadUrl);articleDownloadUrl=null;articleDownloadName='';}
  hardStop();
  const token=++loadToken;
- savingAllowed=false;current=id;chunks=[];idx=0;playedSeconds=0;partDuration=0;contentPart=0;decodedBuffer=null;decodedForPart=-1;
+ savingAllowed=false;current=id;chunks=[];baseFront=[];baseBody=[];idx=0;playedSeconds=0;partDuration=0;contentPart=0;decodedBuffer=null;decodedForPart=-1;
  paint();
  const book=catalog.find(x=>x.id===id);
  if(!book){status('Choose a book to begin.');return;}
@@ -535,17 +575,10 @@ async function loadBook(id){
  }
  let text=await r.text();if(token!==loadToken)return;
  const mainStart=book.kind==='report'?0:mainContentOffset(text);
- let front=mainStart>0?chunkText(text.slice(0,mainStart)):[];
- let body=mainStart>0?chunkText(text.slice(mainStart)):chunkText(text);
+ baseFront=mainStart>0?chunkText(text.slice(0,mainStart)):[];
+ baseBody=mainStart>0?chunkText(text.slice(mainStart)):chunkText(text);
  const saved=readCheckpoint(id);
- currentLayout=readerLayout(saved);openingSplitIndices=new Set();
- if(currentLayout==='fast-opening-v1'){
-   const shortFront=splitOpeningParts(front),shortBody=splitOpeningParts(body);
-   if(shortFront.length>front.length)openingSplitIndices.add(0);
-   if(shortBody.length>body.length)openingSplitIndices.add(shortFront.length);
-   front=shortFront;body=shortBody;
- }
- chunks=[...front,...body];contentPart=front.length;
+ useReaderLayout(readerLayout(saved));
  if(!chunks.length){status('This book has no readable text.');return;}
  if(saved){
    idx=Math.max(0,Math.min(chunks.length-1,Number(saved.part)||0));
@@ -639,7 +672,7 @@ function tick(){
    if(sleepAt&&Date.now()>=sleepAt){
      sleepAt=0;if($('reader-sleep'))$('reader-sleep').value='0';
      hardStop('Sleep timer finished. Your place has been saved.');
-   }else maybePrepareOpeningRemainder();
+   }else maybePrepareNextPart();
  }
 }
 setInterval(tick,1000);
@@ -795,8 +828,13 @@ async function init(){
  $('reader-restart-part').onclick=()=>seekWithinPart(0);
  $('reader-start-over').onclick=()=>{
    if(!chunks.length)return;
+   const wasPlaying=playing;
+   hardStop();
+   // Start Over explicitly resets progress, so adopting v2 cannot shift a saved position.
+   useReaderLayout('fast-opening-v2');
    const shouldSkip=$('reader-skip-front').checked&&contentPart>0;
-   jumpPart(shouldSkip?contentPart:0);
+   applyPart(shouldSkip?contentPart:0);
+   if(wasPlaying)runReader();
    status(shouldSkip?'Started over after front matter. Press Play.':'Started book over. Press Play.');
  };
  $('reader-prev').onclick=()=>{if(idx>0)jumpPart(idx-1);};

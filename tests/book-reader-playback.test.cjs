@@ -5,7 +5,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
 const file=process.env.READER_JS||path.join(__dirname,'../site/assets/js/book-reader.js');
-const src=fs.readFileSync(file,'utf8').replace('if(document.readyState===\'loading\')document.addEventListener(\'DOMContentLoaded\',init);else init();',`globalThis.reader={splitOpeningParts,readerLayout,enableFastOpening(){currentLayout="fast-opening-v1";openingSplitIndices=new Set([0]);},runReader,hardStop,pause,resume,neural,playDecodedAudio,setup(){chunks=['Example narration','Second part'];current='test';idx=0;},get state(){return {playing,paused,audioStarted,loopActive,playedSeconds,sourceNode,waitCueSource,nextPrep,idx};}};`);
+const src=fs.readFileSync(file,'utf8').replace('if(document.readyState===\'loading\')document.addEventListener(\'DOMContentLoaded\',init);else init();',`globalThis.reader={splitOpeningParts,splitFastOpeningParts,readerLayout,enableFastOpening(){currentLayout="fast-opening-v1";},runReader,hardStop,pause,resume,neural,playDecodedAudio,setup(parts=['Example narration','Second part']){chunks=parts;current='test';idx=0;},get state(){return {playing,paused,audioStarted,loopActive,playedSeconds,sourceNode,waitCueSource,nextPrep,idx};}};`);
 function setup(){
  const el=new Map();
  const elem=k=>{if(!el.has(k))el.set(k,{value:k==='reader-voice'?'gravity':k==='reader-speed'?'.98':k==='reader-volume'?'100':'0',checked:false,textContent:'',setAttribute(){},matches(){return false;}});return el.get(k);};
@@ -85,11 +85,12 @@ test('short opening matches server version, preserves all text and legacy progre
  assert.ok(client[0].length<=650&&client[0].length>=400);
  assert.equal(client.slice(0,2).join(' '),text);
  assert.equal(client[2],original[1]);
- assert.equal(t.reader.readerLayout(null),'fast-opening-v1');
+ assert.equal(t.reader.readerLayout(null),'fast-opening-v2');
+ assert.equal(t.reader.readerLayout({layout:'fast-opening-v2',part:2}),'fast-opening-v2');
  assert.equal(t.reader.readerLayout({part:3,seconds:39}),'legacy-v2');
  assert.equal(t.reader.readerLayout({layout:'fast-opening-v1',part:2}),'fast-opening-v1');
 });
-test('continuous fast opening prepares the remainder only once during actual playback',async()=>{
+test('continuous playback prefetches exactly one part during actual playback',async()=>{
  const t=setup();t.reader.enableFastOpening();t.elem('reader-continuous').checked=true;
  const run=t.reader.runReader();await t.until(()=>t.fetches===1);
  assert.equal(t.reader.state.nextPrep,null);
@@ -101,10 +102,42 @@ test('continuous fast opening prepares the remainder only once during actual pla
  assert.equal(t.fetches,2);t.advance(.2);assert.equal(t.reader.state.audioStarted,true);
  t.reader.hardStop();await run;
 });
-test('fast opening does not prepare the remainder when continuous play is off',async()=>{
+test('no prefetch when continuous play is off',async()=>{
  const t=setup();t.reader.enableFastOpening();
  const run=t.reader.runReader();await t.until(()=>t.fetches===1);t.provide();
  await t.until(()=>t.reader.state.sourceNode);t.advance(.2);t.advance(4);
  assert.equal(t.fetches,1);assert.equal(t.reader.state.nextPrep,null);
+ t.reader.hardStop();await run;
+});
+
+test('v2 opening and bridge match the server exactly, preserve text and old layouts',()=>{
+ const t=setup(),auth=require('../functions/gravity-tts/voice-auth.cjs');
+ const text='Review your standards before arriving for your scheduled shift. '.repeat(28).trim();
+ const original=[text,'Later part'];
+ const client=Array.from(t.reader.splitFastOpeningParts(original)),server=auth.splitFastOpeningParts(original);
+ assert.deepEqual(client,server);
+ assert.ok(client[0].length>=100&&client[0].length<=200);
+ assert.ok(client[1].length<=500);
+ assert.equal(client.slice(0,3).join(' '),text);
+ assert.equal(client[3],original[1]);
+ assert.deepEqual(Array.from(t.reader.splitFastOpeningParts(['Short.'])),['Short.']);
+ const shortFirst=['Short.',text,'Later part'];
+ const bridged=Array.from(t.reader.splitFastOpeningParts(shortFirst));
+ assert.deepEqual(bridged,auth.splitFastOpeningParts(shortFirst));
+ assert.equal(bridged[0],'Short.');assert.ok(bridged[1].length<=500);
+ assert.equal(bridged.slice(1,3).join(' '),text);
+});
+test('prefetch continues throughout a legacy book without buying ahead of one section',async()=>{
+ const t=setup();t.reader.setup(['first narration','second narration','third narration']);
+ t.elem('reader-continuous').checked=true;
+ const run=t.reader.runReader();await t.until(()=>t.fetches===1);
+ t.provide();await t.until(()=>t.reader.state.sourceNode);t.advance(.2);
+ await t.until(()=>t.fetches===2);t.advance(4);assert.equal(t.fetches,2);
+ t.provide();await t.drain();await t.drain();
+ t.reader.state.sourceNode.onended();await t.until(()=>t.reader.state.idx===1&&t.reader.state.sourceNode);
+ t.advance(.2);await t.until(()=>t.fetches===3);assert.equal(t.reader.state.nextPrep.part,2);
+ t.provide();await t.drain();await t.drain();
+ t.reader.state.sourceNode.onended();await t.until(()=>t.reader.state.idx===2&&t.reader.state.sourceNode);
+ t.advance(.2);assert.equal(t.fetches,3);assert.equal(t.reader.state.nextPrep,null);
  t.reader.hardStop();await run;
 });

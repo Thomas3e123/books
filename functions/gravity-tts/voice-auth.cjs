@@ -95,6 +95,36 @@ function splitOpeningParts(parts){
  const a=first.slice(0,cut).trim(),b=first.slice(cut).trim();
  return a&&b?[a,b,...parts.slice(1)]:parts.slice();
 }
+// v2 starts with at most two sentences / 200 characters, followed by a
+// short bridge. That gives the next prefetch time before the long regular parts.
+// Keep this deterministic algorithm identical in the Reader and voice auth.
+function splitFastOpeningParts(parts){
+ const first=parts[0]||'';
+ if(!first)return parts.slice();
+ function boundary(text,limit,maxSentences){
+   const window=text.slice(0,limit+1);
+   let cut=0,count=0;
+   for(const match of window.matchAll(/[.!?]["'”’)]*(?=\s|$)/g)){
+     const end=match.index+match[0].length;
+     if(end>limit)break;
+     cut=end;
+     if(++count===maxSentences)break;
+   }
+   if(cut)return cut;
+   const space=window.lastIndexOf(' ',limit);
+   return space>0?space:limit;
+ }
+ const cut=first.length<=200?first.length:boundary(first,200,2);
+ const opening=first.slice(0,cut).trim();
+ let rest=first.slice(cut).trim(),tail=parts.slice(1);
+ // A naturally short title/heading may already be its own part. Split the
+ // following long part too, so the very short opener has a manageable bridge.
+ if(!rest){rest=tail.shift()||'';}
+ if(!rest)return [opening,...tail];
+ if(rest.length<=500)return [opening,rest,...tail];
+ const bridgeCut=boundary(rest,500,Infinity);
+ return [opening,rest.slice(0,bridgeCut).trim(),rest.slice(bridgeCut).trim(),...tail].filter(Boolean);
+}
 function cleanText(text){return String(text||'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1')}
 function speechParts(text){
  let rest=cleanText(text).replace(/\s+/g,' ').trim().slice(0,2800),out=[];
@@ -168,7 +198,7 @@ async function authorizeReader(source,text,event){
    const body=main>0?chunkText(raw.slice(main)):chunkText(raw);
    // Accept only exact legacy or deterministic fast-opening sections from
    // the verified book/article. Never an arbitrary substring.
-   const allowed=[...front,...body,...splitOpeningParts(front),...splitOpeningParts(body)];
+   const allowed=[...front,...body,...splitOpeningParts(front),...splitOpeningParts(body),...splitFastOpeningParts(front),...splitFastOpeningParts(body)];
    return allowed.some(part=>part.trim()===text);
  }catch{return false}
 }
@@ -177,4 +207,4 @@ async function authorizeOfficial(body,text,key,event){
  if(checkSpeechToken(body.speechToken,text,key))return true;
  return authorizeReader(body.readerSource,text,event);
 }
-module.exports={trustedOrigin,issueSpeechToken,checkSpeechToken,validGuideRequest,authorizeOfficial,TEST,speechParts,chunkText,mainContentOffset,splitOpeningParts};
+module.exports={trustedOrigin,issueSpeechToken,checkSpeechToken,validGuideRequest,authorizeOfficial,TEST,speechParts,chunkText,mainContentOffset,splitOpeningParts,splitFastOpeningParts};
