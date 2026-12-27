@@ -1450,7 +1450,7 @@
     },
     {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "0dac7e4200e17e860827d3662feef434d5fa34c2f6b67f1a420ad944e7602a35"
+      "sha256": "55a70440ec8f1b78e9dcdcbe61d0d0df4b75d76c60b30f1668c96d0bcb64a1e4"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -2122,7 +2122,7 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "b5e376a5e2e8d347889a764a2377999c77a972e8ff3d11fd0aa193208f9cdb28"
+      "sha256": "2c31b205363f2bfc81c4811ed638bea09806acc5bb0a490e6ecafb8f33c0e873"
     },
     {
       "path": "site/books.html",
