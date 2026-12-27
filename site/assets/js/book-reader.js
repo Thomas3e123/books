@@ -394,11 +394,47 @@ async function playDecodedAudio(buffer,token){
   }catch(err){settle('interrupted',err);}
  });
 }
+// A publisher-generated, text-hash-addressed opening costs no TTS credits on
+// Play. Use only the exact approved voice/speed/source/text; missing or stale
+// data falls back to the existing authenticated narration request.
+const openingRequests=new Map(),badOpenings=new Set();
+async function publishedOpening(text,voice,speed,readerSource){
+ const manifest=window.GRAVITY_READER_OPENINGS;
+ if(voice!=='gravity'||Number(speed)!==.98||manifest?.version!=='fast-opening-v2'||manifest.voice!==voice||manifest.speed!==.98||!/^gravity-report-[a-z0-9-]{1,120}$/.test(readerSource))return null;
+ const entries=manifest.entries?.[readerSource];if(!Array.isArray(entries))return null;
+ const textHash=await hash(String(text).trim());const entry=entries.find(x=>x.textHash===textHash&&/^[a-f0-9]{64}$/.test(x.audioHash)&&Number.isInteger(x.bytes)&&x.bytes>=1000&&x.bytes<=512*1024);
+ if(!entry)return null;
+ const key=readerSource+'/'+textHash+'.'+entry.audioHash.slice(0,16);
+ if(badOpenings.has(key))return null;
+ if(openingRequests.has(key))return openingRequests.get(key);
+ const promise=(async()=>{
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+   try{
+    const r=await fetch('/assets/audio/reader-openings/'+key+'.mp3',{cache:'force-cache',credentials:'same-origin',signal:controller.signal});
+    if(!r.ok||r.redirected||!/^audio\//i.test(r.headers.get('content-type')||''))return null;
+    const blob=await r.blob();if(blob.size!==entry.bytes)return null;
+    const bytes=await blob.arrayBuffer();const digest=await crypto.subtle.digest('SHA-256',bytes);
+    const actual=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    return actual===entry.audioHash?{blob,openingKey:key}:null;
+   }catch(_){return null;}finally{clearTimeout(timer);}
+ })();
+ openingRequests.set(key,promise);
+ // A small in-memory limit retains at most four short clips. The browser's
+ // ordinary static asset cache can still serve other previously visited clips.
+ while(openingRequests.size>4)openingRequests.delete(openingRequests.keys().next().value);
+ return promise;
+}
+function preloadPublishedOpening(){
+ if(!chunks[idx]||!current)return;
+ // Only an existing, verified static asset is requested; never speculate with TTS.
+ publishedOpening(chunks[idx],$('reader-voice')?.value,Number($('reader-speed')?.value)||.98,current).catch(()=>{});
+}
 async function getNarrationBlob(text,voice,speed,readerSource){
  const pendingKey=JSON.stringify([readerSource,voice,speed,text]);
  if(lastNarration?.key===pendingKey)return lastNarration.value;
  if(pendingNarration.has(pendingKey))return pendingNarration.get(pendingKey);
  const pending=(async()=>{
+   const opening=await publishedOpening(text,voice,speed,readerSource);if(opening)return opening;
    const key=await hash(voice+'|'+speed+'|'+text);
    const fake=new Request(location.origin+'/__gravity_voice_cache__/'+key+'.mp3');
    let cache=null;
@@ -445,13 +481,14 @@ async function neural(text,token){
    const voice=$('reader-voice').value,speed=Number($('reader-speed').value)||.98;
    const prepared=nextPrep&&nextPrep.token===token&&nextPrep.part===idx&&nextPrep.readerSource===current&&nextPrep.voice===voice&&nextPrep.speed===speed?nextPrep:null;
    if(prepared)nextPrep=null;
-   const {blob,cache,fake}=await (prepared?prepared.promise:getNarrationBlob(text,voice,speed,current));
+   const {blob,cache,fake,openingKey}=await (prepared?prepared.promise:getNarrationBlob(text,voice,speed,current));
    if(token!==runToken)return 'interrupted';
    const raw=await blob.arrayBuffer();
    if(token!==runToken)return 'interrupted';
    try{buffer=await audioCtx.decodeAudioData(raw.slice(0));}
    catch(error){
      if(lastNarration?.value.blob===blob)lastNarration=null;
+     if(openingKey){badOpenings.add(openingKey);openingRequests.delete(openingKey);}
      if(cache){try{await cache.delete(fake)}catch(_){}}
      throw new Error('Narration could not be decoded. Press Play to request it again');
    }
@@ -462,6 +499,7 @@ async function neural(text,token){
  return playDecodedAudio(buffer,token);
 }
 async function requestArticleAudio(text,voice,speed){
+ const opening=await publishedOpening(text,voice,speed,current);if(opening)return opening.blob;
  const key=await hash(voice+'|'+speed+'|'+text);
  const cacheRequest=new Request(location.origin+'/__gravity_voice_cache__/'+key+'.mp3');
  let blob=null,cache=null;
@@ -548,7 +586,7 @@ function applyPart(part,seconds=0){
  idx=Math.max(0,Math.min(chunks.length-1,part));
  playedSeconds=Math.max(0,Number(seconds)||0);partDuration=0;
  decodedBuffer=null;decodedForPart=-1;
- paint();saveCheckpoint();
+ paint();saveCheckpoint();preloadPublishedOpening();
 }
 async function loadBook(id){
  articleExportToken++;articleAudioExporting=false;
@@ -587,7 +625,7 @@ async function loadBook(id){
    idx=contentPart;playedSeconds=0;
  }else{idx=0;playedSeconds=0;}
  savingAllowed=true;
- paint();saveCheckpoint();
+ paint();saveCheckpoint();preloadPublishedOpening();
  const msg=saved?`Resumed at Part ${idx+1}, ${formatTime(playedSeconds)}. Press Play to continue.`:
   contentPart&&idx===contentPart?'Front matter skipped. Press Play for the book content.':'Ready. Press Play to begin.';
  status(msg);
@@ -790,11 +828,11 @@ async function init(){
  $('reader-voice').onchange=()=>{
    hardStop('Voice changed. Press Play to continue.');
    decodedBuffer=null;decodedForPart=-1;partDuration=0;
-   writeStorage(VKEY,$('reader-voice').value);storePrefs();window.dispatchEvent(new CustomEvent('gravity-voice-changed',{detail:$('reader-voice').value}));
+   writeStorage(VKEY,$('reader-voice').value);storePrefs();preloadPublishedOpening();window.dispatchEvent(new CustomEvent('gravity-voice-changed',{detail:$('reader-voice').value}));
  };
  $('reader-speed').onchange=()=>{
    hardStop('Speed changed. Press Play to continue.');
-   decodedBuffer=null;decodedForPart=-1;partDuration=0;storePrefs();
+   decodedBuffer=null;decodedForPart=-1;partDuration=0;storePrefs();preloadPublishedOpening();
  };
  $('reader-skip-front').onchange=storePrefs;
  $('reader-continuous').onchange=storePrefs;

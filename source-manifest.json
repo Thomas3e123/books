@@ -6,7 +6,7 @@
     },
     {
       "path": "site/_headers",
-      "sha256": "816fba9d0d966a52337864292896d7a1372abd3514192ade5adbf117d0f886fa"
+      "sha256": "e654c7b43d0d725a6cedd46035fd1b40ee663652eed3ac511167059c87480c31"
     },
     {
       "path": "site/_redirects",
@@ -343,6 +343,14 @@
     {
       "path": "site/assets/audio/gravity-reader-wait.b64",
       "sha256": "a666709de8c7899de353a14ee21a4867a535096852cdda122be84955230e95d8"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-last-table-and-the-lost-hour/5f55f1cf60f7c5c2c62b0df025fe96cc6cc831112a34964315a78b2dcc33b3a8.570bd960acc29b88.mp3",
+      "sha256": "570bd960acc29b88a764d13e06dece3cf4420e59554a0217a6937da1bb05f485"
+    },
+    {
+      "path": "site/assets/audio/reader-openings/gravity-report-the-last-table-and-the-lost-hour/95200b1e1d8ded9c1b2214f66fb5704aa1260b808b95212f80b146f3526976f6.4b2cc54fb8f21c9e.mp3",
+      "sha256": "4b2cc54fb8f21c9ef2f83570363b58d9bd22c6ab266ce8f53d70b02830264368"
     },
     {
       "path": "site/assets/css/book-reader.css",
@@ -1453,8 +1461,12 @@
       "sha256": "b0b37eb0a008087d9db1be023217d19d83a22e5fed25c1e0a223f0465a9168f2"
     },
     {
+      "path": "site/assets/js/book-reader-openings.js",
+      "sha256": "40aba480017d7ac17583c83c2b4773e3e21aea3ff9b1660493e5315251da6230"
+    },
+    {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "75481d5d65a7592850f0c3e7c1f7223984a2c135932dac12ae4c761b4fd7b4cf"
+      "sha256": "0fa5aa46fc2bac02993e3731d62276bb5ca50d1e286304b3bfe21a65d273f817"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -2126,7 +2138,7 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "1c6ca9cd1178de0aeafc523d2b638d055e897bfd15b1ca5fd52c45e5725667cc"
+      "sha256": "4c54a5ae65a8c2d9afdf969ac451f227ea8e4c914b1262d94b66934ac0455c34"
     },
     {
       "path": "site/books.html",
@@ -3078,7 +3090,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "e89f733ea3be1e3f1dba66d465e57a962866a163a8b72364fa5fd0035442cbb0"
+      "sha256": "b565966ef1840b730a5bdbb631a9d8ee7f6f1c3b3de4268c7876f262dac37e77"
     },
     {
       "path": "package-lock.json",

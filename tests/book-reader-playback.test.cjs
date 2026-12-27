@@ -5,11 +5,11 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
 const file=process.env.READER_JS||path.join(__dirname,'../site/assets/js/book-reader.js');
-const src=fs.readFileSync(file,'utf8').replace('if(document.readyState===\'loading\')document.addEventListener(\'DOMContentLoaded\',init);else init();',`globalThis.reader={splitOpeningParts,splitFastOpeningParts,readerLayout,enableFastOpening(){currentLayout="fast-opening-v1";},runReader,hardStop,pause,resume,neural,playDecodedAudio,setup(parts=['Example narration','Second part']){chunks=parts;current='test';idx=0;},get state(){return {playing,paused,audioStarted,loopActive,playedSeconds,sourceNode,waitCueSource,nextPrep,idx};}};`);
-function setup(){
+const src=fs.readFileSync(file,'utf8').replace('if(document.readyState===\'loading\')document.addEventListener(\'DOMContentLoaded\',init);else init();',`globalThis.reader={splitOpeningParts,splitFastOpeningParts,readerLayout,publishedOpening,getNarrationBlob,enableFastOpening(){currentLayout="fast-opening-v1";},runReader,hardStop,pause,resume,neural,playDecodedAudio,setup(parts=['Example narration','Second part'],source='test'){chunks=parts;current=source;idx=0;},get state(){return {playing,paused,audioStarted,loopActive,playedSeconds,sourceNode,waitCueSource,nextPrep,idx};}};`);
+function setup(openings=null,staticResponse=null){
  const el=new Map();
  const elem=k=>{if(!el.has(k))el.set(k,{value:k==='reader-voice'?'gravity':k==='reader-speed'?'.98':k==='reader-volume'?'100':'0',checked:false,textContent:'',setAttribute(){},matches(){return false;}});return el.get(k);};
- let clock=0,timestamp=0,fetches=0,cueFetches=0,resolver,ctx;let next=1;
+ let clock=0,timestamp=0,fetches=0,staticFetches=0,cueFetches=0,resolver,ctx;let next=1;
  const intervals=new Map(),timeouts=new Map();
  class Context{
   constructor(){this.state='running';ctx=this;}
@@ -21,11 +21,11 @@ function setup(){
   close(){this.state='closed';return Promise.resolve();}
   decodeAudioData(){return Promise.resolve({duration:20});}
  }
- const sandbox={console:{warn(){}},navigator:{},document:{getElementById:elem,addEventListener(){},hidden:false},window:{AudioContext:Context,addEventListener(){}},location:{origin:'https://example.test'},localStorage:{getItem(){return null;},setItem(){}},crypto:require('node:crypto').webcrypto,atob,TextEncoder,Request,Response,Blob,AbortController,Date:class extends Date{static now(){return timestamp;}},setInterval(fn){let x=next++;intervals.set(x,fn);return x;},clearInterval(x){intervals.delete(x);},setTimeout(fn,delay){let x=next++;timeouts.set(x,{fn,delay});return x;},clearTimeout(x){timeouts.delete(x);},fetch(url){if(url==='/assets/audio/gravity-reader-wait.b64'){cueFetches++;return Promise.resolve(new Response('AQID',{headers:{'content-type':'text/plain'}}));}fetches++;return new Promise(resolve=>{resolver=resolve;});}};
+ const sandbox={console:{warn(){}},navigator:{},document:{getElementById:elem,addEventListener(){},hidden:false},window:{AudioContext:Context,GRAVITY_READER_OPENINGS:openings,addEventListener(){}},location:{origin:'https://example.test'},localStorage:{getItem(){return null;},setItem(){}},crypto:require('node:crypto').webcrypto,atob,TextEncoder,Request,Response,Blob,AbortController,Date:class extends Date{static now(){return timestamp;}},setInterval(fn){let x=next++;intervals.set(x,fn);return x;},clearInterval(x){intervals.delete(x);},setTimeout(fn,delay){let x=next++;timeouts.set(x,{fn,delay});return x;},clearTimeout(x){timeouts.delete(x);},fetch(url){if(url.startsWith('/assets/audio/reader-openings/')){staticFetches++;return Promise.resolve(staticResponse(url));}if(url==='/assets/audio/gravity-reader-wait.b64'){cueFetches++;return Promise.resolve(new Response('AQID',{headers:{'content-type':'text/plain'}}));}fetches++;return new Promise(resolve=>{resolver=resolve;});}};
  vm.runInNewContext(src,sandbox);sandbox.reader.setup();
  const drain=()=>new Promise(resolve=>setImmediate(resolve));
  async function until(pred){for(let i=0;i<200;i++){if(pred())return;await new Promise(resolve=>setTimeout(resolve,1));}throw Error('condition not reached');}
- return {reader:sandbox.reader,elem,get fetches(){return fetches;},get cueFetches(){return cueFetches;},fireCue(){for(const [key,entry] of [...timeouts])if(entry.delay===1500){timeouts.delete(key);entry.fn();}},get context(){return ctx;},until,drain,provide(){resolver(new Response(new Uint8Array([1,2,3]),{headers:{'content-type':'audio/mpeg'}}));},advance(seconds,elapsed=seconds*1000){clock+=seconds;timestamp+=elapsed;for(const fn of [...intervals.values()])fn();}};
+ return {reader:sandbox.reader,elem,get fetches(){return fetches;},get staticFetches(){return staticFetches;},get cueFetches(){return cueFetches;},fireCue(){for(const [key,entry] of [...timeouts])if(entry.delay===1500){timeouts.delete(key);entry.fn();}},get context(){return ctx;},until,drain,provide(){resolver(new Response(new Uint8Array([1,2,3]),{headers:{'content-type':'audio/mpeg'}}));},advance(seconds,elapsed=seconds*1000){clock+=seconds;timestamp+=elapsed;for(const fn of [...intervals.values()])fn();}};
 }
 test('new audio loads before playback and only says playing once clock advances',async()=>{
  const t=setup();const run=t.reader.runReader();await t.until(()=>t.fetches===1);
@@ -140,4 +140,33 @@ test('prefetch continues throughout a legacy book without buying ahead of one se
  t.reader.state.sourceNode.onended();await t.until(()=>t.reader.state.idx===2&&t.reader.state.sourceNode);
  t.advance(.2);assert.equal(t.fetches,3);assert.equal(t.reader.state.nextPrep,null);
  t.reader.hardStop();await run;
+});
+
+
+test('verified static opening plays without any paid request and reuses the same clip',async()=>{
+ const {createHash}=require('node:crypto'),digest=v=>createHash('sha256').update(v).digest('hex');
+ const text='A verified public opening.',source='gravity-report-pilot',clip=Buffer.alloc(1024,7);
+ const textHash=digest(text),audioHash=digest(clip);
+ const manifest={version:'fast-opening-v2',voice:'gravity',speed:.98,entries:{[source]:[{textHash,audioHash,bytes:clip.length}]}};
+ const t=setup(manifest,url=>{assert.equal(url,`/assets/audio/reader-openings/${source}/${textHash}.${audioHash.slice(0,16)}.mp3`);return new Response(clip,{headers:{'content-type':'audio/mpeg'}})});
+ t.reader.setup([text,'next'],source);
+ const a=t.reader.runReader();await t.until(()=>t.reader.state.sourceNode);t.advance(.2);
+ assert.equal(t.fetches,0);assert.equal(t.staticFetches,1);assert.equal(t.reader.state.audioStarted,true);
+ t.reader.hardStop();await a;
+ const again=await t.reader.getNarrationBlob(text,'gravity',.98,source);
+ assert.equal(again.blob.size,clip.length);assert.equal(t.staticFetches,1);assert.equal(t.fetches,0);
+});
+test('changed text, different speed, alternate voice, or failed static integrity falls back to TTS',async()=>{
+ const {createHash}=require('node:crypto'),digest=v=>createHash('sha256').update(v).digest('hex');
+ const text='Exact published opening.',source='gravity-report-pilot',clip=Buffer.alloc(1024,7);
+ const manifest={version:'fast-opening-v2',voice:'gravity',speed:.98,entries:{[source]:[{textHash:digest(text),audioHash:digest(clip),bytes:clip.length}]}};
+ const t=setup(manifest,()=>new Response(Buffer.alloc(1024,9),{headers:{'content-type':'audio/mpeg'}}));
+ assert.equal(await t.reader.publishedOpening(text+'x','gravity',.98,source),null);
+ assert.equal(await t.reader.publishedOpening(text,'cedar',.98,source),null);
+ assert.equal(await t.reader.publishedOpening(text,'gravity',1.08,source),null);
+ assert.equal(await t.reader.publishedOpening(text,'gravity',.98,'quiet-gravity'),null);
+ assert.equal(t.staticFetches,0);
+ t.reader.setup([text],source);
+ const run=t.reader.runReader();await t.until(()=>t.fetches===1);assert.equal(t.staticFetches,1);
+ t.provide();await t.until(()=>t.reader.state.sourceNode);t.advance(.2);t.reader.hardStop();await run;
 });
