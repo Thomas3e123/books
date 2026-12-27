@@ -12,6 +12,7 @@ let lastNarration=null;
 let waitCuePromise=null,waitCueBytes=null,waitCueTimer=null,waitCueSource=null,waitCueGeneration=0;
 const WAIT_CUE_PATH='/assets/audio/gravity-ack/cedar-01.mp3';
 let gainNode=null,bassNode=null,trebleNode=null,decodedBuffer=null,decodedForPart=-1,playedSeconds=0,sourceStartedAt=0,sourceOffset=0,partDuration=0;
+let currentLayout='legacy-v2',openingSplitIndices=new Set(),nextPrep=null;
 let contentPart=0,sleepAt=0,savingAllowed=false,articleAudioExporting=false,articleExportToken=0,articleDownloadUrl=null,articleDownloadName='';
 let wakeSentinel=null,wakeRequestGeneration=0;
 const LASTBOOK='gravity_reader_last_book_v2', PREFS='gravity_reader_preferences_v2';
@@ -42,7 +43,7 @@ function saveCheckpoint(){
  if(!savingAllowed||!current||!chunks.length)return;
  const part=Math.max(0,Math.min(chunks.length-1,idx));
  const seconds=partDuration?Math.min(currentTime(),partDuration):playedSeconds;
- writeStorage(progressKey(current),JSON.stringify({part,seconds:Number(Math.max(0,seconds).toFixed(1)),updatedAt:new Date().toISOString(),totalParts:chunks.length}));
+ writeStorage(progressKey(current),JSON.stringify({part,seconds:Number(Math.max(0,seconds).toFixed(1)),updatedAt:new Date().toISOString(),totalParts:chunks.length,layout:currentLayout}));
  writeStorage('gravity_reader_progress_'+current,String(part));
  writeStorage(LASTBOOK,current);
 }
@@ -177,6 +178,25 @@ function chunkText(text,max=2200){
   if(cur)out.push(cur);
   return out.flatMap(part=>{const pieces=[];while(part.length>max){let cut=part.lastIndexOf(' ',max);if(cut<1)cut=max;pieces.push(part.slice(0,cut));part=part.slice(cut).trimStart()}if(part)pieces.push(part);return pieces});
 }
+
+// Keep the original section boundaries except its first, which is split at a
+// clean sentence or word boundary. Existing checkpoints can stay on v2 layout.
+function splitOpeningParts(parts){
+ const first=parts[0]||'';
+ if(first.length<=650)return parts.slice();
+ const opening=first.slice(0,650);
+ let cut=0;
+ for(const match of opening.matchAll(/[.!?]["'”’)]*\s+|\n\n/g)){
+   const end=match.index+match[0].length;
+   if(end>=400)cut=end;
+ }
+ if(!cut){const space=opening.lastIndexOf(' ');cut=space>=400?space:650;}
+ // Word breaks are normally available; do not split a long unbroken token.
+ if(cut===650&&/\S/.test(first[649]||'')&&/\S/.test(first[650]||''))return parts.slice();
+ const a=first.slice(0,cut).trim(),b=first.slice(cut).trim();
+ return a&&b?[a,b,...parts.slice(1)]:parts.slice();
+}
+function readerLayout(saved){return !saved||saved.layout==='fast-opening-v1'?'fast-opening-v1':'legacy-v2';}
 
 async function hash(s){
   const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
@@ -361,6 +381,17 @@ async function getNarrationBlob(text,voice,speed,readerSource){
  pendingNarration.set(pendingKey,pending);
  try{const value=await pending;lastNarration={key:pendingKey,value};return value;}finally{if(pendingNarration.get(pendingKey)===pending)pendingNarration.delete(pendingKey);}
 }
+function maybePrepareOpeningRemainder(){
+ if(!playing||!audioStarted||!$('reader-continuous')?.checked||!openingSplitIndices.has(idx)||idx+1>=chunks.length||nextPrep)return;
+ const position=currentTime();
+ if(position<2||!partDuration||partDuration-position>32)return;
+ const token=runToken,part=idx+1,readerSource=current,voice=$('reader-voice').value,speed=Number($('reader-speed').value)||.98;
+ const promise=getNarrationBlob(chunks[part],voice,speed,readerSource);
+ // A failed prefetch is reported when that part is reached. Never silently
+ // purchase a retry; the user can press Play to try again.
+ promise.catch(()=>{});
+ nextPrep={token,part,readerSource,voice,speed,promise};
+}
 async function neural(text,token){
  mode='neural';
  audioStarted=false;updateTransport();
@@ -369,7 +400,9 @@ async function neural(text,token){
  let buffer=decodedForPart===idx?decodedBuffer:null;
  if(!buffer){
    const voice=$('reader-voice').value,speed=Number($('reader-speed').value)||.98;
-   const {blob,cache,fake}=await getNarrationBlob(text,voice,speed,current);
+   const prepared=nextPrep&&nextPrep.token===token&&nextPrep.part===idx&&nextPrep.readerSource===current&&nextPrep.voice===voice&&nextPrep.speed===speed?nextPrep:null;
+   if(prepared)nextPrep=null;
+   const {blob,cache,fake}=await (prepared?prepared.promise:getNarrationBlob(text,voice,speed,current));
    if(token!==runToken)return 'interrupted';
    const raw=await blob.arrayBuffer();
    if(token!==runToken)return 'interrupted';
@@ -459,7 +492,7 @@ function paint(){
 }
 function hardStop(message){
  saveCheckpoint();
- runToken++;playing=false;paused=false;loopActive=false;audioStarted=false;stopWaitCue();
+ runToken++;playing=false;paused=false;loopActive=false;audioStarted=false;nextPrep=null;stopWaitCue();
  releaseScreenWake();
  // Store the playback location BEFORE stopping the WebAudio source.
  playedSeconds=currentTime();
@@ -499,11 +532,18 @@ async function loadBook(id){
  }
  let text=await r.text();if(token!==loadToken)return;
  const mainStart=book.kind==='report'?0:mainContentOffset(text);
- const front=mainStart>0?chunkText(text.slice(0,mainStart)):[];
- const body=mainStart>0?chunkText(text.slice(mainStart)):chunkText(text);
+ let front=mainStart>0?chunkText(text.slice(0,mainStart)):[];
+ let body=mainStart>0?chunkText(text.slice(mainStart)):chunkText(text);
+ const saved=readCheckpoint(id);
+ currentLayout=readerLayout(saved);openingSplitIndices=new Set();
+ if(currentLayout==='fast-opening-v1'){
+   const shortFront=splitOpeningParts(front),shortBody=splitOpeningParts(body);
+   if(shortFront.length>front.length)openingSplitIndices.add(0);
+   if(shortBody.length>body.length)openingSplitIndices.add(shortFront.length);
+   front=shortFront;body=shortBody;
+ }
  chunks=[...front,...body];contentPart=front.length;
  if(!chunks.length){status('This book has no readable text.');return;}
- const saved=readCheckpoint(id);
  if(saved){
    idx=Math.max(0,Math.min(chunks.length-1,Number(saved.part)||0));
    playedSeconds=Math.max(0,Number(saved.seconds)||0);
@@ -550,7 +590,7 @@ async function runReader(){
    saveCheckpoint();break;
   }
  }
- if(token===runToken){stopWaitCue();loopActive=false;}
+ if(token===runToken){stopWaitCue();nextPrep=null;loopActive=false;}
 }
 function pause(){
  if(!playing)return;
@@ -596,7 +636,7 @@ function tick(){
    if(sleepAt&&Date.now()>=sleepAt){
      sleepAt=0;if($('reader-sleep'))$('reader-sleep').value='0';
      hardStop('Sleep timer finished. Your place has been saved.');
-   }
+   }else maybePrepareOpeningRemainder();
  }
 }
 setInterval(tick,1000);
