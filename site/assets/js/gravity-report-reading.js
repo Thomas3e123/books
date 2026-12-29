@@ -144,6 +144,10 @@ function catalog(){
  listen.href='/book-reader?article='+encodeURIComponent(a.slug);
  action.appendChild(listen);
  var tools=node('div','report-card-share');
+ if(a.guest){
+  var guestCopy=node('button',null,'Copy link');guestCopy.type='button';guestCopy.setAttribute('data-report-share','link');tools.appendChild(guestCopy);action.appendChild(tools);
+  var guestStatus=node('span','report-share-status');guestStatus.setAttribute('role','status');guestStatus.setAttribute('aria-live','polite');action.appendChild(guestStatus);return;
+ }
  var copy=node('button',null,'Copy social post');copy.type='button';copy.setAttribute('data-report-share','post');
  tools.appendChild(copy);
  function shareAnchor(label,target){
@@ -187,7 +191,7 @@ function catalog(){
  }
  function setCard(card,a){
   var meta=$('.report-meta',card),heading=$('h3',card),id=Number(a.issue);
-  if(meta)meta.textContent='Issue '+String(id).padStart(2,'0')+(a.category?' · '+a.category:'');
+  if(meta)meta.textContent=a.guest?'Guest Voices — by '+a.author:'Issue '+String(id).padStart(2,'0')+(a.category?' · '+a.category:'');
   if(heading)heading.textContent=a.title;
   card.setAttribute('data-report-category',a.category||'');
   searchText.set(card,String(a.search_text||''));
@@ -226,7 +230,7 @@ function catalog(){
  function renderArticleIndex(schedule){
   if(!alphaList)return;
   if(schedule) {
-   alphaArticles=schedule.filter(function(a){return a.released}).map(function(a){return {title:a.title,slug:a.slug,release_date:a.release_date,issue:Number(a.issue),category:a.category||''}});
+   alphaArticles=schedule.filter(function(a){return a.released}).map(function(a){return {title:a.title,slug:a.slug,release_date:a.release_date,issue:Number(a.issue),guest:a.guest===true,author:a.author,category:a.category||''}});
    alphaArticles.push({title:'Gravity Has a New Home',slug:'gravity-has-a-new-home',release_date:'2026-10-27',issue:null,category:'Special update'});
    if(alphaSort)alphaSort.disabled=false;
   }
@@ -247,14 +251,18 @@ function catalog(){
    return compareTitle(a,b);
   });
   alphaList.replaceChildren();
-  published.forEach(function(article){var item=node('li'),link=node('a',null,article.title);link.href='/gravity-report/'+encodeURIComponent(article.slug);item.appendChild(link);var detail='';if(mode==='date-newest'||mode==='date-oldest')detail='Published '+formatDate(article.release_date);else if(mode==='topic')detail=article.category||'Special update';else if(mode==='issue')detail=article.issue===null?'Special update':'Issue '+String(article.issue).padStart(2,'0');if(detail)item.appendChild(node('span','report-alpha-index-meta',' · '+detail));alphaList.appendChild(item)});
+  published.forEach(function(article){var item=node('li'),link=node('a',null,article.title);link.href='/gravity-report/'+encodeURIComponent(article.slug);item.appendChild(link);var detail='';if(mode==='date-newest'||mode==='date-oldest')detail='Published '+formatDate(article.release_date);else if(mode==='topic')detail=article.category||'Special update';else if(mode==='issue')detail=article.guest?'Guest Voices — by '+article.author:article.issue===null?'Special update':'Issue '+String(article.issue).padStart(2,'0');if(detail)item.appendChild(node('span','report-alpha-index-meta',' · '+detail));alphaList.appendChild(item)});
   var descriptions={title:'Published articles and special updates, sorted by title A–Z.', 'date-newest':'Published articles and special updates, sorted by publication date, newest first.', 'date-oldest':'Published articles and special updates, sorted by publication date, oldest first.', topic:'Published articles and special updates, sorted by topic and then title.', issue:'Published articles and special updates, sorted by issue number; the special update appears last.'};
   if(alphaStatus)alphaStatus.textContent=descriptions[mode]||descriptions.title;
  }
  if(alphaSort)alphaSort.addEventListener('change',function(){renderArticleIndex()});
  function group(schedule){
   var seen=new Set(),categories=new Set();
-  schedule.forEach(function(a){
+  schedule.slice().sort(function(a,b){
+   if(a.released!==b.released)return a.released?-1:1;
+   var order=String(a.release_date).localeCompare(String(b.release_date))||Number(a.issue)-Number(b.issue);
+   return a.released?-order:order;
+  }).forEach(function(a){
    if(!Number.isInteger(Number(a.issue))||!a.title||!a.slug||!a.release_date)throw Error('Issue catalog entry is incomplete');
    var id=Number(a.issue),card=cardFor(a);seen.add(id);if(a.category)categories.add(a.category);setCard(card,a);
   });

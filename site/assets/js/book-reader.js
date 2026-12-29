@@ -790,7 +790,7 @@ async function init(){
     reportArticles=payload.articles.filter(a=>a.released&&/^[-a-z0-9]+$/.test(a.slug)&&Number.isInteger(a.issue)&&a.issue>0).map(a=>({
      id:'gravity-report-'+a.slug,
      kind:'report',
-     title:'Issue '+String(a.issue).padStart(2,'0')+' · '+a.title,
+     title:a.guest?'Guest Voices · '+a.title:'Issue '+String(a.issue).padStart(2,'0')+' · '+a.title,
      text:'/gravity-report/reader-text?slug='+encodeURIComponent(a.slug),
      original:'/gravity-report/'+a.slug
     }));

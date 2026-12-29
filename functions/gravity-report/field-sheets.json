@@ -446,5 +446,19 @@
       "Resource and shortcut location",
       "Verified destination and date"
     ]
+  },
+  "is-a-server-ready-to-work-independently": {
+    "title": "Assess independent server readiness",
+    "steps": [
+      "Role-play three tables: new guests, guests waiting for food, and a billing error. Have the trainee explain and perform each decision.",
+      "Score seven observable actions: priorities, acknowledgment, calm communication, coordination, correct bill procedure, timely manager help, and follow-through.",
+      "Score each action 1 independently, 0.5 after prompting, or 0 for further practice. If an action was not observed, keep the assessment incomplete."
+    ],
+    "watch": "In the hypothetical near-miss, forgetting to return with a kitchen update means 6.5/7 if the other actions were independent. Record the specific missed action.",
+    "proof": "Require 7/7 in the exercise and supervised reassessment on a later shift. Practise and reassess anything below 7; do not pass on assumptions.",
+    "records": [
+      "Trainee, trainer, date, score and unobserved actions",
+      "Specific practice and later-shift reassessment"
+    ]
   }
 }

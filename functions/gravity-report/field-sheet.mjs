@@ -3,7 +3,7 @@ import {jsPDF} from 'jspdf';
 export function renderFieldSheet(article, sheet, origin) {
  const pdf = new jsPDF({unit:'pt', format:'letter', compress:true});
  const margin = 48, width = 516;
- const edition = article.issue ? 'Issue ' + String(article.issue).padStart(2,'0') : 'Gravity News';
+ const edition = article.guest ? 'Guest Voices - ' + article.author : article.issue ? 'Issue ' + String(article.issue).padStart(2,'0') : 'Gravity News';
  pdf.setProperties({title:sheet.title, subject:article.title, author:'The Gravity Report'});
  pdf.setLanguage('en-US');
  let y = 54;

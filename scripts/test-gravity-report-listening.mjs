@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import handler from '../functions/gravity-report/index.mjs';
 
 const origin='https://gravityleadershipsystem.com';
@@ -10,7 +11,7 @@ const reader=fs.readFileSync('site/assets/js/gravity-report-reading.js','utf8');
 const css=fs.readFileSync('site/assets/css/gravity-report-reading.css','utf8');
 assert(page.includes('Gravity Reader'),'Combined tool branding missing');
 assert(page.includes('id="reader-available-articles"') && page.includes('id="reader-article-buttons"'),'Published article list missing');
-assert(page.includes('book-reader.js?v=20261028-gravity-report-audio-v1'),'Old cached Book Reader script');
+assert(page.includes('book-reader.js?v='+createHash('sha256').update(js).digest('hex').slice(0,16)),'Old cached Book Reader script');
 assert(js.includes("fetch('/gravity-report/articles.json'"),'Report release feed not used');
 assert(js.includes("filter(a=>a.released"),'Future issues must not populate the audio catalog');
 assert(js.includes("catalog=booksUnlocked?EMBEDDED_CATALOG.slice():[]"),'Registration barrier for books not preserved');

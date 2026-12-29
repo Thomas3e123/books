@@ -86,7 +86,7 @@ for (const a of entries) {
 }
 let r=await at('2026-10-20T18:30:00Z','/gravity-report/articles.json');
 let schedule=await r.json();
-assert.equal(schedule.articles.length,36);
+assert.equal(schedule.articles.length,37);
 assert.equal(schedule.articles.filter(x=>x.released).length,5);
 assert(schedule.articles.filter(x=>!x.released).every(x=>x.summary===null&&x.search_text===null),'Unpublished summary or article text leaked');
 const firstParagraph=firstTen.articles[0].article_html.match(/<p>(.*?)<\/p>/)?.[1].replace(/&#39;/g,"'");
@@ -136,7 +136,7 @@ for(const a of projected){
 const bonusMoment='2026-11-18T15:00:00Z';
 r=await at(bonusMoment,'/gravity-report/articles.json');
 const currentCatalog=await r.json();
-assert.equal(currentCatalog.articles.length,36);
+assert.equal(currentCatalog.articles.length,37);
 assert.equal(currentCatalog.articles.filter(x=>x.released).length,18,'Six bonuses should publish without advancing the existing issue schedule');
 for(const bonus of bonuses){
  const path='/gravity-report/'+slug(bonus.title),response=await at(bonusMoment,path);
@@ -158,11 +158,11 @@ const feedDates=Array.from((await r.text()).matchAll(/<pubDate>([^<]+)<\/pubDate
 assert.equal(feedDates.length,20);
 assert.deepEqual(feedDates,[...feedDates].sort((a,b)=>b-a),'RSS subscribers should see the latest publication first');
 r=await at('2027-01-19T15:00:00Z','/gravity-report/feed.xml');
-assert.equal(((await r.text()).match(/<item>/g)||[]).length,37);
+assert.equal(((await r.text()).match(/<item>/g)||[]).length,38);
 r=await at('2026-10-20T18:30:00Z','/gravity-report/sitemap.xml');
 const initialMap=await r.text();
 assert.equal((initialMap.match(/<lastmod>/g)||[]).length,5);
 assert(initialMap.includes(ORIGIN+'/gravity-report/'),'Article sitemap links must resolve to Gravity');
 r=await at('2027-01-19T15:00:00Z','/gravity-report/sitemap.xml');
-assert.equal(((await r.text()).match(/<lastmod>/g)||[]).length,37);
-console.log('GRAVITY_REPORT_CHECKS=PASS complete=36 published_at_bonus_release=18 scheduled=18 original_schedule_preserved=PASS bonuses=6 future_gate=PASS timezone=America/Chicago rss=PASS sitemap=PASS opt_in=present');
+assert.equal(((await r.text()).match(/<lastmod>/g)||[]).length,38);
+console.log('GRAVITY_REPORT_CHECKS=PASS complete=37 published_at_bonus_release=18 scheduled=19 original_schedule_preserved=PASS bonuses=6 future_gate=PASS timezone=America/Chicago rss=PASS sitemap=PASS opt_in=present');

@@ -1690,7 +1690,7 @@
     },
     {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "0fa5aa46fc2bac02993e3731d62276bb5ca50d1e286304b3bfe21a65d273f817"
+      "sha256": "56006b36da6fce5746defa127932cdf76fcd0cf35b3580aba13d3b86ae45f0d9"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -1754,7 +1754,7 @@
     },
     {
       "path": "site/assets/js/gravity-report-reading.js",
-      "sha256": "1ac18d2f204bc2538bccaa01b554f53e63233bf1ecb8b2c56e11db8e8167577d"
+      "sha256": "ba8a11fcb259a2195331cf93e8849cc24ca5a02bf3b6e202fbca65a2fb91a90e"
     },
     {
       "path": "site/assets/js/gravity-restaurant-profile.js",
@@ -2362,7 +2362,7 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "4c54a5ae65a8c2d9afdf969ac451f227ea8e4c914b1262d94b66934ac0455c34"
+      "sha256": "9ddffaeeed5c08c6692ea6e26c28bfbb9995ee2cc3456aade6dddbc2bb712b7e"
     },
     {
       "path": "site/books.html",
@@ -2466,7 +2466,7 @@
     },
     {
       "path": "site/gravity-report.html",
-      "sha256": "754337b3a2ba070e4327ed3b0486bdbdf4d7e1afa0dc5424615ed682e0ae5909"
+      "sha256": "1fdbb16469ca80c42ed9956d0c8679758368b93d4249ad50ce8f323b0fd2458f"
     },
     {
       "path": "site/gravity-shift-lab-sw.js",
@@ -3122,15 +3122,19 @@
     },
     {
       "path": "functions/gravity-report/field-sheet.mjs",
-      "sha256": "e2fceea53287e1105f68acdc7ac3c1f6d3c8702ee5e923e4a3e55eb079e990a0"
+      "sha256": "3deafecb3beef3b83d407bcad5cb0db38c1884f9d971291a1086c184da6c69ca"
     },
     {
       "path": "functions/gravity-report/field-sheets.json",
-      "sha256": "7e062a4ae787db181a43f6aae5d6fd7b3a142dc21d50679fa59f59387e9c79df"
+      "sha256": "ec5f54096b4c4812ebec58c7f394962ff3aef4d22c75248e91806ea0b33f9e8b"
+    },
+    {
+      "path": "functions/gravity-report/guest-voices.json",
+      "sha256": "7509680e7db541116f3580da5475ec3e96f7e7abade28ca35dec21e345960dad"
     },
     {
       "path": "functions/gravity-report/index.mjs",
-      "sha256": "1ad82e61f09937ddd3502363e89555ac12c3ab56df8efbcf351c81deea74fa4b"
+      "sha256": "620854eb3a79c6796932058794c3b242b66351c865bad17d2475e06747e51c02"
     },
     {
       "path": "functions/gravity-report/issues-11-15.json",
