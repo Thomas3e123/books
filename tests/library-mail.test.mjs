@@ -62,3 +62,17 @@ test('email failure does not revoke successful registration; return flow reports
  assert.equal((await handle(req('return',{email:'unregistered@example.invalid'}),ctx)).status,200);
  assert.equal(calls,2);
 });
+
+test('library registration and return read only the dedicated transactional key',async()=>{
+ const previous=globalThis.Netlify,reads=[],keys=[];
+ globalThis.Netlify={env:{get(name){reads.push(name);return name==='BREVO_LIBRARY_API_KEY'?'fake-library-key':undefined;}}};
+ try{
+  const handle=createHandler({getDb:()=>dbInstance,mailer:async({apiKey})=>{keys.push(apiKey);return {accepted:apiKey==='fake-library-key',definiteFailure:false};}});
+  const dbInstance=db(),ctx={ip:'test-dedicated-library-key'};
+  const registration=await handle(req('register',register),ctx);
+  assert.equal(registration.status,200);assert.equal((await registration.json()).emailDelivery,'accepted');
+  assert.equal((await handle(req('return',{email}),ctx)).status,200);
+  assert.deepEqual(reads,['BREVO_LIBRARY_API_KEY','BREVO_LIBRARY_API_KEY']);
+  assert.deepEqual(keys,['fake-library-key','fake-library-key']);
+ }finally{if(previous===undefined)delete globalThis.Netlify;else globalThis.Netlify=previous;}
+});

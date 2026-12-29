@@ -3182,7 +3182,7 @@
     },
     {
       "path": "functions/library-access.mjs",
-      "sha256": "6c08751978c1d1fb3276c01c16f4882a616b0c3feb853d740499c9d56d442845"
+      "sha256": "8e3d733d3fcbf8890add72aa3d3072ba79eebaa1432afa67d7af1c7858f54d2e"
     },
     {
       "path": "functions/library-mail.mjs",

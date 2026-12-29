@@ -34,7 +34,7 @@ async function emailLink(db,email,diagnose,mailer,getKey){
  if(outcome.definiteFailure)await db.sql`DELETE FROM gravity_library_credentials WHERE digest=${digest} AND kind='link'`;
  return outcome.accepted?'accepted':'failed';
 }
-export function createHandler({getDb=getDatabase,mailer=sendLibraryLink,getKey=()=>Netlify.env.get('BREVO_API_KEY')}={}){
+export function createHandler({getDb=getDatabase,mailer=sendLibraryLink,getKey=()=>Netlify.env.get('BREVO_LIBRARY_API_KEY')}={}){
  let ready;
  return async function handler(req,ctx){
  const url=new URL(req.url),action=url.pathname.split('/').pop();
