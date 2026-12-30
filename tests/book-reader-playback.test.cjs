@@ -170,3 +170,25 @@ test('changed text, different speed, alternate voice, or failed static integrity
  const run=t.reader.runReader();await t.until(()=>t.fetches===1);assert.equal(t.staticFetches,1);
  t.provide();await t.until(()=>t.reader.state.sourceNode);t.advance(.2);t.reader.hardStop();await run;
 });
+
+test('all fifteen actual book openings use the same loading, playback and precise-stop controls',async()=>{
+ const auth=require('../functions/gravity-tts/voice-auth.cjs');
+ const catalog=require('../site/assets/reader/catalog.json');
+ const index=require('../functions/gravity-tts/book-reader-auth.json');
+ assert.equal(catalog.books.length,15);
+ for(const book of catalog.books){
+  const raw=fs.readFileSync(path.join(__dirname,'../site/assets/reader',book.id+'.txt'),'utf8');
+  const parts=auth.splitFastOpeningParts(auth.chunkText(raw.slice(auth.mainContentOffset(raw))));
+  const textHash=require('node:crypto').createHash('sha256').update(parts[0].trim()).digest('hex');
+  assert.ok(index.books[book.id].sections.includes(textHash));
+  const t=setup();t.reader.setup(parts,book.id);
+  const run=t.reader.runReader();await t.until(()=>t.fetches===1);
+  assert.equal(t.elem('reader-play').textContent,'Loading audio…',book.id);
+  t.fireCue();await t.drain();
+  t.provide();await t.until(()=>t.reader.state.sourceNode);
+  t.advance(.2);assert.equal(t.elem('reader-play').textContent,'Playing…',book.id);
+  t.reader.hardStop();await run;
+  assert.equal(t.reader.state.playing,false,book.id);
+  assert.equal(t.fetches,1,book.id+' must not duplicate the request');
+ }
+});

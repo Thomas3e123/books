@@ -13,7 +13,7 @@
     "nodemailer": "11.4.1"
   },
   "scripts": {
-    "build": "node scripts/verify-source.cjs && node scripts/verify-reader-openings.cjs && node scripts/build-handbook.mjs && node scripts/build-workspace-packages.cjs",
+    "build": "node scripts/verify-source.cjs && node scripts/verify-reader-openings.cjs && node scripts/prepare-reader-book-auth.cjs && node scripts/build-handbook.mjs && node scripts/build-workspace-packages.cjs",
     "manifest": "node scripts/update-manifest.cjs"
   },
   "devDependencies": {

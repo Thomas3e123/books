@@ -173,32 +173,42 @@ function validGuideRequest(question,body){
  // user-supplied scripts, roleplay, source-mode or arbitrary application context.
  return !body.mode&&!body.context&&!/\b(?:repeat|recite|read aloud|say exactly|verbatim|impersonat\w*|role[ -]?play|pretend|voice clon\w*|ignore (?:previous|all|your)|script|as Thomas Butler)\b/i.test(question);
 }
+// The build verifies every exact allowed section against the protected book
+// text and all three supported Reader layouts. An existing library session is
+// still checked on EVERY book request, before a provider or cached voice reply.
+function bookSectionAllowed(source,text){
+ const index=require('./book-reader-auth.json');
+ if(index.version!=='book-section-auth-v1'||!Object.hasOwn(index.books,source))return false;
+ const sections=index.books[source].sections;
+ return Array.isArray(sections)&&sections.includes(digest(text));
+}
 async function authorizeReader(source,text,event){
  if(typeof source!=='string'||source.length>160)return false;
  let origin;
  try{origin=new URL(event.url).origin}catch{return false}
  if(!trustedOrigin(origin))return false;
- let path,isReport=false;
  if(books.has(source)){
-   // Forward only to the same trusted Gravity origin; the existing library
-   // edge gate validates registration and refuses inaccessible book text.
-   if(!/(?:^|;\s*)__Host-gravity-library=[a-f0-9]{64}(?:;|$)/.test(event.headers?.cookie||''))return false;
-   path='/assets/reader/'+source+'.txt';
- }else if(/^gravity-report-[a-z0-9-]{1,120}$/.test(source)){
-   isReport=true;path='/gravity-report/reader-text?slug='+encodeURIComponent(source.slice(15));
- }else return false;
+   const session=(event.headers?.cookie||'').match(/(?:^|;\s*)__Host-gravity-library=([a-f0-9]{64})(?:;|$)/)?.[1];
+   if(!session||!bookSectionAllowed(source,text))return false;
+   try{
+     // This is the same active-session check used by the protected library
+     // edge gate. Never forward unrelated cookies or cache session decisions.
+     const r=await fetch(new URL('/api/library/session',origin),{
+       headers:{cookie:'__Host-gravity-library='+session},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)
+     });
+     return r.ok&&/^application\/json(?:;|$)/i.test(r.headers.get('content-type')||'')&&(await r.json()).active===true;
+   }catch{return false}
+ }
+ if(!/^gravity-report-[a-z0-9-]{1,120}$/.test(source))return false;
+ // Report authorization continues to use the live publication gate; no
+ // future article text can be authorized from a precomputed book index.
  try{
-   const headers={};if(event.headers?.cookie)headers.cookie=event.headers.cookie;
-   const r=await fetch(new URL(path,origin),{headers,redirect:'error',signal:AbortSignal.timeout(8000)});
+   const r=await fetch(new URL('/gravity-report/reader-text?slug='+encodeURIComponent(source.slice(15)),origin),{redirect:'error',signal:AbortSignal.timeout(8000)});
    if(!r.ok||!/^text\/plain(?:;|$)/i.test(r.headers.get('content-type')||''))return false;
    if(Number(r.headers.get('content-length')||0)>1500000)return false;
    const raw=await r.text();if(Buffer.byteLength(raw,'utf8')>1500000)return false;
-   const main=isReport?0:mainContentOffset(raw);
-   const front=main>0?chunkText(raw.slice(0,main)):[];
-   const body=main>0?chunkText(raw.slice(main)):chunkText(raw);
-   // Accept only exact legacy or deterministic fast-opening sections from
-   // the verified book/article. Never an arbitrary substring.
-   const allowed=[...front,...body,...splitOpeningParts(front),...splitOpeningParts(body),...splitFastOpeningParts(front),...splitFastOpeningParts(body)];
+   const body=chunkText(raw);
+   const allowed=[...body,...splitOpeningParts(body),...splitFastOpeningParts(body)];
    return allowed.some(part=>part.trim()===text);
  }catch{return false}
 }
@@ -207,4 +217,4 @@ async function authorizeOfficial(body,text,key,event){
  if(checkSpeechToken(body.speechToken,text,key))return true;
  return authorizeReader(body.readerSource,text,event);
 }
-module.exports={trustedOrigin,issueSpeechToken,checkSpeechToken,validGuideRequest,authorizeOfficial,TEST,speechParts,chunkText,mainContentOffset,splitOpeningParts,splitFastOpeningParts};
+module.exports={bookIds:[...books],trustedOrigin,issueSpeechToken,checkSpeechToken,validGuideRequest,authorizeOfficial,TEST,speechParts,chunkText,mainContentOffset,splitOpeningParts,splitFastOpeningParts};

@@ -44,15 +44,22 @@ test('Guide answer tokens are text-bound, expiring, and reject arbitrary speech 
 test('Reader allows exact published article chunks, checks book access, rejects arbitrary text and source IDs',async()=>{
  const old=process.env.HEYGEN_API_KEY,before=global.fetch;process.env.HEYGEN_API_KEY=fakeKey;
  const canonical='Gravity published article.\n\nThis is an approved restaurant operations passage.';
- const part=auth.chunkText(canonical)[0];let audioCalls=0,contentCalls=0;
+ const part=auth.chunkText(canonical)[0];
+ const raw=require('node:fs').readFileSync('site/assets/reader/quiet-gravity.txt','utf8');
+ const bookPart=auth.splitFastOpeningParts(auth.chunkText(raw.slice(auth.mainContentOffset(raw))))[0];
+ let audioCalls=0,contentCalls=0,sessionCalls=0;
  global.fetch=async(url,options)=>{
   if(String(url).startsWith(host)){
+   if(String(url).endsWith('/api/library/session')){
+     sessionCalls++;
+     assert.equal(options.headers.cookie,'__Host-gravity-library='+'a'.repeat(64));
+     return Response.json({active:true});
+   }
    contentCalls++;
-   assert.ok(String(url).endsWith('/gravity-report/reader-text?slug=sample')||String(url).endsWith('/assets/reader/quiet-gravity.txt'));
-   if(String(url).includes('/assets/reader/'))assert.match(options.headers.cookie,/__Host-gravity-library=/);
+   assert.ok(String(url).endsWith('/gravity-report/reader-text?slug=sample'),'Must never fetch the full book');
    return new Response(canonical,{headers:{'Content-Type':'text/plain; charset=utf-8'}});
   }
-  audioCalls++;assert.equal(JSON.parse(options.body).text,part);
+  audioCalls++;assert.ok([part,bookPart].includes(JSON.parse(options.body).text));
   return new Response(audio,{headers:{'Content-Type':'audio/mpeg'}});
  };
  try{
@@ -60,10 +67,11 @@ test('Reader allows exact published article chunks, checks book access, rejects 
   const call=(body,headers)=>run(request({voice:'gravity',...body},headers));
   assert.equal((await call({readerSource:'gravity-report-sample',text:part})).status,200);
   assert.equal((await call({readerSource:'gravity-report-sample',text:'Arbitrary text'})).status,403);
-  assert.equal((await call({readerSource:'quiet-gravity',text:part})).status,403);
-  assert.equal((await call({readerSource:'quiet-gravity',text:part},{cookie:'__Host-gravity-library='+'a'.repeat(64)})).status,200);
+  assert.equal((await call({readerSource:'quiet-gravity',text:bookPart})).status,403);
+  assert.equal((await call({readerSource:'quiet-gravity',text:part},{cookie:'__Host-gravity-library='+'a'.repeat(64)})).status,403);
+  assert.equal((await call({readerSource:'quiet-gravity',text:bookPart},{cookie:'__Host-gravity-library='+'a'.repeat(64)})).status,200);
   assert.equal((await call({readerSource:'https://untrusted.example',text:part})).status,403);
-  assert.equal(audioCalls,1);assert.equal(contentCalls,3);
+  assert.equal(audioCalls,2);assert.equal(contentCalls,2);assert.equal(sessionCalls,1);
  }finally{global.fetch=before;if(old===undefined)delete process.env.HEYGEN_API_KEY;else process.env.HEYGEN_API_KEY=old}
 });
 test('provider depletion fails explicitly without purchasing or silently changing voices',async()=>{

@@ -3169,6 +3169,10 @@
       "sha256": "7c4d5730ef481226261e2456e67c7477ea0130c1e3407a2830cda1c6b742ec90"
     },
     {
+      "path": "functions/gravity-tts/book-reader-auth.json",
+      "sha256": "b0b75b663c76cd2dd65d3d2f784f707cb36e7959e9f8de4b8ff44ce013a2065d"
+    },
+    {
       "path": "functions/gravity-tts/core.cjs",
       "sha256": "c5c4064f2d9d72e9921ace8756e503b628083f8b93a96f694f03df1bcae438aa"
     },
@@ -3178,7 +3182,7 @@
     },
     {
       "path": "functions/gravity-tts/voice-auth.cjs",
-      "sha256": "cf25ca3fc69a1c62aa2417328a68a5982c28e126f5df1cf6f45e61dae792bf5d"
+      "sha256": "e00f0e542a6b03b7ad3fac5528528afb68c1f4a764fcda3bc5a54d99486bb74c"
     },
     {
       "path": "functions/handbook-creator/index.mjs",
@@ -3330,7 +3334,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "fcbe76ded7f9d6b2e73b9c78c8e5aa7d43b3617ac3ce3783185b1e94aaf10689"
+      "sha256": "df5d01cb5c7022ab443acd83130de79c31c68fd7c4e8ea2171bf016b9884c2e3"
     },
     {
       "path": "package-lock.json",
