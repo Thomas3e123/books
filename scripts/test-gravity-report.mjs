@@ -8,6 +8,8 @@ import a16 from '../functions/gravity-report/issues-16-20.json' with {type:'json
 import a21 from '../functions/gravity-report/issues-21-25.json' with {type:'json'};
 import a26 from '../functions/gravity-report/issues-26-30.json' with {type:'json'};
 import bonuses from '../functions/gravity-report/issues-31-36.json' with {type:'json'};
+import guestVoices from '../functions/gravity-report/guest-voices.json' with {type:'json'};
+import upcoming38 from '../functions/gravity-report/issues-38-49.json' with {type:'json'};
 const drafts=[...a11,...a16,...a21,...a26];
 const ORIGIN='https://gravityleadershipsystem.com';
 const slug=t=>t.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -86,7 +88,7 @@ for (const a of entries) {
 }
 let r=await at('2026-10-20T18:30:00Z','/gravity-report/articles.json');
 let schedule=await r.json();
-assert.equal(schedule.articles.length,37);
+assert.equal(schedule.articles.length,49);
 assert.equal(schedule.articles.filter(x=>x.released).length,5);
 assert(schedule.articles.filter(x=>!x.released).every(x=>x.summary===null&&x.search_text===null),'Unpublished summary or article text leaked');
 const firstParagraph=firstTen.articles[0].article_html.match(/<p>(.*?)<\/p>/)?.[1].replace(/&#39;/g,"'");
@@ -136,7 +138,7 @@ for(const a of projected){
 const bonusMoment='2026-11-18T15:00:00Z';
 r=await at(bonusMoment,'/gravity-report/articles.json');
 const currentCatalog=await r.json();
-assert.equal(currentCatalog.articles.length,37);
+assert.equal(currentCatalog.articles.length,49);
 assert.equal(currentCatalog.articles.filter(x=>x.released).length,18,'Six bonuses should publish without advancing the existing issue schedule');
 for(const bonus of bonuses){
  const path='/gravity-report/'+slug(bonus.title),response=await at(bonusMoment,path);
@@ -165,4 +167,27 @@ assert.equal((initialMap.match(/<lastmod>/g)||[]).length,5);
 assert(initialMap.includes(ORIGIN+'/gravity-report/'),'Article sitemap links must resolve to Gravity');
 r=await at('2027-01-19T15:00:00Z','/gravity-report/sitemap.xml');
 assert.equal(((await r.text()).match(/<lastmod>/g)||[]).length,38);
-console.log('GRAVITY_REPORT_CHECKS=PASS complete=37 published_at_bonus_release=18 scheduled=19 original_schedule_preserved=PASS bonuses=6 future_gate=PASS timezone=America/Chicago rss=PASS sitemap=PASS opt_in=present');
+// The continuation retains the complete existing schedule and adds twelve
+// twice-weekly issues with no public article text or Field Sheet before release.
+assert.deepEqual(upcoming38.map(a=>a.issue),Array.from({length:12},(_,i)=>38+i));
+assert.equal(new Set([...firstTen.articles,...drafts,...bonuses,...guestVoices,...upcoming38].map(a=>slug(a.title))).size,49);
+assert(upcoming38.every(a=>a.sections.length===5&&leadWords(a)>=350&&a.release_time==='09:00'));
+assert.deepEqual(upcoming38.map(a=>a.release_date),['2027-01-22','2027-01-26','2027-01-29','2027-02-02','2027-02-05','2027-02-09','2027-02-12','2027-02-16','2027-02-19','2027-02-23','2027-02-26','2027-03-02']);
+for(const a of upcoming38){
+ const path=url(a), before=a.release_date+'T14:59:00Z', after=a.release_date+'T15:00:00Z';
+ for(const route of [path,path+'?download=field-sheet','/gravity-report/reader-text?slug='+slug(a.title)]){
+  assert.equal((await at(before,route)).status,404,route+' leaked before release');
+  assert.equal((await at(after,route)).status,200,route+' unavailable at release');
+ }
+ const row=(await catalogAt(before)).find(x=>x.issue===a.issue);
+ assert(!row.released&&row.summary===null&&row.search_text===null&&row.field_sheet_url===null);
+ const releasedRow=(await catalogAt(after)).find(x=>x.issue===a.issue);
+ assert(releasedRow.released&&releasedRow.search_text&&releasedRow.field_sheet_url);
+ for(const feed of ['/gravity-report/articles.json?view=links','/gravity-report/feed.xml','/gravity-report/sitemap.xml']){
+  assert(!(await (await at(before,feed)).text()).includes(path),feed+' leaked '+path);
+  assert((await (await at(after,feed)).text()).includes(path),feed+' missing '+path);
+ }
+}
+assert.equal(((await (await at('2027-03-02T15:00:00Z','/gravity-report/feed.xml')).text()).match(/<item>/g)||[]).length,50);
+assert.equal(((await (await at('2027-03-02T15:00:00Z','/gravity-report/sitemap.xml')).text()).match(/<lastmod>/g)||[]).length,50);
+console.log('GRAVITY_REPORT_CHECKS=PASS complete=49 published_at_bonus_release=18 scheduled=31 continuation=12 original_schedule_preserved=PASS bonuses=6 future_gate=PASS timezone=America/Chicago rss=PASS sitemap=PASS opt_in=present');

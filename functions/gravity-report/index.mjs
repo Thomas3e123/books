@@ -7,6 +7,7 @@ import volume21 from './issues-21-25.json' with {type:'json'};
 import volume26 from './issues-26-30.json' with {type:'json'};
 import bonus31 from './issues-31-36.json' with {type:'json'};
 import guestVoices from './guest-voices.json' with {type:'json'};
+import upcoming38 from './issues-38-49.json' with {type:'json'};
 // This function is copied from the original TMB publication; keep publisher credit,
 // but point article canonicals, RSS GUIDs and article sitemap at Gravity's permanent domain.
 const SITE='https://gravityleadershipsystem.com';
@@ -50,7 +51,7 @@ function fromBonusDraft(d){
  const article_html='<p>'+esc(d.lead)+'</p>'+d.sections.map(([title,paragraphs])=>'<h2>'+esc(title)+'</h2>'+paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')).join('');
  return {issue:d.issue,title:d.title,slug:slugify(d.title),category:d.category,release_date:d.release_date,release_time:d.release_time,summary:d.lead,article_html,illustrative_scenario:d.illustrative_scenario===true};
 }
-const ALL_ARTICLES=[...data.articles,...[...volume11,...volume16,...volume21,...volume26].map(fromEditorialDraft),...bonus31.map(fromBonusDraft),...guestVoices];
+const ALL_ARTICLES=[...data.articles,...[...volume11,...volume16,...volume21,...volume26].map(fromEditorialDraft),...bonus31.map(fromBonusDraft),...guestVoices,...upcoming38.map(fromBonusDraft)];
 if(ALL_ARTICLES.length<30 || new Set(ALL_ARTICLES.map(a=>a.slug)).size!==ALL_ARTICLES.length ||
  ALL_ARTICLES.some((a,i)=>a.issue!==i+1))throw Error('Gravity Report publication inventory invalid');
 function articleSearchText(a){

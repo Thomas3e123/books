@@ -460,5 +460,186 @@
       "Trainee, trainer, date, score and unobserved actions",
       "Specific practice and later-shift reassessment"
     ]
+  },
+  "what-questions-should-you-ask-in-a-restaurant-job-interview-and-how-should-you-read-the-answers": {
+    "title": "Interview evidence card",
+    "steps": [
+      "Write the job duties, real shift requirements and starting pay. Q1: Which listed shifts can you reliably work?",
+      "Q2: Tell me about a missed commitment. Who did you notify, and when? Q3: Describe a mistake and your correction.",
+      "Q4: Several demands compete. What comes first and why? Q5: A coworker suggests skipping a required check. What do you do?",
+      "Q6: Describe feedback and your next action. Q7: How did you handle disagreement? Q8: How would you learn an unfamiliar station?",
+      "For Q2–8: 2 = concrete/sound evidence; 1 = partial; 0 = insufficient after follow-up or incompatible with stated standard. Mark unobserved separately. Q1: match / clarify / mismatch."
+    ],
+    "watch": "Listen for actions and follow-through, not charm, mannerisms or personal circumstances. Ask the same job-related questions and allow clarification.",
+    "proof": "Compare the factual notes and the same role requirements. Check missing evidence and observe training after hire.",
+    "records": [
+      "Candidate / role / date / interviewer",
+      "Q2–8 scores, factual evidence, Q1 fit and next step"
+    ]
+  },
+  "why-do-restaurant-managers-hire-the-wrong-person-when-they-are-short-staffed": {
+    "title": "Urgent vacancy decision check",
+    "steps": [
+      "Mark the exact daypart, station, hours and work that is uncovered.",
+      "Separate required entry qualifications from teachable skills; list temporary coverage.",
+      "Compare candidates against the same requirements and actual evidence.",
+      "Confirm trainer, first-week plan, pay, start date and expected readiness."
+    ],
+    "watch": "A quick start or a familiar job title is not proof of lasting coverage.",
+    "proof": "After the first week, compare uncovered hours, completed training and observed station readiness.",
+    "records": [
+      "Vacancy / temporary coverage",
+      "Candidate evidence / trainer / review date"
+    ]
+  },
+  "how-do-you-write-a-restaurant-job-posting-that-attracts-the-right-applicants": {
+    "title": "Clear job posting checklist",
+    "steps": [
+      "Name the location, station, usual work and real schedule.",
+      "State actual pay/range, variable compensation and training accurately.",
+      "Separate entry qualifications from teachable skills; use observable role standards.",
+      "Name the application method, review owner, response window and next step."
+    ],
+    "watch": "Repeated schedule or pay surprises usually indicate missing information or an unrealistic offer.",
+    "proof": "Compare qualified applicants, interviews attended and accepted offers after changing the posting.",
+    "records": [
+      "Posting / change / owner",
+      "Qualified applications / interview / offer results"
+    ]
+  },
+  "how-can-you-evaluate-a-restaurant-applicant-who-has-no-restaurant-experience": {
+    "title": "Entry-level applicant assessment",
+    "steps": [
+      "List the role requirements and skills the restaurant can teach.",
+      "Ask about learning, commitments, mistakes and teamwork; accept examples outside restaurant jobs.",
+      "Use the same safe, brief learning scenario and correction for all applicants.",
+      "Record demonstrated evidence, missing skills and the trainer who will close the gaps."
+    ],
+    "watch": "Experience is not the same as readiness, and confidence is not the same as learning.",
+    "proof": "Review observed improvement after planned training shifts; certify only demonstrated tasks.",
+    "records": [
+      "Evidence demonstrated / gap",
+      "Trainer / practice / readiness review"
+    ]
+  },
+  "why-make-your-best-restaurant-employees-wait-for-a-raise-they-have-already-earned": {
+    "title": "Earned raise decision record",
+    "steps": [
+      "List the employee’s current role/pay and sustained, verified additional duties or skills.",
+      "Compare the same job-related criteria and pay relationships for comparable employees.",
+      "Calculate the proposed increase using expected paid hours and applicable payroll costs.",
+      "Record approval, amount and effective date; verify the next payroll. If pending, record the real constraint, decision owner and review date."
+    ],
+    "watch": "Reliable employees should not be rewarded only with more work. Avoid favoritism and repeated promises without a decision.",
+    "proof": "Confirm the pay change and aligned duties. Track pending review days, staffing gaps and retention outcomes without assuming causation.",
+    "records": [
+      "Evidence / proposed adjustment / cost",
+      "Decision / effective or review date / payroll verification"
+    ]
+  },
+  "how-do-you-stop-losing-good-restaurant-applicants-between-the-interview-and-first-shift": {
+    "title": "Interview-to-first-shift tracker",
+    "steps": [
+      "Assign a decision owner, interview date and promised follow-up deadline.",
+      "Record offer terms, decision/status and approved next action.",
+      "Confirm start date, arrival instructions, clothing and named trainer.",
+      "Log whether the first shift occurred and any voluntary reason a candidate declined."
+    ],
+    "watch": "No response is unknown, not proof an applicant is unreliable.",
+    "proof": "Compare time to decision and accepted offers against confirmed starts and actual arrivals.",
+    "records": [
+      "Candidate / decision / due date",
+      "Start confirmed / arrival / cause if known"
+    ]
+  },
+  "how-do-you-find-the-station-that-is-actually-slowing-down-restaurant-service": {
+    "title": "Find the service constraint",
+    "steps": [
+      "Select a recurring delay and time the main stages of comparable orders.",
+      "Mark where orders, dishes or finished items repeatedly wait; note rework and interruptions.",
+      "Observe the restriction and test one safe staffing, replenishment or workflow change.",
+      "Repeat the order timing and observe the following station."
+    ],
+    "watch": "A fast individual station can still produce slow complete orders.",
+    "proof": "Compare complete correct orders, waiting time and remakes before and after the change.",
+    "records": [
+      "Order stages / repeated wait",
+      "Test / completion and quality results"
+    ]
+  },
+  "what-should-restaurant-managers-do-when-food-deliveries-arrive-wrong": {
+    "title": "Delivery discrepancy record",
+    "steps": [
+      "Compare delivered quantities, product and agreed specifications with the approved order.",
+      "Record any difference in condition, quantity, price or pack size before storage; follow receiving safety procedures.",
+      "Identify the responsible manager, invoice reference and requested vendor correction.",
+      "Verify replacement or credit; tell the affected station and update records."
+    ],
+    "watch": "An invoice signature is not evidence that the delivery matched the order.",
+    "proof": "Review recurring discrepancies, shortage events and unresolved credits; verify each resolution.",
+    "records": [
+      "Invoice / expected vs received / approval",
+      "Vendor action / credit or replacement verified"
+    ]
+  },
+  "how-do-you-keep-small-restaurant-equipment-problems-from-becoming-service-failures": {
+    "title": "Maintenance issue-to-verification log",
+    "steps": [
+      "Record equipment, location, observed symptom and time reported.",
+      "Apply the approved safety/maintenance procedure; a qualified person decides whether use can continue.",
+      "Record owner, service request, due date and approved temporary operational changes.",
+      "Verify required checks before returning equipment to service and closing the record."
+    ],
+    "watch": "A service visit or part replacement is not the same as verified safe operation.",
+    "proof": "Track unresolved days, repeat symptoms and downtime; reopen recurring problems.",
+    "records": [
+      "Equipment / symptom / status",
+      "Owner / service / readiness verification"
+    ]
+  },
+  "how-do-you-control-restaurant-discounts-without-discouraging-good-guest-recovery": {
+    "title": "Adjustment and guest recovery control",
+    "steps": [
+      "Define promotion, correction, recovery and other approved adjustment reasons.",
+      "Record the actual reason, authorization and relevant transaction evidence.",
+      "Review adjustments in context; confirm unusual items before drawing conclusions.",
+      "Select one recurring cause and test a correction without blocking legitimate recovery."
+    ],
+    "watch": "Higher adjustments can reflect genuine service issues or sales mix, not employee misconduct.",
+    "proof": "Compare reason-specific adjustment frequency and dollars, order errors and unresolved guest concerns.",
+    "records": [
+      "Transaction / reason / authorization",
+      "Recurring cause / correction / result"
+    ]
+  },
+  "how-can-restaurant-managers-handle-call-offs-without-overstaffing-every-shift": {
+    "title": "Call-off coverage decision card",
+    "steps": [
+      "Identify the absent assignment and required station/shift coverage.",
+      "Check demand and verified qualified backups; protect their original work.",
+      "Record who approved the new plan, extra coverage or reduced commitments.",
+      "Communicate roles and review queues, safety and service during the shift."
+    ],
+    "watch": "Do not confuse headcount with qualified coverage or rely indefinitely on the same employee.",
+    "proof": "Compare uncovered minutes, overtime, service waits and missed work; update the backup plan.",
+    "records": [
+      "Absence / gap / backup",
+      "Hours / service / follow-up training"
+    ]
+  },
+  "how-do-you-know-whether-a-restaurant-menu-item-earns-its-place": {
+    "title": "Menu item decision worksheet",
+    "steps": [
+      "Confirm current recipe, portion costs, net selling price and defined variable costs.",
+      "Calculate contribution per unit and multiply by units sold for a comparable period.",
+      "Observe special ingredients, waste, prep demand, station delays and the item’s role for guests.",
+      "Choose one documented test with owner, expected effect and review date."
+    ],
+    "watch": "Contribution is not net profit; do not assume all prep time becomes cash savings.",
+    "proof": "Compare item and total menu contribution, waste, prep work and guest experience after the test.",
+    "records": [
+      "Item / cost / net price / units / contribution",
+      "Operational effect / decision / review result"
+    ]
   }
 }

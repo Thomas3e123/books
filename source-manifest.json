@@ -2466,7 +2466,7 @@
     },
     {
       "path": "site/gravity-report.html",
-      "sha256": "1fdbb16469ca80c42ed9956d0c8679758368b93d4249ad50ce8f323b0fd2458f"
+      "sha256": "ffe93f12b7730440f61f8bbf21bcf7505deb22ef2e85d27cbdc396dad6ba502a"
     },
     {
       "path": "site/gravity-shift-lab-sw.js",
@@ -3126,7 +3126,7 @@
     },
     {
       "path": "functions/gravity-report/field-sheets.json",
-      "sha256": "ec5f54096b4c4812ebec58c7f394962ff3aef4d22c75248e91806ea0b33f9e8b"
+      "sha256": "f321d976bd32c1714adc012f1b840171de0001769eebe83f1ee187bd0f17c216"
     },
     {
       "path": "functions/gravity-report/guest-voices.json",
@@ -3134,7 +3134,7 @@
     },
     {
       "path": "functions/gravity-report/index.mjs",
-      "sha256": "620854eb3a79c6796932058794c3b242b66351c865bad17d2475e06747e51c02"
+      "sha256": "24d909566f85cd0db00c8bf23e164e5a3598bb2530c62fd0ba3cea908fe46247"
     },
     {
       "path": "functions/gravity-report/issues-11-15.json",
@@ -3155,6 +3155,10 @@
     {
       "path": "functions/gravity-report/issues-31-36.json",
       "sha256": "ed7ed7baf08ce6e28daf0234ffd78eeb12d25d66fa731ad0cec5cb725c3b063f"
+    },
+    {
+      "path": "functions/gravity-report/issues-38-49.json",
+      "sha256": "a1dea3e8d346c42eb95bb1bc802008a3c600b54f68ce530dd3bfafcd2c8f5588"
     },
     {
       "path": "functions/gravity-report-brevo.mjs",
