@@ -14,6 +14,7 @@ function wav(seconds=18){
 }
 async function check(browser,host){
  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:2,hasTouch:true});
+ await ctx.route('**/api/library/session*',route=>route.fulfill({status:200,json:{active:true}}));
  const page=await ctx.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  let calls=0;

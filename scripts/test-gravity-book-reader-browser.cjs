@@ -4,6 +4,8 @@ const local=process.env.GRAVITY_READER_LOCAL==='1';
 const hosts=local?['http://127.0.0.1:8765']:['https://gravity-migration--gravity-leadership-system.netlify.app','https://gravity-release-review--gravity-leadership-system.netlify.app'];
 async function check(browser,host){
   const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,hasTouch:true,isMobile:true,userAgent:'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36'});
+  let syntheticSession=false;
+  await context.route('**/api/library/session*',route=>route.fulfill({status:syntheticSession?200:401,json:{active:syntheticSession}}));
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text())});
   await page.goto(host+'/book-reader',{waitUntil:'domcontentloaded',timeout:30000});
@@ -11,7 +13,7 @@ async function check(browser,host){
   const unregistered=await page.evaluate(()=>({registered:localStorage.getItem('gravity_founding_year_download_access_v1'),gateHidden:document.querySelector('#reader-gate').hidden,gateDisplay:getComputedStyle(document.querySelector('#reader-gate')).display,readerHidden:document.querySelector('#reader-app').hidden,readerDisplay:getComputedStyle(document.querySelector('#reader-app')).display,options:document.querySelector('#reader-book').options.length}));
   if(unregistered.gateHidden!==false||unregistered.registered)throw Error('Expected registration gate');
   console.log('READER-UNREGISTERED '+JSON.stringify({host,...unregistered}));
-  await page.evaluate(()=>localStorage.setItem('gravity_founding_year_download_access_v1','registered'));
+  syntheticSession=true;
   await page.reload({waitUntil:'domcontentloaded',timeout:30000});
   await page.waitForTimeout(1800);
   const registered=await page.evaluate(()=>({registered:localStorage.getItem('gravity_founding_year_download_access_v1'),gateHidden:document.querySelector('#reader-gate').hidden,gateDisplay:getComputedStyle(document.querySelector('#reader-gate')).display,readerHidden:document.querySelector('#reader-app').hidden,readerDisplay:getComputedStyle(document.querySelector('#reader-app')).display,options:document.querySelector('#reader-book').options.length,selected:document.querySelector('#reader-book').value,selectColor:getComputedStyle(document.querySelector('#reader-book')).color,selectBackground:getComputedStyle(document.querySelector('#reader-book')).backgroundColor,selectBounds:document.querySelector('#reader-book').getBoundingClientRect().toJSON(),readerStatus:document.querySelector('#reader-status').textContent,bookButtons:document.querySelectorAll('#reader-book-buttons button[data-book-id]').length,buttonPanelOpen:document.querySelector('#reader-available-books').open,bookTitles:[...document.querySelector('#reader-book').options].slice(0,5).map(x=>x.text)}));

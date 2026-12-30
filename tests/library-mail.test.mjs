@@ -97,3 +97,25 @@ test('library registration and return read only the dedicated SMTP credential',a
   assert.deepEqual(configs,[config,config]);
  }finally{if(previous===undefined)delete globalThis.Netlify;else globalThis.Netlify=previous;}
 });
+
+test('Reader magic-link handoff accepts only the designated internal Reader return path',async()=>{
+ const store=db();const links=[];
+ const handle=createHandler({getDb:()=>store,getConfig:()=>config,mailer:async input=>{links.push(input.link);return {accepted:true,definiteFailure:false};}});
+ const ctx={ip:'reader-test'};
+ assert.equal((await handle(req('register',{...register,returnTo:'reader'}),ctx)).status,200);
+ assert.match(links[0],/^https:\/\/gravityleadershipsystem\.com\/register\?return=reader#access=[a-f0-9]{64}$/);
+ assert.equal((await handle(req('return',{email,returnTo:'reader'}),ctx)).status,200);
+ assert.match(links[1],/\?return=reader#access=/);
+ assert.equal((await handle(req('return',{email,returnTo:'https://untrusted.example'}),ctx)).status,200);
+ assert.match(links[2],/^https:\/\/gravityleadershipsystem\.com\/register#access=/);
+ const code=links[1].split('#access=')[1];
+ const redeemed=await handle(req('redeem',{token:code}),ctx);
+ assert.equal(redeemed.status,200);
+ assert.equal((await handle(req('session',{},redeemed.headers.get('set-cookie').split(';')[0]),ctx)).status,200);
+ assert.equal((await handle(req('redeem',{token:code}),ctx)).status,400);
+ let sent=0;
+ const transport=()=>({sendMail:async body=>{sent++;assert(body.text.includes(links[1]));assert(body.text.includes('Gravity Book Reader'));return {accepted:[email]};},close(){}});
+ assert.equal((await sendLibraryLink({config,email,link:links[1],createTransport:transport})).accepted,true);
+ assert.equal((await sendLibraryLink({config,email,link:base+'/register?return=https://untrusted.example#access='+'a'.repeat(64),createTransport:transport})).accepted,false);
+ assert.equal(sent,1);
+});

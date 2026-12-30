@@ -499,8 +499,9 @@
   // Founding Year registration gate for downloadable digital products.
   var REG_ACCESS_KEY = 'gravity_founding_year_download_access_v1';
   var PENDING_DOWNLOAD_KEY = 'gravity_pending_download_v1';
+  var readerHandoff = queryValue('return') === 'reader';
   // Refresh old local registration flags before accessing completed downloads.
-  if (storageGet(REG_ACCESS_KEY)==='registered' && !/^\/gravity-report/.test(location.pathname)) {
+  if (storageGet(REG_ACCESS_KEY)==='registered' && !readerHandoff && !/^\/(?:gravity-report|book-reader)(?:[/.]|$)/.test(location.pathname)) {
     fetch('/api/library/session',{cache:'no-store'}).then(function(r){
       if(r.status===401)try{localStorage.removeItem(REG_ACCESS_KEY)}catch(_){}
     }).catch(function(){});
@@ -555,10 +556,12 @@
         var libraryController = new AbortController();
         var libraryTimeout = window.setTimeout(function () { libraryController.abort(); }, 20000);
         try {
+          var libraryData = Object.fromEntries(['email','first_name','role','primary_need','founding_year_feedback_expectation','bot-field'].map(function(k){return [k,payload.get(k)]}));
+          if(readerHandoff) libraryData.returnTo='reader';
           var access = await fetch('/api/library/register', {
             method:'POST', headers:{'Content-Type':'application/json'},
             signal:libraryController.signal,
-            body:JSON.stringify(Object.fromEntries(['email','first_name','role','primary_need','founding_year_feedback_expectation','bot-field'].map(function(k){return [k,payload.get(k)]})))
+            body:JSON.stringify(libraryData)
           });
           var accessResult = await access.json();
           libraryConfirmed = access.ok && accessResult.ok === true;
@@ -576,7 +579,7 @@
         }
         // A 2xx response confirms only the form endpoint's response. It does
         // not prove delivery of a notification or staff review.
-        if (!storageSet(REG_ACCESS_KEY, 'registered')) {
+        if (!storageSet(REG_ACCESS_KEY, 'registered') && !readerHandoff) {
           notice.textContent = 'The website accepted your registration, but this browser could not save download access. Do not register again. Enable site storage for Gravity or use the Help Center to report the access problem.';
           // Keep this form disabled to avoid creating a duplicate customer
           // submission after a successful response.
@@ -593,7 +596,7 @@
         } else {
           try { window.sessionStorage.removeItem('gravity_registration_email_opt_in_pending_v1'); } catch (_) {}
         }
-        location.assign('/registration-thanks');
+        location.assign('/registration-thanks'+(readerHandoff?'?return=reader':''));
       } catch (error) {
         notice.textContent = error && error.name === 'AbortError'
           ? 'The website did not confirm registration within 20 seconds. The request may still have arrived. Your details remain here. Check your connection or contact Help before trying again.'
@@ -607,10 +610,22 @@
     });
   }
   var isRegistrationThanks = (location.pathname || '').toLowerCase().indexOf('/registration-thanks') >= 0;
-  if (isRegistrationThanks) {
+  if (isRegistrationThanks) void showRegistrationThanks();
+  async function showRegistrationThanks() {
     storageSet(WELCOME_KEY, '1');
-    // Direct navigation to the confirmation URL never grants registration.
+    // For a Reader-origin registration, use the authoritative session even
+    // when this browser cannot store the convenience flag.
     var isRegistered = storageGet(REG_ACCESS_KEY) === 'registered';
+    var accessUnavailable = false;
+    if (readerHandoff) {
+      isRegistered=false;
+      try {
+        var checked = await fetch('/api/library/session',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(6000)});
+        if (checked.ok && (await checked.json()).active === true) {isRegistered=true;storageSet(REG_ACCESS_KEY,'registered');}
+        else if (checked.status===401) {try{window.localStorage.removeItem(REG_ACCESS_KEY)}catch(_){}}
+        else accessUnavailable=true;
+      } catch (_) {accessUnavailable=true;}
+    }
     var eyebrow = document.querySelector('[data-gravity-registration-eyebrow]');
     var heading = document.querySelector('[data-gravity-registration-heading]');
     var description = document.querySelector('[data-gravity-registration-description]');
@@ -633,7 +648,7 @@
         }
         emailNotice.textContent = noticeText + ' ';
         var accessLink = document.createElement('a');
-        accessLink.href = deliveryStatus === 'failed' ? '/help-center' : '/register';
+        accessLink.href = deliveryStatus === 'failed' ? '/help-center' : readerHandoff ? '/register?return=reader#return-access' : '/register';
         accessLink.textContent = deliveryStatus === 'failed' ? 'Get access assistance' : 'Request a sign-in link';
         emailNotice.appendChild(accessLink);
         emailNotice.hidden = false;
@@ -647,10 +662,14 @@
         }
       }
       if (continueDownload) {
-        continueDownload.href = '/free-resources';
-        continueDownload.textContent = 'Browse Digital Resources';
+        continueDownload.href = readerHandoff ? '/book-reader' : '/free-resources';
+        continueDownload.textContent = readerHandoff ? 'Open Book Reader' : 'Browse Digital Resources';
         continueDownload.removeAttribute('download');
-        var pendingDownload = storageGet(PENDING_DOWNLOAD_KEY);
+        if(readerHandoff){
+          var secondReaderLink = document.querySelector('.hero-actions a[href="/book-reader"]:not([data-gravity-continue-download])');
+          if(secondReaderLink){secondReaderLink.href='/free-resources';secondReaderLink.textContent='Browse Digital Resources';}
+        }
+        var pendingDownload = readerHandoff ? null : storageGet(PENDING_DOWNLOAD_KEY);
         if (pendingDownload) {
           try {
             var pendingUrl = new URL(pendingDownload, location.origin);
@@ -672,11 +691,11 @@
       }
     } else {
       if (eyebrow) eyebrow.textContent = 'Registration not confirmed';
-      if (heading) heading.textContent = 'Complete registration to unlock downloads.';
-      if (description) description.textContent = 'Opening this page does not register you. Submit the free Founding Year form and confirm it has been accepted. No credit card is required.';
+      if (heading) heading.textContent = accessUnavailable ? 'We could not check your library access.' : readerHandoff ? 'Sign in to open the Book Reader.' : 'Complete registration to unlock downloads.';
+      if (description) description.textContent = accessUnavailable ? 'Try the Reader again shortly. If you already registered, do not submit the registration form again.' : readerHandoff ? 'Already registered? Request a fresh one-use email sign-in link. New readers can register for free.' : 'Opening this page does not register you. Submit the free Founding Year form and confirm it has been accepted. No credit card is required.';
       if (continueDownload) {
-        continueDownload.href = '/register';
-        continueDownload.textContent = 'Complete Registration';
+        continueDownload.href = accessUnavailable ? '/book-reader' : readerHandoff ? '/register?return=reader#return-access' : '/register';
+        continueDownload.textContent = accessUnavailable ? 'Try Book Reader' : readerHandoff ? 'Sign in / Register' : 'Complete Registration';
         continueDownload.removeAttribute('download');
       }
     }

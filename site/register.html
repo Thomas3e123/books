@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><script>if(/^#access=[a-f0-9]{64}$/.test(location.hash)){window.gravityReturnCode=location.hash.slice(8);history.replaceState(null,'','/register')}</script>
+<html lang="en"><head><script>if(/^#access=[a-f0-9]{64}$/.test(location.hash)){window.gravityReturnCode=location.hash.slice(8);history.replaceState(null,'','/register'+(new URLSearchParams(location.search).get('return')==='reader'?'?return=reader':''))}</script>
 <meta name="robots" content="noindex,nofollow"/>
 
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>

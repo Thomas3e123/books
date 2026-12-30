@@ -21,7 +21,7 @@ export function smtpCategory(error){
 }
 export async function sendLibraryLink({config,email,link,createTransport=nodemailer.createTransport.bind(nodemailer)}){
  if(!config?.user||!config?.pass){console.warn('Library Brevo SMTP missing configuration');return {accepted:false,definiteFailure:true};}
- if(!isLibraryEmail(email)||!/^https:\/\/gravityleadershipsystem\.com\/register#access=[a-f0-9]{64}$/.test(link)){
+ if(!isLibraryEmail(email)||!/^https:\/\/gravityleadershipsystem\.com\/register(?:\?return=reader)?#access=[a-f0-9]{64}$/.test(link)){
   console.warn('Library Brevo SMTP invalid message');return {accepted:false,definiteFailure:true};
  }
  let transport;
@@ -37,7 +37,7 @@ export async function sendLibraryLink({config,email,link,createTransport=nodemai
    from:{name:'Gravity',address:SENDER},to:[{address:email}],
    envelope:{from:SENDER,to:[email]},
    subject:'Your Gravity library sign-in link',
-   text:'Use this one-time link within 15 minutes to return to the Gravity Customer Portal.\n\n'+link+'\n\nIf you need access later, request a fresh link at https://gravityleadershipsystem.com/register. If you did not request this link, ignore this message. Never forward sign-in links.',
+   text:'Use this one-time link within 15 minutes to return to '+(link.includes('?return=reader#')?'the Gravity Book Reader':'the Gravity Customer Portal')+'.\n\n'+link+'\n\nIf you need access later, request a fresh link at https://gravityleadershipsystem.com/register. If you did not request this link, ignore this message. Never forward sign-in links.',
    disableFileAccess:true,disableUrlAccess:true
   });
   const accepted=Array.isArray(result?.accepted)&&result.accepted.length===1&&String(result.accepted[0]).toLowerCase()===email.toLowerCase();

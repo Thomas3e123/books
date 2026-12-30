@@ -15,6 +15,7 @@ function wav(seconds=1.6){
 }
 async function contextWithAccess(browser){
  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ await ctx.route('**/api/library/session*',route=>route.fulfill({status:200,json:{active:true}}));
  await ctx.addInitScript(()=>{
    try{localStorage.setItem('gravity_founding_year_download_access_v1','registered')}catch(_){}
  });

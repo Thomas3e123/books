@@ -4,7 +4,7 @@ const REG='gravity_founding_year_download_access_v1';
 const VKEY='gravity_voice_name_v2';
 const voiceNames={gravity:'Thomas Butler — Gravity',cedar:'Cedar',marin:'Marin'};
 const EMBEDDED_CATALOG=[{"id": "quiet-gravity", "title": "Quiet Gravity", "text": "/assets/reader/quiet-gravity.txt", "pdf": "/assets/downloads/quiet-gravity-gravity-elite-2026-09-11-155-pages.pdf", "characters": 375226}, {"id": "owners-chair", "title": "The Owner’s Chair", "text": "/assets/reader/owners-chair.txt", "pdf": "/assets/downloads/the-owners-chair-gravity-elite-2026-09-11-212-pages.pdf", "characters": 296838}, {"id": "systems-of-service", "title": "Systems of Service", "text": "/assets/reader/systems-of-service.txt", "pdf": "/assets/downloads/systems-of-service-gravity-elite-v2-2026-09-11-253-pages.pdf", "characters": 506061}, {"id": "employee-training-sop-tracker", "title": "Employee Training & SOP Tracker", "text": "/assets/reader/employee-training-sop-tracker.txt", "pdf": "/assets/downloads/employee-training-sop-tracker-gravity-elite-v2-2026-09-12-257-interior-pages.pdf", "characters": 256477}, {"id": "labor-control-scheduling-planner", "title": "Labor Control & Scheduling Planner", "text": "/assets/reader/labor-control-scheduling-planner.txt", "pdf": "/assets/downloads/labor-control-scheduling-planner-gravity-elite-v2-2026-09-12-371-interior-372-digital-pages.pdf", "characters": 414579}, {"id": "sop-station-operations-builder", "title": "Restaurant SOP & Station Operations Builder", "text": "/assets/reader/sop-station-operations-builder.txt", "pdf": "/assets/downloads/restaurant-sop-station-operations-builder-gravity-elite-v3-2026-09-13-258-pages.pdf", "characters": 329775}, {"id": "food-cost-waste-inventory", "title": "Food Cost, Waste & Inventory Control", "text": "/assets/reader/food-cost-waste-inventory.txt", "pdf": "/assets/downloads/food-cost-waste-inventory-control-318-pages.pdf", "characters": 395108}, {"id": "hiring-retention", "title": "Hiring, Interviewing & Employee Retention Tracker", "text": "/assets/reader/hiring-retention.txt", "pdf": "/assets/downloads/hiring-interviewing-employee-retention-tracker-gravity-elite-208-pages.pdf", "characters": 169342}, {"id": "guest-recovery", "title": "Guest Service, Complaints & Recovery Workbook", "text": "/assets/reader/guest-recovery.txt", "pdf": "/assets/downloads/guest-service-complaints-recovery-workbook-gravity-elite-2026-09-13-191-pages.pdf", "characters": 123361}, {"id": "ai-prompts", "title": "Restaurant AI Prompts & Systems Workbook — 400 Prompts", "text": "/assets/reader/ai-prompts.txt", "pdf": "/assets/free-resources/ai/RESTAURANT_AI_PROMPTS_AND_SYSTEMS_WORKBOOK_400_PROMPTS_2026-12-03.pdf", "characters": 250989}, {"id": "sop-library-v1", "title": "Gravity Restaurant SOP Library — Volume 1", "text": "/assets/reader/sop-library-v1.txt", "pdf": "/assets/downloads/gravity-restaurant-sop-library-volume-1-gravity-elite-v2-2026-09-13-369-pages.pdf", "characters": 693474}, {"id": "sop-library-v2", "title": "Gravity Restaurant SOP Library — Volume 2", "text": "/assets/reader/sop-library-v2.txt", "pdf": "/assets/downloads/gravity-restaurant-sop-library-volume-2-gravity-elite-v2-2026-09-13-370-pages.pdf", "characters": 690750}, {"id": "sop-library-v3", "title": "Gravity Restaurant SOP Library — Volume 3", "text": "/assets/reader/sop-library-v3.txt", "pdf": "/assets/downloads/gravity-restaurant-sop-library-volume-3-specialty-advanced-hard-to-find-sops.pdf", "characters": 837199}, {"id": "bar-pour-cost", "title": "Restaurant Bar & Beverage Pour Cost Control", "text": "/assets/reader/bar-pour-cost.txt", "pdf": "/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Pour_Cost_Control_v1.0.pdf", "characters": 344498}, {"id": "bar-inventory", "title": "Restaurant Bar & Beverage Inventory & Ordering", "text": "/assets/reader/bar-inventory.txt", "pdf": "/assets/downloads/GRAVITY_Restaurant_Bar_Beverage_Inventory_Ordering_v1.0.pdf", "characters": 100737}];
-let catalog=[],reportArticles=[],chunks=[],idx=0,current='',loadToken=0;
+let catalog=[],reportArticles=[],chunks=[],idx=0,current='',loadToken=0,readerAccess='checking';
 let audioCtx=null,sourceNode=null,activeResolve=null,loopActive=false,playing=false,paused=false,runToken=0,mode='';
 let audioStarted=false,resumeAttempt=null;
 const pendingNarration=new Map();
@@ -20,6 +20,33 @@ const LASTBOOK='gravity_reader_last_book_v2', PREFS='gravity_reader_preferences_
 const progressKey=id=>'gravity_reader_checkpoint_v2_'+id;
 function readStorage(key){try{return localStorage.getItem(key)}catch{return null}}
 function writeStorage(key,value){try{localStorage.setItem(key,value)}catch(_){}}
+// A valid HttpOnly library session, not a localStorage marker, unlocks books.
+// The marker is only a convenience for older pages and never grants Reader access.
+async function checkReaderAccess(){
+ try{
+  const r=await fetch('/api/library/session',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(6000)});
+  if(r.status===401){
+   try{localStorage.removeItem(REG)}catch(_){}
+   return 'signed-out';
+  }
+  if(r.ok&&(await r.json()).active===true){
+   writeStorage(REG,'registered');
+   return 'active';
+  }
+ }catch(_){}
+ return 'unavailable';
+}
+function showReaderAccess(access){
+ readerAccess=access;
+ const gate=$('reader-gate'),books=$('reader-available-books'),message=$('reader-access-message'),retry=$('reader-access-retry');
+ if(gate)gate.hidden=access==='active';
+ if(books)books.hidden=access!=='active';
+ if(retry)retry.hidden=access!=='unavailable';
+ if(message)message.textContent=access==='checking'?'Checking your free library access…':
+  access==='unavailable'?'We could not check your existing library access. Try again; you do not need to register again. Published Report articles are still available.':
+  access==='signed-out'?'Already registered? Request a fresh email sign-in link to recover your existing access.':'';
+}
+
 function readCheckpoint(book){
  try{const p=JSON.parse(readStorage(progressKey(book))||'null');if(p&&Number.isFinite(p.part)&&p.part>=0)return p;}catch(_){}
  const part=Number(readStorage('gravity_reader_progress_'+book));
@@ -601,14 +628,19 @@ async function loadBook(id){
  let r;try{r=await fetch(book.text+(book.text.includes('?')?'&':'?')+'v=20261028-report-reader',{cache:'no-store'});}
  catch(_){if(token===loadToken)status('This book could not be loaded. Check your connection and try again.');return;}
  if(token!==loadToken)return;
- if(r.redirected && new URL(r.url).pathname === '/register') {
-  status('Your Book Reader access needs to be renewed. Use the free sign-in link on the registration page.');
-  const gate=$('reader-gate');if(gate)gate.hidden=false;
+ if(book.kind!=='report'&&r.redirected&&new URL(r.url).pathname==='/register'){
+  try{localStorage.removeItem(REG)}catch(_){}
+  lockReaderBooks('signed-out');
+  status('Your Book Reader session has expired. Request a fresh email sign-in link; your saved place is kept on this browser.');
   return;
  }
- if(!r.ok || (book.kind!=='report' && !/^text\/plain(?:;|$)/i.test(r.headers.get('Content-Type')||''))) {
-  status('This book could not be loaded. Use Register / Unlock Reader to renew your free access if needed.');
-  const gate=$('reader-gate');if(gate)gate.hidden=false;
+ if(!r.ok || !/^text\/plain(?:;|$)/i.test(r.headers.get('Content-Type')||'')){
+  if(book.kind!=='report'){
+   const access=await checkReaderAccess();
+   if(token!==loadToken)return;
+   if(access!=='active')lockReaderBooks(access);
+  }
+  status('This title could not be loaded. '+(readerAccess==='signed-out'&&book.kind!=='report'?'Request a fresh sign-in link.':'Try again shortly.'));
   return;
  }
  let text=await r.text();if(token!==loadToken)return;
@@ -767,43 +799,59 @@ function renderReportButtons(){
  if(status)status.textContent=reportArticles.length+' published Gravity Report article'+(reportArticles.length===1?' is':'s are')+' available to listen to. New articles appear here on their scheduled release dates.';
 }
 
-async function init(){
- preloadWaitCue();
- const booksUnlocked=readStorage(REG)==='registered';
- // The Gravity Report is public to listen to. Book titles retain the registration gate.
- $('reader-gate').hidden=booksUnlocked;
- $('reader-app').hidden=false;
- $('reader-available-books').hidden=!booksUnlocked;
- catalog=booksUnlocked?EMBEDDED_CATALOG.slice():[];
- try{
-  const r=await fetch('/assets/reader/catalog.json?v=20260923-reader2',{cache:'no-store'});
-  if(booksUnlocked&&r.ok){const remote=await r.json();if(Array.isArray(remote.books)&&remote.books.length)catalog=remote.books;}
- }catch(_){/* Embedded catalog keeps the reader usable if catalog fetch fails. */}
- // Only released issues enter the audio catalog; the endpoint is public,
- // while the existing Book Reader registration gate still protects the narration room.
- reportArticles=[];
- try{
-  const response=await fetch('/gravity-report/articles.json',{cache:'no-store'});
-  if(response.ok){
-   const payload=await response.json();
-   if(Array.isArray(payload.articles)){
-    reportArticles=payload.articles.filter(a=>a.released&&/^[-a-z0-9]+$/.test(a.slug)&&Number.isInteger(a.issue)&&a.issue>0).map(a=>({
-     id:'gravity-report-'+a.slug,
-     kind:'report',
-     title:a.guest?'Guest Voices · '+a.title:'Issue '+String(a.issue).padStart(2,'0')+' · '+a.title,
-     text:'/gravity-report/reader-text?slug='+encodeURIComponent(a.slug),
-     original:'/gravity-report/'+a.slug
-    }));
-    catalog=catalog.concat(reportArticles);
-   }
-  }
- }catch(_){const note=$('reader-article-count');if(note)note.textContent='Articles cannot be listed right now. The books remain available.';}
+function renderReaderCatalog(){
  const sel=$('reader-book');
  sel.innerHTML='<option value="">Choose a book or article…</option>'+
    '<optgroup label="Gravity Books">'+catalog.filter(b=>b.kind!=='report').map(b=>`<option value="${b.id}">${b.title}</option>`).join('')+'</optgroup>'+
    '<optgroup label="The Gravity Report — Published Articles">'+reportArticles.map(b=>`<option value="${b.id}">${b.title}</option>`).join('')+'</optgroup>';
  renderBookButtons();renderReportButtons();
- if(!catalog.length){status('Published Gravity Report articles are temporarily unavailable. Try again shortly.');return;}
+}
+function lockReaderBooks(access){
+ showReaderAccess(access);
+ catalog=reportArticles.slice();
+ renderReaderCatalog();
+ // loadBook has already saved and cleared the previous selection.
+ if(current&&!catalog.some(b=>b.id===current)){current='';paint();}
+}
+async function getReaderBooks(access){
+ if(access!=='active')return [];
+ try{
+  const r=await fetch('/assets/reader/catalog.json?v=20260923-reader2',{cache:'no-store',signal:AbortSignal.timeout(6000)});
+  if(r.ok){const remote=await r.json();if(Array.isArray(remote.books)&&remote.books.length)return remote.books;}
+ }catch(_){}
+ return EMBEDDED_CATALOG.slice();
+}
+async function getReaderReports(){
+ try{
+  const r=await fetch('/gravity-report/articles.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+  if(!r.ok)return null;
+  const payload=await r.json();
+  if(!Array.isArray(payload.articles))return null;
+  return payload.articles.filter(a=>a.released&&/^[-a-z0-9]+$/.test(a.slug)&&Number.isInteger(a.issue)&&a.issue>0).map(a=>({
+   id:'gravity-report-'+a.slug,kind:'report',
+   title:a.guest?'Guest Voices · '+a.title:'Issue '+String(a.issue).padStart(2,'0')+' · '+a.title,
+   text:'/gravity-report/reader-text?slug='+encodeURIComponent(a.slug),
+   original:'/gravity-report/'+a.slug
+  }));
+ }catch(_){return null;}
+}
+async function init(){
+ preloadWaitCue();
+ showReaderAccess('checking');
+ $('reader-app').hidden=false;
+ const retry=$('reader-access-retry');if(retry)retry.onclick=()=>location.reload();
+ // Report access does not depend on registration. Start both reads together.
+ const reports=getReaderReports();
+ const access=await checkReaderAccess();
+ showReaderAccess(access);
+ const books=await getReaderBooks(access);
+ const releasedReports=await reports;
+ reportArticles=releasedReports||[];
+ catalog=books.concat(reportArticles);
+ const sel=$('reader-book');
+ renderReaderCatalog();
+ if(!releasedReports){const note=$('reader-article-count');if(note)note.textContent='Articles cannot be listed right now. Try again shortly.';}
+ if(!catalog.length){status(access==='active'?'No readable titles are available right now. Try again shortly.':access==='unavailable'?'Library access could not be checked. Try again shortly.':'Sign in to open books. Published Report articles are temporarily unavailable.');return;}
  let savedPrefs={};try{savedPrefs=JSON.parse(readStorage(PREFS)||'{}')||{}}catch(_){}
  $('reader-voice').value=Object.hasOwn(voiceNames,readStorage(VKEY))?readStorage(VKEY):'gravity';
  if(savedPrefs.speed&&[...$('reader-speed').options].some(o=>o.value===savedPrefs.speed))$('reader-speed').value=savedPrefs.speed;
@@ -902,9 +950,9 @@ async function init(){
 
 window.addEventListener('gravity-reader-read',async e=>{
   const id=(e.detail&&e.detail.book)||'quiet-gravity';
-  if(localStorage.getItem(REG)!=='registered'){
-    status('Register once to unlock the books in the Reader.');
-    const gate=$('reader-gate');if(gate)gate.hidden=false;
+  if(readerAccess!=='active'&&!reportArticles.some(a=>a.id===id)){
+    status('Sign in to your existing free Gravity library to open books.');
+    showReaderAccess(readerAccess);
     return;
   }
   unlockNeuralAudio();

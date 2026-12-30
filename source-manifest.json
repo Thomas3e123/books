@@ -1690,7 +1690,7 @@
     },
     {
       "path": "site/assets/js/book-reader.js",
-      "sha256": "56006b36da6fce5746defa127932cdf76fcd0cf35b3580aba13d3b86ae45f0d9"
+      "sha256": "68bdfee985f691ec0fef5fa5897f91d9346bbfcf7bdaf606c506b0bb03861372"
     },
     {
       "path": "site/assets/js/facilities-house-pilot.js",
@@ -2026,7 +2026,7 @@
     },
     {
       "path": "site/assets/js/library-return.js",
-      "sha256": "7709852fa47ecccb689d64dd3305e216d47d9f212b8466f1bc5ed519159d0b50"
+      "sha256": "842c731b97cc6374af218bb41f140b37bad66a7073f236ca47ae1c117b47e3dd"
     },
     {
       "path": "site/assets/js/page-search.js",
@@ -2042,7 +2042,7 @@
     },
     {
       "path": "site/assets/js/site.js",
-      "sha256": "1d3189403552db9f9e2351108695b9354f106d99f54917f6b4570b15118651f7"
+      "sha256": "d8e64059d8d0e6e7e2f0444f70a0ceb354a5c26561ce14696a32d6c50d6f1e74"
     },
     {
       "path": "site/assets/js/testing-room.js",
@@ -2362,7 +2362,7 @@
     },
     {
       "path": "site/book-reader.html",
-      "sha256": "9ddffaeeed5c08c6692ea6e26c28bfbb9995ee2cc3456aade6dddbc2bb712b7e"
+      "sha256": "8678470e310c7d51e17a65eac62f3b36f25140f40fa5cb7af1fd225b53f19044"
     },
     {
       "path": "site/books.html",
@@ -2682,7 +2682,7 @@
     },
     {
       "path": "site/register.html",
-      "sha256": "2f6d41014d0451ed5358765a518995b66b7992dd746dca9159b1b7c6f50e4af4"
+      "sha256": "37862056f9829f68beec58e527d8ab86663e59d9d2086d58795043efe463a00e"
     },
     {
       "path": "site/registration-thanks.html",
@@ -3198,11 +3198,11 @@
     },
     {
       "path": "functions/library-access.mjs",
-      "sha256": "5407cdf5bd57d7e319df2a812b624bea7108f36aa4f53aa1f143cfb9ad68e019"
+      "sha256": "857d3caadd5694c4ec6ede5780fb075cddddbae94dd373e520b41e577972ffe2"
     },
     {
       "path": "functions/library-mail.mjs",
-      "sha256": "9ed41f3e2466c8429e6bf294c715bee54e49de6b7b1c26eccb0eb46c8d65a916"
+      "sha256": "e0bb21894189b342ea00737f4a796054445f6b4610912b6e9fa2f7d65b69328f"
     },
     {
       "path": "functions/pilot-room/index.mjs",

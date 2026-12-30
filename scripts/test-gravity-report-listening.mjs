@@ -14,7 +14,7 @@ assert(page.includes('id="reader-available-articles"') && page.includes('id="rea
 assert(page.includes('book-reader.js?v='+createHash('sha256').update(js).digest('hex').slice(0,16)),'Old cached Book Reader script');
 assert(js.includes("fetch('/gravity-report/articles.json'"),'Report release feed not used');
 assert(js.includes("filter(a=>a.released"),'Future issues must not populate the audio catalog');
-assert(js.includes("catalog=booksUnlocked?EMBEDDED_CATALOG.slice():[]"),'Registration barrier for books not preserved');
+assert(js.includes("if(access!=='active')return []")&&js.includes("fetch('/api/library/session'"),'Server-verified registration barrier for books not preserved');
 assert(js.includes("new URLSearchParams(location.search).get('article')"),'Deep links to listening missing');
 assert(js.includes("kind==='report'?0:mainContentOffset(text)"),'Article text may be incorrectly skipped as book front matter');
 assert(reader.includes("/book-reader?article="),'Article catalog lacks listening links');
