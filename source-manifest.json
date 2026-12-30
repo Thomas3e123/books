@@ -3186,11 +3186,11 @@
     },
     {
       "path": "functions/library-access.mjs",
-      "sha256": "8e3d733d3fcbf8890add72aa3d3072ba79eebaa1432afa67d7af1c7858f54d2e"
+      "sha256": "5407cdf5bd57d7e319df2a812b624bea7108f36aa4f53aa1f143cfb9ad68e019"
     },
     {
       "path": "functions/library-mail.mjs",
-      "sha256": "a1c58f497455e347e138fab0549cca705d92dcad308fb767500ceb8adc594a01"
+      "sha256": "9ed41f3e2466c8429e6bf294c715bee54e49de6b7b1c26eccb0eb46c8d65a916"
     },
     {
       "path": "functions/pilot-room/index.mjs",
@@ -3318,15 +3318,15 @@
     },
     {
       "path": "netlify.toml",
-      "sha256": "5b185bf8908bea2730783ece162b48e7fc74446cbf52e44cc8e31c2f817f1317"
+      "sha256": "c367d1c054fa17c9904f435f0d1bf3b5eee660caf9ca5cdaab441d071e1da1ce"
     },
     {
       "path": "package.json",
-      "sha256": "b565966ef1840b730a5bdbb631a9d8ee7f6f1c3b3de4268c7876f262dac37e77"
+      "sha256": "fcbe76ded7f9d6b2e73b9c78c8e5aa7d43b3617ac3ce3783185b1e94aaf10689"
     },
     {
       "path": "package-lock.json",
-      "sha256": "0decbfce82bdc637061d2d188c67b2a4d30035668e9ff8e61f8d5b20aa52f12e"
+      "sha256": "44496d8cb182011efa0394fe2ce5d4de9bcab26766d168ed3c08c4ac09379065"
     }
   ]
 }

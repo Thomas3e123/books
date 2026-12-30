@@ -1,6 +1,6 @@
 import {getDatabase} from '@netlify/database';
 import {createHash,randomBytes} from 'node:crypto';
-import {sendLibraryLink} from './library-mail.mjs';
+import {sendLibraryLink,isLibraryEmail} from './library-mail.mjs';
 export const config={path:'/api/library/:action'};
 const legacy=new Set([/*REGISTERED_HASHES*/]);
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -22,19 +22,19 @@ async function limited(db,key,max){
  const [r]=await db.sql`INSERT INTO gravity_library_limits VALUES (${bucket},1,now()+interval '30 minutes') ON CONFLICT(bucket) DO UPDATE SET hits=gravity_library_limits.hits+1 RETURNING hits`;
  return r.hits>max;
 }
-async function emailLink(db,email,diagnose,mailer,getKey){
+async function emailLink(db,email,mailer,getConfig){
  // Rate-limit both automatic registration mail and returning-user requests.
  if(await limited(db,'mail:'+hash(email),3))return 'limited';
- const apiKey=getKey();
+ const config=getConfig();
  const code=token(),digest=hash(code),link='https://gravityleadershipsystem.com/register#access='+code;
  await db.sql`INSERT INTO gravity_library_credentials VALUES (${digest},'link',now()+interval '15 minutes')`;
- const outcome=await mailer({apiKey,email,link,diagnose});
+ const outcome=await mailer({config,email,link});
  // An uncertain network outcome may have delivered the email; preserve its
  // one-use credential until expiry, but delete definitely rejected links.
  if(outcome.definiteFailure)await db.sql`DELETE FROM gravity_library_credentials WHERE digest=${digest} AND kind='link'`;
  return outcome.accepted?'accepted':'failed';
 }
-export function createHandler({getDb=getDatabase,mailer=sendLibraryLink,getKey=()=>Netlify.env.get('BREVO_LIBRARY_API_KEY')}={}){
+export function createHandler({getDb=getDatabase,mailer=sendLibraryLink,getConfig=()=>({user:Netlify.env.get('BREVO_LIBRARY_SMTP_USER'),pass:Netlify.env.get('BREVO_LIBRARY_SMTP_KEY')})}={}){
  let ready;
  return async function handler(req,ctx){
  const url=new URL(req.url),action=url.pathname.split('/').pop();
@@ -59,21 +59,21 @@ export function createHandler({getDb=getDatabase,mailer=sendLibraryLink,getKey=(
    if(!rows.length)return fail('This link expired or was already used. Request another.');
    return await issue(db);
   }
-  if(email.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email))return fail('Use your registration email.');
+  if(!isLibraryEmail(email))return fail('Use your registration email.');
   const member=hash(email);
   if(action==='register'){
    if(!['first_name','role','primary_need'].every(k=>typeof data[k]==='string'&&data[k].trim())||data.founding_year_feedback_expectation!=='understood'||data['bot-field'])return fail('Please complete the required registration fields.');
    await db.sql`INSERT INTO gravity_library_members(member_hash) VALUES (${member}) ON CONFLICT DO NOTHING`;
    // Registration remains successful even when the mail provider is down.
    let emailDelivery='failed';
-   try{emailDelivery=await emailLink(db,email,false,mailer,getKey);}catch(e){console.warn('Library registration mail unavailable',e?.name||'Error');}
+   try{emailDelivery=await emailLink(db,email,mailer,getConfig);}catch(e){console.warn('Library registration mail unavailable',e?.name||'Error');}
    return await issue(db,{emailDelivery});
   }
   if(action!=='return')return fail('Unknown action.',404);
   const response=()=>reply({ok:true});
   const members=await db.sql`SELECT 1 FROM gravity_library_members WHERE member_hash=${member}`;
   if(!members.length&&!legacy.has(member))return response();
-  const delivery=await emailLink(db,email,true,mailer,getKey);
+  const delivery=await emailLink(db,email,mailer,getConfig);
   if(delivery==='failed')return fail('We could not send a sign-in link. Your registration is safe; you do not need to register again. Use your existing signed-in browser or contact the Help Center for access assistance.',503);
   if(delivery==='limited')return response();
   return response();

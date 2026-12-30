@@ -17,3 +17,6 @@
   directory = "functions"
   node_bundler = "esbuild"
 
+
+  # Keep the SMTP library as a CommonJS dependency of the ESM function.
+  external_node_modules = ["nodemailer"]

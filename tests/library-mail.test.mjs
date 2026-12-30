@@ -1,26 +1,47 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sendLibraryLink,providerCategory} from '../functions/library-mail.mjs';
+import {sendLibraryLink,smtpCategory,isLibraryEmail} from '../functions/library-mail.mjs';
 import {createHandler} from '../functions/library-access.mjs';
 const base='https://gravityleadershipsystem.com';
 const email='gravity-qa@example.invalid';
-test('Brevo transactional send uses existing sender and short-lived link; accepted means submitted, not delivered',async()=>{
- const result=await sendLibraryLink({apiKey:'fake',email,link:base+'/register#access='+'a'.repeat(64),diagnose:false,fetcher:async(url,opts)=>{
-  assert.equal(url,'https://api.brevo.com/v3/smtp/email');assert.equal(opts.headers['api-key'],'fake');
-  const body=JSON.parse(opts.body);assert.equal(body.to[0].email,email);assert.equal(body.sender.email,'thomas.butler@gravityleadershipsystem.com');
-  assert.match(body.textContent,/15 minutes/);assert.match(body.textContent,/request a fresh link/);
-  return new Response('{}',{status:201});
+const config={user:'fake-user',pass:'fake-password'};
+const link=base+'/register#access='+'a'.repeat(64);
+test('Brevo SMTP sends the exact single recipient and one-use link using verified encrypted transport',async()=>{
+ let closed=0;
+ const result=await sendLibraryLink({config,email,link,createTransport:opts=>{
+  assert.deepEqual(opts.auth,config);assert.equal(opts.host,'smtp-relay.brevo.com');
+  assert.equal(opts.port,465);assert.equal(opts.secure,true);
+  assert.equal(opts.tls.rejectUnauthorized,true);assert.equal(opts.tls.minVersion,'TLSv1.2');
+  assert.equal(opts.logger,false);assert.equal(opts.debug,false);
+  return {sendMail:async body=>{
+   assert.deepEqual(body.envelope.to,[email]);assert.equal(body.to[0].address,email);
+   assert.equal(body.from.address,'thomas.butler@gravityleadershipsystem.com');
+   assert.match(body.text,/15 minutes/);assert.match(body.text,/request a fresh link/);
+   assert(body.text.includes(link));return {accepted:[email]};
+  },close(){closed++}};
  }});
- assert.deepEqual(result,{accepted:true,definiteFailure:false});
+ assert.deepEqual(result,{accepted:true,definiteFailure:false});assert.equal(closed,1);
 });
-test('Brevo provider failures are categorized without exposing provider text or credentials',async()=>{
- assert.equal(providerCategory(401,{message:'We have detected an unrecognised IP address 12.34.56.78'}),'ip_not_authorized');
- assert.equal(providerCategory(401,{message:'Key not found'}),'authorization_rejected');
- assert.equal(providerCategory(400,{message:'Sender is invalid'}),'sender_or_domain');
- const rejected=await sendLibraryLink({apiKey:'fake',email,link:'private',diagnose:false,fetcher:async()=>Response.json({code:'unauthorized',message:'invalid API key'},{status:401})});
- assert.equal(rejected.accepted,false);assert.equal(rejected.definiteFailure,true);
- const uncertain=await sendLibraryLink({apiKey:'fake',email,link:'private',diagnose:false,fetcher:async()=>{throw new TypeError('private provider detail')}});
- assert.deepEqual(uncertain,{accepted:false,definiteFailure:false});
+test('SMTP rejections are definite; failures with uncertain delivery preserve the link',async()=>{
+ assert.equal(smtpCategory({code:'EAUTH',responseCode:535}),'smtp_authentication_rejected');
+ assert.equal(smtpCategory({responseCode:550}),'smtp_permanent_rejection');
+ assert.equal(smtpCategory({responseCode:421}),'smtp_temporary_rejection');
+ assert.equal(smtpCategory({code:'ETIMEDOUT'}),'smtp_timeout');
+ const send=error=>sendLibraryLink({config,email,link,createTransport:()=>({sendMail:async()=>{throw error},close(){}})});
+ assert.deepEqual(await send({code:'EAUTH',responseCode:535,message:'private'}),{accepted:false,definiteFailure:true});
+ assert.deepEqual(await send({code:'ETIMEDOUT',message:'private'}),{accepted:false,definiteFailure:false});
+ const outcome=await sendLibraryLink({config,email,link,createTransport:()=>({sendMail:async()=>({accepted:[]}),close(){}})});
+ assert.deepEqual(outcome,{accepted:false,definiteFailure:false});
+});
+test('missing credentials and multi-address injection fail before initiating SMTP',async()=>{
+ const fail=()=>{throw Error('connection must not start')};
+ assert.deepEqual(await sendLibraryLink({config:{},email,link,createTransport:fail}),{accepted:false,definiteFailure:true});
+ for(const value of ['one@example.com,two@example.com','a@example.com\r\nBcc: other@example.com','Name <a@example.com>','x@@example.com']){
+  assert.equal(isLibraryEmail(value),false);
+  assert.deepEqual(await sendLibraryLink({config,email:value,link,createTransport:fail}),{accepted:false,definiteFailure:true});
+ }
+ assert.equal(isLibraryEmail('thomas3e+gravity-test@gmail.com'),true);
+ assert.deepEqual(await sendLibraryLink({config,email,link:'https://other.example/',createTransport:fail}),{accepted:false,definiteFailure:true});
 });
 function db(){
  const members=new Set(),credentials=new Map(),limits=new Map();
@@ -42,7 +63,7 @@ function req(action,body,cookie){
 const register={email,first_name:'Gravity QA',role:'Other',primary_need:'Other',founding_year_feedback_expectation:'understood'};
 test('registration sends link, preserves session, redeems once, and retains anonymous gate',async()=>{
  const store=db();let link,calls=0;
- const handle=createHandler({getDb:()=>store,getKey:()=> 'fake',mailer:async input=>{calls++;link=input.link;return {accepted:true,definiteFailure:false};}});
+ const handle=createHandler({getDb:()=>store,getConfig:()=>config,mailer:async input=>{calls++;link=input.link;return {accepted:true,definiteFailure:false};}});
  const ctx={ip:'test'};
  assert.equal((await handle(req('session'),ctx)).status,401);
  const result=await handle(req('register',register),ctx);assert.equal(result.status,200);assert.equal((await result.json()).emailDelivery,'accepted');
@@ -53,7 +74,7 @@ test('registration sends link, preserves session, redeems once, and retains anon
 });
 test('email failure does not revoke successful registration; return flow reports help route and removes rejected token',async()=>{
  const store=db();let calls=0;
- const handle=createHandler({getDb:()=>store,getKey:()=> 'fake',mailer:async()=>{calls++;return {accepted:false,definiteFailure:true};}});
+ const handle=createHandler({getDb:()=>store,getConfig:()=>config,mailer:async()=>{calls++;return {accepted:false,definiteFailure:true};}});
  const ctx={ip:'test'};
  const result=await handle(req('register',register),ctx);assert.equal(result.status,200);assert.equal((await result.json()).emailDelivery,'failed');
  assert.equal((await handle(req('session',{},result.headers.get('set-cookie').split(';')[0]),ctx)).status,200);
@@ -63,16 +84,16 @@ test('email failure does not revoke successful registration; return flow reports
  assert.equal(calls,2);
 });
 
-test('library registration and return read only the dedicated transactional key',async()=>{
- const previous=globalThis.Netlify,reads=[],keys=[];
- globalThis.Netlify={env:{get(name){reads.push(name);return name==='BREVO_LIBRARY_API_KEY'?'fake-library-key':undefined;}}};
+test('library registration and return read only the dedicated SMTP credential',async()=>{
+ const previous=globalThis.Netlify,reads=[],configs=[];
+ globalThis.Netlify={env:{get(name){reads.push(name);return name==='BREVO_LIBRARY_SMTP_USER'?'fake-user':name==='BREVO_LIBRARY_SMTP_KEY'?'fake-password':undefined;}}};
  try{
-  const handle=createHandler({getDb:()=>dbInstance,mailer:async({apiKey})=>{keys.push(apiKey);return {accepted:apiKey==='fake-library-key',definiteFailure:false};}});
-  const dbInstance=db(),ctx={ip:'test-dedicated-library-key'};
+  const handle=createHandler({getDb:()=>dbInstance,mailer:async({config})=>{configs.push(config);return {accepted:config?.user==='fake-user'&&config?.pass==='fake-password',definiteFailure:false};}});
+  const dbInstance=db(),ctx={ip:'test-dedicated-smtp-key'};
   const registration=await handle(req('register',register),ctx);
   assert.equal(registration.status,200);assert.equal((await registration.json()).emailDelivery,'accepted');
   assert.equal((await handle(req('return',{email}),ctx)).status,200);
-  assert.deepEqual(reads,['BREVO_LIBRARY_API_KEY','BREVO_LIBRARY_API_KEY']);
-  assert.deepEqual(keys,['fake-library-key','fake-library-key']);
+  assert.deepEqual(reads,['BREVO_LIBRARY_SMTP_USER','BREVO_LIBRARY_SMTP_KEY','BREVO_LIBRARY_SMTP_USER','BREVO_LIBRARY_SMTP_KEY']);
+  assert.deepEqual(configs,[config,config]);
  }finally{if(previous===undefined)delete globalThis.Netlify;else globalThis.Netlify=previous;}
 });
