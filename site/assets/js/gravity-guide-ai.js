@@ -60,10 +60,16 @@ const direct=[
 function navIntent(text){return /\b(take me|go to|open|show me|send me|bring me|direct me|link me|where is|where can i|how do i get|navigate)\b/i.test(String(text||''))}
 function normalizeUrl(url){const s=String(url||'').trim();if(!s)return'';return s.replace(/^https?:\/\/(?:www\.)?thomasmonroebooks\.com/i,'')||'/'}
 function words(text){return String(text||'').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2)}
-function actions(q,answer=''){
+function actions(q,answer='',reportActions=[]){
   const original=String(q||'').trim();
   // Generated answer text must never override the visitor's explicit navigation question.
-  const d=direct.find(([pattern])=>pattern.test(original));if(d)return[{label:d[1],url:d[2]}];
+  const d=direct.find(([pattern])=>pattern.test(original));
+  if(d&&d[2]!=='/gravity-report')return[{label:d[1],url:d[2]}];
+  // Server-issued Report actions have already passed the public release gate.
+  // Still allow only known same-site article or Field Sheet URL forms.
+  const verified=(Array.isArray(reportActions)?reportActions:[]).filter(a=>a&&typeof a.label==='string'&&typeof a.url==='string'&&/^(?:\/gravity-report(?:\/[a-z0-9-]+(?:\?download=field-sheet)?)?|\/assets\/downloads\/gravity-field-sheet-\d{2}-[a-z0-9-]+\.pdf)$/.test(a.url)).slice(0,2);
+  if(verified.length)return verified;
+  if(d)return[{label:d[1],url:d[2]}];
   const db=window.__GRAVITY_GUIDE_REGISTRY__,qw=words(q),aw=words(answer),sc=[];
   (db?.resources||[]).forEach(r=>{
     if(!r.public_recommend||r.status!=='live'||!r.url)return;
@@ -245,7 +251,7 @@ async function ask(q){
   const j=await r.json(),ans=String(j.answer||'').trim();
   if(!ans)throw new Error('Empty guide response');
   if(turn!==askSequence)return;
-  t.remove();add('guide',ans,actions(q,ans));history.push('Gravity Guide: '+ans);
+  t.remove();add('guide',ans,actions(q,ans,j.reportActions));history.push('Gravity Guide: '+ans);
   history=history.slice(-8);if(getVoice()!=='gravity'||j.speechToken)speak(ans,false,j.speechToken);else voiceStatus('Official voice unavailable for this answer. You can select Cedar or Marin.');
  }catch(e){
   if(turn!==askSequence)return;

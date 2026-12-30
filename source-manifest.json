@@ -1726,7 +1726,7 @@
     },
     {
       "path": "site/assets/js/gravity-guide-ai.js",
-      "sha256": "14196ab72785a954ed872392bc55e68c484a32425b66add8b3f03bda14e688db"
+      "sha256": "5ebc6fbe817ac6ef7e87061366e54ffea6d1561a82ff4a8cb0ab25e05060929a"
     },
     {
       "path": "site/assets/js/gravity-guide-registry.js",
@@ -3114,7 +3114,11 @@
     },
     {
       "path": "functions/gravity-guide/guide-core.mjs",
-      "sha256": "bcb01ff29eb12162a9bc3acdda362afcc4cd228d2d01883e2fffbb5b9396e555"
+      "sha256": "b893caff2e4303fe0a48332d31a4b6ebcf4cdc931a4c01e4a1b34d2ba1c7baaa"
+    },
+    {
+      "path": "functions/gravity-guide/report-context.mjs",
+      "sha256": "fb1775aca015ae60d1bf1d7f3e0e12eefc289d99ddb23312231eee3367513839"
     },
     {
       "path": "functions/gravity-report/articles.json",
@@ -3134,7 +3138,7 @@
     },
     {
       "path": "functions/gravity-report/index.mjs",
-      "sha256": "24d909566f85cd0db00c8bf23e164e5a3598bb2530c62fd0ba3cea908fe46247"
+      "sha256": "e1764a20a9688399b65a3fd90b3ddaa7741b3f9cf861d0caf81da27ff916b4a4"
     },
     {
       "path": "functions/gravity-report/issues-11-15.json",

@@ -186,6 +186,18 @@ function rss(items){
  const byNewest=items.slice().sort((a,b)=>b.release_date.localeCompare(a.release_date)||b.release_time.localeCompare(a.release_time));
  return '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>The Gravity Report</title><link>'+SITE+'/gravity-report</link><description>Restaurant leadership by Thomas Butler</description>'+byNewest.map(a=>'<item><title>'+esc(a.title)+'</title><link>'+SITE+'/gravity-report/'+a.slug+'</link><guid>'+SITE+'/gravity-report/'+a.slug+'</guid><description>'+esc(a.summary)+'</description><pubDate>'+publicationUtc(a).toUTCString()+'</pubDate></item>').join('')+'</channel></rss>';}
 function sitemap(items){return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+SITE+'/gravity-report</loc></url>'+items.map(a=>'<url><loc>'+SITE+'/gravity-report/'+a.slug+'</loc><lastmod>'+a.release_date+'</lastmod></url>').join('')+'</urlset>';}
+// The public catalog is the shared source for the Report and Ask Gravity.
+// Scheduled article bodies, summaries and download URLs never enter this result.
+function publicCatalogRow(a,t){
+ const isReleased=released(a,t);
+ return {issue:a.issue,title:a.title,slug:a.slug,release_date:a.release_date,category:a.category,guest:a.guest===true,author:a.author||'Thomas Butler',released:isReleased,field_sheet_url:isReleased?fieldSheetUrl(a):null,summary:isReleased?a.summary:null,search_text:isReleased?articleSearchText(a):null};
+}
+export function getReportCatalog(t=stamp()){
+ return {as_of_central:t,articles:ALL_ARTICLES.map(a=>publicCatalogRow(a,t))};
+}
+export function getReportAnnouncement(t=stamp()){
+ return released(SPECIAL_MOVE,t)?publicCatalogRow(SPECIAL_MOVE,t):null;
+}
 export default async function handler(req){
  if(!['GET','HEAD'].includes(req.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
  const p=new URL(req.url).pathname.replace(/\/$/,'');const t=stamp(),ready=ALL_ARTICLES.filter(a=>released(a,t));
@@ -207,7 +219,7 @@ export default async function handler(req){
   const links=published.map(a=>'<li><a href="/gravity-report/'+encodeURIComponent(a.slug)+'">'+esc(a.title)+'</a></li>');
   return new Response(req.method==='HEAD'?null:'<ol data-report-article-index>'+links.join('')+'</ol>',{headers:{...common,'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
  }
- if(p==='/gravity-report/articles.json'){const schedule=ALL_ARTICLES.map(a=>{const isReleased=released(a,t);return {issue:a.issue,title:a.title,slug:a.slug,release_date:a.release_date,category:a.category,guest:a.guest===true,author:a.author||'Thomas Butler',released:isReleased,field_sheet_url:isReleased?fieldSheetUrl(a):null,summary:isReleased?a.summary:null,search_text:isReleased?articleSearchText(a):null}});return new Response(JSON.stringify({as_of_central:t,articles:schedule}),{headers:{...common,'Content-Type':'application/json; charset=utf-8'}});}
+ if(p==='/gravity-report/articles.json'){return new Response(JSON.stringify(getReportCatalog(t)),{headers:{...common,'Content-Type':'application/json; charset=utf-8'}});}
  if(p==='/gravity-report/feed.xml')return new Response(rss(released(SPECIAL_MOVE,t)?[SPECIAL_MOVE,...ready]:ready),{headers:{...common,'Content-Type':'application/rss+xml; charset=utf-8'}});
  if(p==='/gravity-report/sitemap.xml')return new Response(sitemap(released(SPECIAL_MOVE,t)?[SPECIAL_MOVE,...ready]:ready),{headers:{...common,'Content-Type':'application/xml; charset=utf-8'}});
  const a=p==='/gravity-report/'+SPECIAL_MOVE.slug?SPECIAL_MOVE:ALL_ARTICLES.find(x=>x.slug===p.split('/').at(-1));

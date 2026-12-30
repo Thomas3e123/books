@@ -6,8 +6,8 @@ const path=require('node:path');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const sources=[
-  ['functions/gravity-guide/guide-core.mjs','allowedOrigins'],
-  ['functions/gravity-tts/core.cjs','allowedOrigins'],
+  // Guide and TTS now enforce the same reviewed allowlist in voice-auth.
+  ['functions/gravity-tts/voice-auth.cjs','allowedOrigins'],
   ['functions/testing-room/index.mjs','allowedOrigins'],
   ['functions/work-study-transcribe/core.cjs','allowed']
 ];
@@ -38,5 +38,16 @@ test('Other Gravity APIs retain actual origin enforcement',()=>{
  for(const file of ['functions/gravity-guide/guide-core.mjs','functions/gravity-tts/core.cjs','functions/work-study-transcribe/core.cjs']){
   const source=fs.readFileSync(path.join(root,file),'utf8');
   assert.match(source,/Origin not allowed/,file+' must deny unknown origins');
+ }
+});
+
+test('Guide and TTS continue to enforce the shared voice-auth origin rules',()=>{
+ const {trustedOrigin}=require('../functions/gravity-tts/voice-auth.cjs');
+ for(const origin of ['https://gravityleadershipsystem.com','https://www.gravityleadershipsystem.com','https://deploy-preview-123--gravity-leadership-system.netlify.app'])assert.equal(trustedOrigin(origin),true,origin);
+ for(const origin of ['https://thomasmonroebooks.com','https://www.thomasmonroebooks.com','https://unrelated.netlify.app','https://deploy-preview-123--gravity-leadership-system.netlify.app.evil.example','http://gravityleadershipsystem.com'])assert.equal(trustedOrigin(origin),false,origin);
+ for(const file of ['functions/gravity-guide/guide-core.mjs','functions/gravity-tts/core.cjs']){
+  const source=fs.readFileSync(path.join(root,file),'utf8');
+  assert.match(source,/voice-auth\.cjs/);
+  assert.match(source,/!trustedOrigin\(origin\)/);
  }
 });
