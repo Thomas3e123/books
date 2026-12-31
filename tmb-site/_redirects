@@ -4,12 +4,14 @@
 /books/system-of-service /samples/systems-of-service 301!
 /about /about.html 200
 /publishing /publishing.html 200
+/publishing-code /publishing-code.html 200
 /contact /contact.html 200
 /privacy /privacy.html 200
 /terms /terms.html 200
 /books.html /books 301!
 /about.html /about 301!
 /publishing.html /publishing 301!
+/publishing-code.html /publishing-code 301!
 /contact.html /contact 301!
 /privacy.html /privacy 301!
 /terms.html /terms 301!
