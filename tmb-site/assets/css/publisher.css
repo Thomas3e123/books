@@ -29,3 +29,7 @@
 .tmb-confirmation #tmb-confirmation{font-size:20px;font-family:var(--serif)}
 @media(max-width:850px){.tmb-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.tmb-offer-notice{padding:19px}.tmb-preview-grid{gap:9px}.tmb-excerpt{padding:16px;font-size:14px}.tmb-sale-card .book-cover-frame img{height:193px}}
+
+/* Phone overflow fixes, scoped to the Books callout button and the Hiring & Retention sample title. */
+@media(max-width:540px){.catalog-section~.section .gravity-bridge .button{white-space:normal;text-align:center}}
+@media(max-width:359px){.page-intro:has(a[href="/books#hiring-retention"]) h1{font-size:2.9rem}}
