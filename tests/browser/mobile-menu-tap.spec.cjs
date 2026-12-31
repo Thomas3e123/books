@@ -41,3 +41,26 @@ test('fresh homepage shows the headline and Start Here action with the cookie ch
   await expect(page).toHaveURL(/\/start-here$/);
   await expect(page.locator('main h1')).toContainText('Start with one restaurant problem');
 });
+
+for (const [name, viewport] of [['phone', { width: 390, height: 844 }], ['small phone', { width: 320, height: 640 }], ['landscape phone', { width: 844, height: 390 }], ['short tablet', { width: 1024, height: 400 }]]) {
+  test('a second tap on the Menu button closes the menu on a ' + name, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    for (const path of ['/gravity-code', '/pricing']) {
+      await page.goto(path);
+      for (const scroll of [0, 700]) {
+        await page.evaluate(y => window.scrollTo(0, y), scroll);
+        const menu = page.locator('header.site-header [data-menu-toggle]');
+        const nav = page.locator('#site-nav');
+        await menu.tap();
+        await expect(nav).toBeVisible();
+        const last = nav.locator('a[href="/register"]');
+        await last.scrollIntoViewIfNeeded();
+        await expect(last).toBeInViewport({ ratio: 0.95 }); // allows sub-pixel rounding
+        await menu.tap();
+        await expect(nav).toBeHidden();
+        await expect(menu).toHaveAttribute('aria-expanded', 'false');
+        expect(new URL(page.url()).pathname).toBe(path);
+      }
+    }
+  });
+}

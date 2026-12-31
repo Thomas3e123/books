@@ -3045,10 +3045,10 @@ header.site-header #site-nav .gravity-nav-close{display:none}
   }
   header.site-header #site-nav.open{
     position:fixed;
-    inset:12px;
+    inset:var(--gravity-menu-top,12px) var(--gravity-menu-right,12px) 12px var(--gravity-menu-left,12px);
     width:auto;
-    height:calc(100vh - 24px);
-    height:calc(100dvh - 24px);
+    height:calc(100vh - 12px - var(--gravity-menu-top,12px));
+    height:calc(100dvh - 12px - var(--gravity-menu-top,12px));
     max-width:none;
     max-height:none;
     margin:0;

@@ -63,6 +63,20 @@
     menuToggle.setAttribute('aria-expanded', String(open));
     var label = menuToggle.querySelector('span');
     if (label) label.textContent = open ? 'Close' : 'Menu';
+    placeMenu();
+  }
+
+  // Keep the Menu button uncovered so a second tap closes the menu: open below
+  // the button, or beside it when the screen is too short (landscape, high zoom).
+  function placeMenu() {
+    if (!publicSiteHeader || !nav.classList.contains('open')) return;
+    var box = menuToggle.getBoundingClientRect(), top = 12, left = 12, right = 12;
+    if (window.innerHeight - box.bottom - 20 >= 240) top = box.bottom + 8;
+    else if (box.left < window.innerWidth - box.right) left = box.right + 8;
+    else right = window.innerWidth - box.left + 8;
+    nav.style.setProperty('--gravity-menu-top', top + 'px');
+    nav.style.setProperty('--gravity-menu-left', left + 'px');
+    nav.style.setProperty('--gravity-menu-right', right + 'px');
   }
 
   // The Gravity Report link belongs in every standard website menu.
@@ -98,7 +112,8 @@
       if (nav.classList.contains('open') && !nav.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1400) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1400) setMenu(false); else placeMenu(); });
+    window.addEventListener('scroll', placeMenu, { passive: true });
   }
 
   document.querySelectorAll('[data-path-filter]').forEach(function (btn) {

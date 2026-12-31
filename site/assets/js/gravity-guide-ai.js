@@ -25,6 +25,9 @@ function add(role,text,actions=[]){
   box.appendChild(n);const body=n.closest('.gg-body');requestAnimationFrame(()=>{if(body)body.scrollTop=body.scrollHeight});return n;
 }
 const direct=[
+  [/\beditorial (?:code|principles?|standards?|policy)\b|\bcorrections? policy\b|\b(?:truth before headlines|evidence before opinion|value before volume|education before promotion|context before judge?ment|solutions before sensationalism|integrity before influence|correction before pride)\b/i,'Read the Editorial Code','/gravity-report-editorial-code'],
+  // "Gravity code" can also mean an employee access code, so leave sign-in questions to the rules below.
+  [/^(?!.*\b(?:enter|employees?|staff|pin|phone|scan|qr|log[ -]?in|sign[ -]?in)\b).*\bgravity(?:'s|’s)? (?:code|charter|principles)\b|\b(?:truth before assumptions|systems before blame|standards before accountability|training before enforcement)\b/i,'Read The Gravity Code','/gravity-code'],
   [/\b(?:gravity\s*report|articles?|article library|report issues?)\b/i,'Browse The Gravity Report article library','/gravity-report'],
   [/\b(?:owner pilot|pilot program|50[ -]?owner pilot|pilot room)\b/i,'Open the Gravity Owner Pilot Room','/pilot-room'],
   [/\bprivacy(?:\s+(?:policy|notice|statement))?\b|\bpersonal data policy\b/i,'Read the Privacy Policy','/privacy'],
