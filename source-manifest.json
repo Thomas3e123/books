@@ -630,7 +630,7 @@
     },
     {
       "path": "site/assets/downloads/systems-of-service-gravity-elite-v2-2026-09-11-253-pages.pdf",
-      "sha256": "99ac08980a7c8a62428148d83580d1f73cbc9d7226b1d5a644eb704e2df9b81a"
+      "sha256": "11d7af8d02ec48b13a1385172da9320c8e4a86a1ca0ab2c9f52a8a40642d27d6"
     },
     {
       "path": "site/assets/downloads/systems-of-service-planning-handoff-pack-elite-v1.0.pdf",
@@ -1638,7 +1638,7 @@
     },
     {
       "path": "site/assets/reader/catalog.json",
-      "sha256": "051a401ba8d70a23df07f845d23482e68146e75a7477377bf177f8597b1432eb"
+      "sha256": "17f3e13b8e2659c450a16d939ce2cc5608f9b682e43c5386f14d6c307aed01e4"
     },
     {
       "path": "site/assets/reader/employee-training-sop-tracker.txt",
@@ -1686,7 +1686,7 @@
     },
     {
       "path": "site/assets/reader/systems-of-service.txt",
-      "sha256": "050ff6607ddc361cab0c0756474725c352bf7f6a70612edd288605f3c40b7aa0"
+      "sha256": "05fca33c83b22065da7c78eb9896e2c70cd18c1a508820e448859f569a47d22f"
     },
     {
       "path": "site/assets/samples/the-complete-gravity-system-one-page-ad.pdf",
