@@ -862,7 +862,7 @@
     },
     {
       "path": "site/assets/downloads/guest-service-complaints-recovery-workbook-gravity-elite-2026-09-13-191-pages.pdf",
-      "sha256": "ceb33305b31580cc33a228545abb4ecec41d6a0a4201b76131bebfab665094ec"
+      "sha256": "359f4bd92a36439ef00ea911254f2ecbcac89dbacea88350d8fe3a4db9b1c6d4"
     },
     {
       "path": "site/assets/downloads/hiring-and-new-employee-starter-pack-elite-v1.0.zip",
@@ -2062,7 +2062,7 @@
     },
     {
       "path": "site/assets/reader/catalog.json",
-      "sha256": "1b9d5a4ce917c3c6e383c5f018bcd3b3f2e6bf55f2f56385cd98c732b7ebc655"
+      "sha256": "d42934d78c547f97b237b8828ec005e44b893eb6f15b18b130384f76d12619f9"
     },
     {
       "path": "site/assets/reader/employee-training-sop-tracker.txt",
@@ -2074,7 +2074,7 @@
     },
     {
       "path": "site/assets/reader/guest-recovery.txt",
-      "sha256": "e288963ec0146b011476eb6699cf668da0cdab7aae889320fb6c218a40d8061c"
+      "sha256": "795cfe46e0d595c0619b9aaac6ad0b48d7348d2c53479a6b91cfed230d061ef5"
     },
     {
       "path": "site/assets/reader/hiring-retention.txt",
@@ -3178,7 +3178,7 @@
     },
     {
       "path": "functions/gravity-tts/book-reader-auth.json",
-      "sha256": "b0b75b663c76cd2dd65d3d2f784f707cb36e7959e9f8de4b8ff44ce013a2065d"
+      "sha256": "8dde9339975ff8b857e3aae3f0320b3234827b2e2de7ad009ac0b3baa7d2283c"
     },
     {
       "path": "functions/gravity-tts/core.cjs",
